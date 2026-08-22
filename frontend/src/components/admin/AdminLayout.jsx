@@ -17,7 +17,7 @@ const navItems = [
   { path: '/admin/leads', label: 'Leads', icon: UsersIcon },
   { path: '/admin/messages', label: 'Messages', icon: EnvelopeIcon },
   { path: '/admin/visitors', label: 'Visitors', icon: ChartBarIcon },
-  { path: '/admin/blog', label: 'Blog', icon: BookOpenIcon },
+  // { path: '/admin/blog', label: 'Blog', icon: BookOpenIcon },
   { path: '/admin/resume', label: 'Resume', icon: ArrowDownTrayIcon },
   { path: '/admin/settings', label: 'Settings', icon: Cog6ToothIcon },
   { path: '/admin/profile', label: 'Profile', icon: UserIcon },

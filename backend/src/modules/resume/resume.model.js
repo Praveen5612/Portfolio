@@ -41,6 +41,21 @@ class ResumeModel {
   async deleteResume(id) {
     await pool.execute('DELETE FROM resumes WHERE id=?', [id]);
   }
+
+  async getEducation() {
+    const [rows] = await pool.execute('SELECT * FROM education ORDER BY sort_order ASC');
+    return rows;
+  }
+
+  async getCertifications() {
+    const [rows] = await pool.execute('SELECT * FROM certifications ORDER BY sort_order ASC');
+    return rows;
+  }
+
+  async getAchievements() {
+    const [rows] = await pool.execute('SELECT * FROM achievements ORDER BY sort_order ASC');
+    return rows;
+  }
 }
 
 export default new ResumeModel();

@@ -19,6 +19,11 @@ import { TypeAnimation } from 'react-type-animation'
 import CountUp from 'react-countup'
 import Marquee from 'react-fast-marquee'
 
+import ServicesSection from '../../components/public/ServicesSection.jsx'
+import AwardsSection from '../../components/public/AwardsSection.jsx'
+import EducationSection from '../../components/public/EducationSection.jsx'
+import CtaBanner from '../../components/public/CtaBanner.jsx'
+
 const iconMap = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, twitter: FiTwitter }
 
 const fadeUp = {
@@ -177,40 +182,6 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Services */}
-      {settings.services && (
-        <section className="py-32 bg-slate-950 relative overflow-hidden">
-          {/* subtle abstract background */}
-          <div className="absolute top-1/2 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-slate-900/10 to-transparent pointer-events-none" />
-
-          <div className="container-custom relative z-10">
-            <ScrollReveal>
-              <div className="mb-16">
-                <h2 className="section-title">What I Do</h2>
-                <div className="h-1 w-20 bg-blue-500 rounded-full mb-4"></div>
-                <p className="section-subtitle">How I can add value to your next project</p>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {JSON.parse(settings.services).map((service, i) => (
-                <ScrollReveal key={service.title} delay={i * 0.1} yOffset={30}>
-                  <TiltCard>
-                    <div className="card h-full p-8 border-slate-800/80 bg-slate-900/60 backdrop-blur-xl hover:bg-slate-800/80 transition-all shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/5">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center text-blue-400 mb-6 shadow-lg shadow-blue-500/10">
-                        <span className="text-2xl">✨</span>
-                      </div>
-                      <h3 className="text-xl text-white font-bold mb-3 tracking-wide">{service.title}</h3>
-                      <p className="text-slate-400 text-sm leading-relaxed">{service.description}</p>
-                    </div>
-                  </TiltCard>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Featured Projects */}
       {projects.length > 0 && (
         <section className="py-32 bg-slate-900/30 border-y border-slate-800/50">
@@ -232,126 +203,65 @@ export default function HomePage() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <AnimatePresence>
-                {projects.map((project, i) => (
-                  <ScrollReveal key={project.id} delay={i * 0.15}>
-                    <Link to="/projects">
-                      <TiltCard onClick={() => trackProjectClick(project.id, 'view')}>
-                        <div className="card h-full border-slate-800/80 bg-slate-900/80 hover:bg-slate-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all">
-                          {project.thumbnail && (
-                            <div className="w-full relative h-[220px] overflow-hidden bg-slate-800">
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent z-10" />
-                              <motion.img
-                                whileHover={{ scale: 1.1 }}
-                                transition={{ duration: 0.6 }}
-                                src={`${import.meta.env.VITE_API_URL}${project.thumbnail}`}
-                                alt={project.title}
-                                className="w-full h-full object-cover relative z-0"
-                              />
-                              <div className="absolute bottom-4 left-4 z-20 flex gap-2">
-                                {project.url && (
-                                  <a href={project.url} target="_blank" rel="noopener noreferrer"
-                                    onClick={(e) => { e.stopPropagation(); trackProjectClick(project.id, 'live') }}
-                                    className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white hover:bg-blue-500 transition-colors shadow-lg">
-                                    <FiExternalLink className="w-4 h-4" />
-                                  </a>
-                                )}
-                                {project.github_url && (
-                                  <a href={project.github_url} target="_blank" rel="noopener noreferrer"
-                                    onClick={(e) => { e.stopPropagation(); trackProjectClick(project.id, 'github') }}
-                                    className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-slate-700 transition-colors border border-slate-600 shadow-lg">
-                                    <FiGithub className="w-4 h-4" />
-                                  </a>
+                {projects.map((project, i) => {
+                  const rawImg = project.thumbnail || project.cover_image
+                  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+                  const cleanBase = apiBase.endsWith('/') ? apiBase.slice(0, -1) : apiBase
+                  const imgUrl = !rawImg ? null : (rawImg.startsWith('http') ? rawImg : `${cleanBase}${rawImg.startsWith('/') ? rawImg : `/${rawImg}`}`)
+                  return (
+                    <ScrollReveal key={project.id} delay={i * 0.15}>
+                      <Link to="/projects">
+                        <TiltCard onClick={() => trackProjectClick(project.id, 'view')}>
+                          <div className="card h-full border-white/5 bg-slate-900/80 hover:bg-slate-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all border hover:border-blue-500/40 rounded-2xl">
+                            {imgUrl && (
+                              <div className="w-full relative h-[220px] overflow-hidden bg-slate-800">
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent z-10" />
+                                <motion.img
+                                  whileHover={{ scale: 1.08 }}
+                                  transition={{ duration: 0.5 }}
+                                  src={imgUrl}
+                                  alt={project.title}
+                                  className="w-full h-full object-cover relative z-0"
+                                />
+                                {project.role && (
+                                  <div className="absolute top-4 left-4 z-20">
+                                    <span className="bg-slate-900/80 backdrop-blur-md text-blue-400 border border-blue-500/30 text-xs px-3 py-1.5 rounded-full font-semibold shadow-lg">
+                                      {project.role}
+                                    </span>
+                                  </div>
                                 )}
                               </div>
-                            </div>
-                          )}
-                          <div className="p-6 flex-1 flex flex-col">
-                            <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-blue-400 transition-colors">{project.title}</h3>
-                            <p className="text-slate-400 text-sm mb-6 line-clamp-3 leading-relaxed flex-1">{project.description}</p>
-                            <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800">
-                              {(project.tech_stack || []).slice(0, 4).map(t => (
-                                <span key={t} className="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-semibold">{t}</span>
-                              ))}
+                            )}
+                            <div className="p-6 flex-1 flex flex-col">
+                              <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-blue-400 transition-colors font-display">{project.title}</h3>
+                              <p className="text-slate-300 text-sm mb-6 line-clamp-3 leading-relaxed flex-1 font-normal">{project.description || project.brief}</p>
+                              <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-800/80 text-xs font-semibold text-blue-400">
+                                <span>Explore Project Details →</span>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </TiltCard>
-                    </Link>
-                  </ScrollReveal>
-                ))}
+                        </TiltCard>
+                      </Link>
+                    </ScrollReveal>
+                  )
+                })}
               </AnimatePresence>
             </div>
           </div>
         </section>
       )}
 
-      {/* Skills */}
-      {Object.keys(grouped).length > 0 && (
-        <section className="py-32 bg-slate-950">
-          <div className="container-custom">
-            <ScrollReveal>
-              <div className="mb-16 text-center">
-                <h2 className="section-title">Technical Expertise</h2>
-                <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full mx-auto my-6"></div>
-              </div>
-            </ScrollReveal>
+      {/* Services Showcase */}
+      <ServicesSection />
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Object.entries(grouped).map(([cat, items], ci) => (
-                <ScrollReveal key={cat} delay={ci * 0.1}>
-                  <div className="card p-8 border-slate-800 bg-slate-900/40 hover:bg-slate-900/60 transition-colors shadow-lg">
-                    <h3 className="text-white font-bold mb-6 text-sm uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400 inline-block">{cat}</h3>
-                    <div className="space-y-5">
-                      {items.map((skill, si) => (
-                        <div key={skill.id} className="group">
-                          <div className="flex justify-between text-sm mb-2">
-                            <span className="text-slate-200 font-medium">{skill.name}</span>
-                            <span className="text-slate-500 font-semibold group-hover:text-blue-400 transition-colors">{skill.proficiency}%</span>
-                          </div>
-                          <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${skill.proficiency}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 1, delay: 0.1 * si, ease: "easeOut" }}
-                              className="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full relative"
-                            >
-                              <div className="absolute top-0 right-0 bottom-0 left-0 bg-white/20 animate-pulse" />
-                            </motion.div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Hackathon & Awards Spotlight */}
+      <AwardsSection />
 
-      {/* CTA */}
-      <section className="py-32 relative overflow-hidden bg-blue-900/10">
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.1)_0,transparent_50%)]" />
-        <div className="container-custom text-center relative z-10">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto backdrop-blur-md bg-slate-950/40 p-12 rounded-3xl border border-white/5 shadow-2xl">
-              <h2 className="text-5xl font-extrabold text-white mb-6 font-display">Let's build something amazing</h2>
-              <p className="text-slate-400 mb-10 text-xl font-light leading-relaxed">Whether you have a specific project in mind, or just want to chat about possibilities, I'm here to help.</p>
+      {/* Education & Certifications */}
+      <EducationSection />
 
-              <Link to="/contact">
-                <motion.button
-                  whileHover={{ scale: 1.05, boxShadow: "0 10px 30px -10px rgba(59, 130, 246, 0.7)" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="btn-primary text-lg px-10 py-5 rounded-full shadow-lg shadow-blue-500/20"
-                >
-                  Start a Conversation <ArrowRightIcon className="w-5 h-5 ml-2 inline" />
-                </motion.button>
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* Interactive CTA Banner */}
+      <CtaBanner />
     </>
   )
 }

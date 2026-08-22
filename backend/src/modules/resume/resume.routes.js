@@ -4,7 +4,10 @@ import {
   downloadResume,
   getAllResumes,
   uploadResume,
-  deleteResume
+  deleteResume,
+  getEducation,
+  getCertifications,
+  getAchievements
 } from './resume.controller.js';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { validateRequest } from '../../middleware/validate.middleware.js';
@@ -22,6 +25,9 @@ const setUploadFolder = (req, res, next) => {
 // Public endpoints
 router.get('/active', getActiveResume);
 router.get('/download/:id', validateRequest(resumeDownloadSchema, 'query'), downloadResume);
+router.get('/education', getEducation);
+router.get('/certifications', getCertifications);
+router.get('/achievements', getAchievements);
 
 // Admin endpoints
 router.use(authenticate);

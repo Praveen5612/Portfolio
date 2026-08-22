@@ -23,7 +23,9 @@ const app = express();
 app.set('trust proxy', 1);
 
 // Security Middlewares
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 app.use(cors({
   origin: env.corsOrigin,
   credentials: true,
@@ -67,8 +69,21 @@ app.get('/api/test-db', async (req, res) => {
 });
 
 
-// API Routes Entry
+// API Routes Entry (Mounted on /api and root module aliases for convenience)
 app.use('/api', routes);
+
+// Allow root API calls without /api prefix (e.g., http://localhost:5000/settings/social-links)
+app.use('/', (req, res, next) => {
+  const apiPrefixes = [
+    '/auth', '/admin', '/projects', '/skills', '/experience',
+    '/leads', '/contact', '/visitors', '/analytics', '/resume',
+    '/blogs', '/settings', '/dashboard', '/upload', '/services'
+  ];
+  if (apiPrefixes.some(prefix => req.path.startsWith(prefix))) {
+    return routes(req, res, next);
+  }
+  next();
+});
 
 // 404 & Global Error Handling
 app.use(notFoundHandler);

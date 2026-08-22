@@ -14,6 +14,7 @@ import blogsRoutes from '../modules/blogs/blogs.routes.js';
 import settingsRoutes from '../modules/settings/settings.routes.js';
 import dashboardRoutes from '../modules/dashboard/dashboard.routes.js';
 import uploadsRoutes from '../modules/uploads/uploads.routes.js';
+import servicesRoutes from '../modules/services/services.routes.js';
 
 const router = Router();
 
@@ -32,5 +33,6 @@ router.use('/blogs', blogsRoutes);     // Frontend calls /api/blogs
 router.use('/settings', settingsRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/upload', uploadsRoutes);  // Matching old /api/upload
+router.use('/services', servicesRoutes);
 
 export default router;

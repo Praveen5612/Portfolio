@@ -12,6 +12,7 @@ export const schemas = [
       password VARCHAR(255) NOT NULL,
       name VARCHAR(100) NOT NULL,
       role ENUM('superadmin', 'admin') DEFAULT 'admin',
+      is_active TINYINT(1) DEFAULT 1,
       avatar VARCHAR(255) DEFAULT NULL,
       last_login DATETIME DEFAULT NULL,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -21,7 +22,7 @@ export const schemas = [
   // Auth Logs
   `CREATE TABLE IF NOT EXISTS login_logs (
       id BIGINT AUTO_INCREMENT PRIMARY KEY,
-      admin_id BIGINT NOT NULL,
+      admin_id BIGINT NULL,
       ip_address VARCHAR(45),
       user_agent TEXT,
       status ENUM('success', 'failed') DEFAULT 'success',
@@ -253,6 +254,57 @@ export const schemas = [
       platform VARCHAR(100) NOT NULL,
       url VARCHAR(255) NOT NULL,
       icon VARCHAR(100),
+      sort_order INT DEFAULT 0,
+      is_active BOOLEAN DEFAULT TRUE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  )`,
+
+  // Education
+  `CREATE TABLE IF NOT EXISTS education (
+      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+      institution VARCHAR(255) NOT NULL,
+      degree VARCHAR(255) NOT NULL,
+      field_of_study VARCHAR(255),
+      start_year VARCHAR(20),
+      end_year VARCHAR(20),
+      gpa VARCHAR(50),
+      sort_order INT DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  )`,
+
+  // Certifications
+  `CREATE TABLE IF NOT EXISTS certifications (
+      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      issuer VARCHAR(255) NOT NULL,
+      issue_date VARCHAR(50),
+      credential_url VARCHAR(255),
+      sort_order INT DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  )`,
+
+  // Achievements
+  `CREATE TABLE IF NOT EXISTS achievements (
+      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      organization VARCHAR(255),
+      description TEXT,
+      year VARCHAR(20),
+      sort_order INT DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  )`,
+
+  // Services
+  `CREATE TABLE IF NOT EXISTS services (
+      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      icon VARCHAR(100) DEFAULT 'code',
+      tags JSON,
       sort_order INT DEFAULT 0,
       is_active BOOLEAN DEFAULT TRUE,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

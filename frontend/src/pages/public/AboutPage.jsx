@@ -7,6 +7,10 @@ import { useSettings } from '../../context/SettingsContext.jsx'
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
 import TiltCard from '../../components/animations/TiltCard.jsx'
 
+import EducationSection from '../../components/public/EducationSection.jsx'
+import AwardsSection from '../../components/public/AwardsSection.jsx'
+import CtaBanner from '../../components/public/CtaBanner.jsx'
+
 export default function AboutPage() {
   const { settings } = useSettings()
   const [experience, setExperience] = useState([])
@@ -41,7 +45,7 @@ export default function AboutPage() {
               <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full mb-10"></div>
               <div
                 className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-4xl font-light prose prose-invert whitespace-pre-wrap"
-                dangerouslySetInnerHTML={{ __html: (settings.about_long || settings.about_text || '<p>Tell your story here...</p>') }}
+                dangerouslySetInnerHTML={{ __html: (settings.about_long || settings.about_text || '<p>Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, Python, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, and deploying production applications.</p>') }}
               />
             </div>
           </ScrollReveal>
@@ -96,32 +100,17 @@ export default function AboutPage() {
             </div>
           )}
 
-          {/* Skills */}
-          {Object.keys(grouped).length > 0 && (
-            <div className="mb-20">
-              <ScrollReveal>
-                <h2 className="text-3xl font-bold font-display text-white mb-12">Technical Skills</h2>
-              </ScrollReveal>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {Object.entries(grouped).map(([cat, items], ci) => (
-                  <ScrollReveal key={cat} delay={ci * 0.1}>
-                    <TiltCard>
-                      <div className="card p-8 border-slate-800/80 bg-slate-900/60 backdrop-blur-xl h-full shadow-xl border border-white/5">
-                    <h3 className="text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3">{cat}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {items.map(s => (
-                        <span key={s.id} className="tech-tag text-xs">{s.name}</span>
-                      ))}
-                    </div>
-                      </div>
-                    </TiltCard>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
+
+      {/* Education & Certifications */}
+      <EducationSection />
+
+      {/* Awards & Recognition */}
+      <AwardsSection />
+
+      {/* Interactive CTA Banner */}
+      <CtaBanner />
     </>
   )
 }

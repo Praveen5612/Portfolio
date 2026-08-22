@@ -31,3 +31,18 @@ export const deleteResume = asyncHandler(async (req, res) => {
   await resumeService.deleteResume(req.params.id);
   return successResponse(res, 200, 'Resume deleted');
 });
+
+export const getEducation = asyncHandler(async (req, res) => {
+  const data = await resumeService.getEducation();
+  return successResponse(res, 200, 'Education retrieved', data);
+});
+
+export const getCertifications = asyncHandler(async (req, res) => {
+  const data = await resumeService.getCertifications();
+  return successResponse(res, 200, 'Certifications retrieved', data);
+});
+
+export const getAchievements = asyncHandler(async (req, res) => {
+  const data = await resumeService.getAchievements();
+  return successResponse(res, 200, 'Achievements retrieved', data);
+});

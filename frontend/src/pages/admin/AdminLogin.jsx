@@ -99,12 +99,6 @@ export default function AdminLogin() {
               ) : 'Sign In'}
             </button>
           </form>
-
-          <div className="mt-6 pt-6 border-t border-slate-700">
-            <p className="text-xs text-slate-600 text-center">
-              Default: admin@portfolio.com / Admin@123
-            </p>
-          </div>
         </div>
       </motion.div>
     </div>

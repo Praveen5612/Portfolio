@@ -40,6 +40,18 @@ class ResumeService {
     await resumeModel.deleteResume(id);
     return true;
   }
+
+  async getEducation() {
+    return await resumeModel.getEducation();
+  }
+
+  async getCertifications() {
+    return await resumeModel.getCertifications();
+  }
+
+  async getAchievements() {
+    return await resumeModel.getAchievements();
+  }
 }
 
 export default new ResumeService();

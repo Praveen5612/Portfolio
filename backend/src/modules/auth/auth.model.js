@@ -10,17 +10,25 @@ class AuthModel {
   }
 
   async logLoginAttempt(adminId, ipAddress, userAgent, status) {
-    await pool.execute(
-      'INSERT INTO login_logs (admin_id, ip_address, user_agent, status) VALUES (?,?,?,?)',
-      [adminId, ipAddress, userAgent, status]
-    );
+    try {
+      await pool.execute(
+        'INSERT INTO login_logs (admin_id, ip_address, user_agent, status) VALUES (?,?,?,?)',
+        [adminId, ipAddress, userAgent, status]
+      );
+    } catch (err) {
+      // Non-blocking log insertion failure fallback
+    }
   }
 
-  async logFailedAttempt(ipAddress, status) {
-    await pool.execute(
-      'INSERT INTO login_logs (ip_address, status) VALUES (?,?)',
-      [ipAddress, status]
-    );
+  async logFailedAttempt(ipAddress, status = 'failed', userAgent = null, adminId = null) {
+    try {
+      await pool.execute(
+        'INSERT INTO login_logs (admin_id, ip_address, user_agent, status) VALUES (?,?,?,?)',
+        [adminId, ipAddress, userAgent, status]
+      );
+    } catch (err) {
+      // Non-blocking log insertion failure fallback
+    }
   }
 
   async updateLastLogin(adminId) {

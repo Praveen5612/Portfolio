@@ -67,8 +67,8 @@ function AppContent() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/resume" element={<ResumePage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
+        {/* <Route path="/blog" element={<BlogPage />} /> */}
+        {/* <Route path="/blog/:slug" element={<BlogPostPage />} /> */}
       </Route>
 
       {/* Admin Routes */}

@@ -7,7 +7,7 @@ class AuthService {
     const admin = await authModel.findAdminByEmail(email);
 
     if (!admin) {
-      await authModel.logFailedAttempt(ipAddress, 'failed');
+      await authModel.logFailedAttempt(ipAddress, 'failed', userAgent, null);
       const err = new Error('Invalid credentials');
       err.statusCode = 401;
       throw err;
