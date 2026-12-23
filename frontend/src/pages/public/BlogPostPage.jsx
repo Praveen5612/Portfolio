@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { safeHtml } from '../../utils/sanitize.js'
 import { useParams, Link } from 'react-router'
 import { motion } from 'motion/react'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
@@ -47,7 +48,7 @@ export default function BlogPostPage() {
 
             <div
               className="prose prose-invert prose-slate max-w-none text-slate-300 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={safeHtml(post.content)}
             />
           </motion.article>
         </div>

@@ -10,7 +10,7 @@ import { env } from '../config/env.js';
 import logger from '../core/logger.js';
 import { ROLES } from '../core/constants.js';
 import { hashPassword } from '../utils/hash.js';
-import { schemas, INDEXES, FOREIGN_KEYS } from './schema.js';
+import { schemas, COLUMNS, INDEXES, FOREIGN_KEYS } from './schema.js';
 
 const q = (sql, params) => pool.query(sql, params).then(([rows]) => rows);
 
@@ -35,6 +35,13 @@ const updatedAtTriggers = async () => {
              FOR EACH ROW EXECUTE FUNCTION set_updated_at()`);
   }
   logger.info(`updated_at triggers: ${tables.length} tables`);
+};
+
+const addColumns = async () => {
+  for (const [table, column, definition] of COLUMNS) {
+    await q(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column} ${definition}`);
+  }
+  logger.info(`Columns: ${COLUMNS.length} checked`);
 };
 
 const createIndexes = async () => {
@@ -87,6 +94,7 @@ const ensureAdmin = async () => {
 try {
   logger.info(`Migrating ${env.db.name} on ${env.db.host}:${env.db.port}`);
   await createTables();
+  await addColumns();
   await updatedAtTriggers();
   await createIndexes();
   await createForeignKeys();

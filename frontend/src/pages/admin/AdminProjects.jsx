@@ -4,7 +4,7 @@ import { PlusIcon, PencilIcon, TrashIcon, EyeIcon, EyeSlashIcon } from '@heroico
 import toast from 'react-hot-toast'
 import { projectsApi } from '../../services/projects.api.js'
 
-const EMPTY = { title: '', description: '', long_description: '', tech_stack: '', live_url: '', github_url: '', is_featured: false, sort_order: 0, meta_title: '', meta_description: '', status: 'published', is_published: true }
+const EMPTY = { title: '', description: '', long_description: '', tech_stack: '', live_url: '', github_url: '', is_featured: false, sort_order: 0, meta_title: '', meta_description: '', is_published: true }
 
 export default function AdminProjects() {
   const [projects, setProjects] = useState([])
@@ -27,7 +27,6 @@ export default function AdminProjects() {
       ...EMPTY,
       ...p,
       live_url: p.url || '',
-      status: p.is_published ? 'published' : 'draft',
       tech_stack: Array.isArray(p.tech_stack) ? p.tech_stack.join(', ') : p.tech_stack || '',
       is_featured: !!p.featured,
       is_published: !!p.is_published
@@ -136,10 +135,10 @@ export default function AdminProjects() {
                   </div>
                 </td>
                 <td>
-                  <span className={p.status === 'published' ? 'badge-green' : 'badge-gray'}>{p.status}</span>
+                  <span className={p.is_published ? 'badge-green' : 'badge-gray'}>{p.is_published ? 'published' : 'draft'}</span>
                 </td>
                 <td>
-                  <span className={p.is_featured ? 'badge-yellow' : 'badge-gray'}>{p.is_featured ? 'Yes' : 'No'}</span>
+                  <span className={p.featured ? 'badge-yellow' : 'badge-gray'}>{p.featured ? 'Yes' : 'No'}</span>
                 </td>
                 <td>
                   <div className="flex items-center gap-2">
@@ -196,14 +195,6 @@ export default function AdminProjects() {
                 <div>
                   <label className="label">GitHub URL</label>
                   <input className="input" type="url" value={form.github_url} onChange={set('github_url')} />
-                </div>
-                <div>
-                  <label className="label">Status</label>
-                  <select className="input" value={form.status} onChange={set('status')}>
-                    <option value="published">Published</option>
-                    <option value="draft">Draft</option>
-                    <option value="archived">Archived</option>
-                  </select>
                 </div>
                 <div>
                   <label className="label">Sort Order</label>

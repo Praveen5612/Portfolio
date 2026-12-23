@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { safeHtml } from '../../utils/sanitize.js'
 import { Link } from 'react-router'
 import { motion, AnimatePresence } from 'motion/react'
 import { ArrowDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
@@ -71,7 +72,7 @@ export default function HomePage() {
           <motion.h1
             variants={fadeUp} initial="hidden" animate="show" custom={1}
             className="text-5xl md:text-7xl font-bold leading-tight mb-6 font-display"
-            dangerouslySetInnerHTML={{ __html: settings.hero_title || 'Hi, I\'m <span class="gradient-text">Your Name</span>' }}
+            dangerouslySetInnerHTML={safeHtml(settings.hero_title || 'Hi, I\'m <span class="gradient-text">Your Name</span>')}
           />
 
           <motion.div

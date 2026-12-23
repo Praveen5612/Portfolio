@@ -13,7 +13,7 @@ const toPublishedFlag = (statusOrPublished) =>
 
 const uploadedPaths = (files) => (files ?? []).map((file) => publicUploadPath(UPLOAD_FOLDERS.PROJECTS, file));
 
-/** Replace undefined with null so mysql2 accepts the values. */
+/** Replace undefined with null so the database driver stores NULL. */
 const nullify = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v === undefined ? null : v]));
 
 class ProjectsService {

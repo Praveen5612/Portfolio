@@ -56,8 +56,10 @@ export default function AdminProfile() {
     if (pwForm.newPassword.length < 8) return toast.error('Password must be at least 8 characters')
     setSavingPw(true)
     try {
-      await authApi.updatePassword({ currentPassword: pwForm.currentPassword, newPassword: pwForm.newPassword })
-      toast.success('Password changed!')
+      const res = await authApi.updatePassword({ currentPassword: pwForm.currentPassword, newPassword: pwForm.newPassword })
+      // Older sessions are signed out by the server; keep this one with the new token.
+      if (res.data?.token) localStorage.setItem('token', res.data.token)
+      toast.success('Password changed! Other sessions have been signed out.')
       setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
     } catch (err) { /* Handled */ } finally { setSavingPw(false) }
   }

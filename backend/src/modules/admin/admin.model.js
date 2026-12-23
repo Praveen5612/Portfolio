@@ -2,7 +2,7 @@ import pool from '../../config/db.js';
 
 class AdminModel {
   async getAdminById(id) {
-    const [rows] = await pool.execute('SELECT id, name, email, role, avatar, is_active, last_login, created_at, updated_at FROM admins WHERE id = ?', [id]);
+    const [rows] = await pool.execute('SELECT id, name, email, role, avatar, is_active, last_login, password_changed_at, created_at, updated_at FROM admins WHERE id = ?', [id]);
     return rows[0];
   }
 
@@ -20,7 +20,7 @@ class AdminModel {
   }
 
   async updatePassword(id, hashedPassword) {
-    await pool.execute('UPDATE admins SET password=?, updated_at=NOW() WHERE id=?', [hashedPassword, id]);
+    await pool.execute('UPDATE admins SET password=?, password_changed_at=NOW() WHERE id=?', [hashedPassword, id]);
   }
 
   async getLogs(limit = 50, offset = 0) {

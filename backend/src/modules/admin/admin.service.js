@@ -1,3 +1,4 @@
+import { generateToken } from '../../utils/jwt.js';
 import { ApiError } from '../../core/ApiError.js';
 import adminModel from './admin.model.js';
 import { comparePassword, hashPassword } from '../../utils/hash.js';
@@ -26,7 +27,10 @@ class AdminService {
 
     const newHash = await hashPassword(newPassword);
     await adminModel.updatePassword(adminId, newHash);
-    return true;
+
+    // Older tokens are now rejected (see auth middleware); hand this session a fresh one.
+    const admin = await adminModel.getAdminById(adminId);
+    return generateToken({ id: admin.id, email: admin.email, role: admin.role });
   }
 
   async getLoginLogs(page, limit, offset) {

@@ -25,6 +25,12 @@ export const authenticate = async (req, res, next) => {
     return errorResponse(res, 401, 'Unauthorized', 'Account not found or inactive');
   }
 
-  req.user = admin;
+  // Tokens issued before the last password change are no longer valid.
+  if (admin.password_changed_at && payload.iat < Math.floor(new Date(admin.password_changed_at).getTime() / 1000)) {
+    return errorResponse(res, 401, 'Unauthorized', 'Session expired, please log in again');
+  }
+
+  const { password_changed_at: _changedAt, ...profile } = admin;
+  req.user = profile;
   next();
 };

@@ -19,6 +19,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "axios": "^1.23.0",
     "chart.js": "^4.6.3",
+    "dompurify": "^3.5.2",
     "locomotive-scroll": "^5.1.2",
     "motion": "^15.0.3",
     "react": "^19.3.1",

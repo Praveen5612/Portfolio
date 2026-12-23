@@ -1,0 +1,141 @@
+# Project Status
+
+Single source of truth for what has been done, what is known to be limited, and what comes next.
+Update it with every change: add a line under **Change log**, move finished roadmap items there, and
+add new items to the roadmap.
+
+_Last updated: 2026-12-23_
+
+---
+
+## Current state
+
+| Area | State |
+|---|---|
+| Frontend | React 19, React Router 8, Vite 8, Tailwind CSS 4, Motion. Admin pages lazy-loaded. |
+| Backend | Node.js 24, Express 5 (ES modules), Joi validation, JWT auth, Winston logging. |
+| Database | PostgreSQL (Aiven), 23 tables, 7 foreign keys, 21 indexes, `updated_at` triggers. TLS with CA verification. |
+| Hosting | One Vercel project: static frontend + Express API as a serverless function (`vercel.json`, `api/index.js`). Deploys on push to `main`. |
+| Content | Loaded from the 2026 resume with `npm run db:seed`. |
+| Uploads | **Not available on Vercel** (read-only file system). Works locally. See roadmap item 1. |
+
+### Database commands (run in `backend/`)
+
+| Command | What it does |
+|---|---|
+| `npm run db:check` | Read-only: connection, TLS, tables, columns, indexes, foreign keys, triggers, admins. Prints a hint on failure. |
+| `npm run db:migrate` | Creates or upgrades everything; safe to run repeatedly. Creates the first admin and prints a temporary password once. |
+| `npm run db:seed` | Replaces portfolio content (projects, skills, experience, services, education, certifications, achievements, social links) and upserts public settings. One transaction. |
+
+Run `db:migrate` against production **before** pushing code that depends on new columns.
+
+---
+
+## Change log
+
+### 2026-12-23: Restructure and cleanup
+- Environment-first configuration: `backend/.env.example` documents every variable; `config/env.js` validates them at startup.
+- Backend reorganized into `config/`, `core/`, `database/`, `middleware/`, `modules/`, `utils/`; legacy files removed.
+- Express 5 native async errors (no `asyncHandler`), consistent `{ success, message, data, meta }` responses, `ApiError`.
+
+### 2026-12-23: Dependency upgrade
+- Backend: Express 5, helmet 9, express-rate-limit 8, multer 2, nodemailer 11, bcryptjs 3, joi 18. Removed uuid, nodemon, dotenv, morgan (replaced by Node built-ins).
+- Frontend: React 19, React Router 8 (`react-router`), Vite 8, Tailwind 4, Motion; removed react-helmet-async, react-countup, react-fast-marquee (custom `CountUp` and `Marquee`).
+
+### 2026-12-23: Database review
+- Lead and message statuses aligned with the admin UI (`new/contacted/replied/closed`, `new/read/replied/archived`).
+- Added foreign keys (CASCADE for notes/replies, SET NULL for logs/clicks/downloads), indexes, UTC time zone.
+- Added `db:check` and an idempotent `db:migrate`.
+
+### 2026-12-23: MySQL → PostgreSQL
+- `pg` driver behind a small adapter in `config/db.js` (`?` placeholders, `insertId`, booleans as 0/1), so models kept one calling style.
+- Schema converted (identity columns, CHECK lists, JSONB, TIMESTAMPTZ, triggers for `updated_at`).
+- Kept MySQL behaviour where the app relied on it: case-insensitive admin email, id-or-slug lookups, dates not shifted by time zones, clean 4xx errors for bad input.
+
+### 2026-12-23: Vercel deployment fixes
+- Build: `vite` and plugins are regular dependencies (Vercel skips devDependencies with `NODE_ENV=production`).
+- Startup errors are shown as JSON with the variable name instead of `FUNCTION_INVOCATION_FAILED`.
+- `DB_SSL_CA` accepts the certificate text however it was pasted (spaces, `\n`, quotes).
+- One database connection per serverless instance with a 5 s idle timeout (Aiven free tier has ~20 connections).
+- `/api/test-db` reports an error code and plain-language hint, never secrets.
+
+### 2026-12-23: Content
+- `backend/scripts/seed_portfolio.js` rebuilt from the 2026 resume; outdated MySQL-era scripts removed.
+
+### 2026-12-23: Security and bug audit
+Security:
+- Uploads saved with an extension derived from the verified MIME type (an `.html` file can no longer be stored and served).
+- Admin-written HTML sanitized with DOMPurify (hero title, about text, blog posts).
+- `javascript:` links rejected (social links, project links: http/https/mailto only).
+- Password change revokes older sessions (`admins.password_changed_at`) and returns a fresh token.
+- Login: constant-time response for unknown emails, JWT algorithm pinned to HS256, new passwords ≥ 8 characters.
+- Login rate limit counts failed attempts only (10/hour).
+- Length limits on all public inputs; tracking `event_data` capped at 2 KB; integer-only time values.
+- Security headers on all responses (`vercel.json`); root lockfile vulnerability fixed.
+
+Bugs:
+- Project form: unchecking "Published" was overridden by a hidden status field; projects stayed public.
+- Admin project list: Status badge showed the lifecycle value; Featured badge never showed "Yes".
+- Resume download failed when the visitor had no session id; tracking is now best-effort.
+
+Verified (2026-12-23):
+- End-to-end test against a real PostgreSQL, covering migrate twice, every admin action, cascades, and each security fix.
+- Mocked API smoke test in development and production modes.
+- Headless browser test: all public pages, admin login and the 11 admin pages (22/22 checks).
+- `npm audit`: 0 vulnerabilities (root, backend, frontend).
+- Secret scan of the full git history: no credentials committed.
+
+---
+
+## Known limitations
+
+| Limitation | Impact |
+|---|---|
+| Uploads on Vercel | Project images, avatar and resume PDF uploads return 503 in production. |
+| Rate limits are per serverless instance | Login and form limits are weaker in production than locally. |
+| JWT stored in `localStorage` | An XSS bug would expose the admin token; mitigated by sanitization and validation. |
+| Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
+| Main JS bundle ~680 KB | Slower first load on mobile. |
+| Overlapping columns | `blogs.status` vs `is_published`, `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
+| No `/favicon.svg` | 404 in the browser console. |
+| Blog routes disabled in the frontend | Blog admin exists but public blog pages are not routed. |
+
+---
+
+## Roadmap
+
+Ordered by priority. Move items to the change log when done.
+
+### Priority 1: security and production readiness
+1. **Cloud storage for uploads** (Vercel Blob, Cloudinary or AWS S3): store files there, keep the URL in the database, delete on replace/remove.
+2. **Rotate credentials** that were shared during setup: Aiven database password, Gmail app password, admin password; update Vercel and `backend/.env`.
+3. **Tests in the repository + CI**: add the end-to-end PostgreSQL test and API tests under `backend/tests/`, run them with GitHub Actions on every push and pull request.
+4. **Branch protection on `main`** with required CI checks, so broken builds don't deploy.
+
+### Priority 2: hardening
+5. **Shared rate limiting** (Upstash Redis store or Vercel Firewall rules) so limits hold across instances.
+6. **httpOnly cookie sessions** instead of `localStorage` tokens (with CSRF protection).
+7. **Content-Security-Policy** for the frontend.
+8. **Error monitoring** (e.g. Sentry) for the API and frontend.
+9. **Database backups** check and restore test (Aiven backup policy for the plan in use).
+
+### Priority 3: product and quality
+10. **Enable the blog** on the public site (routes, list and post pages, sitemap entries).
+11. **Simplify overlapping columns** (single publish/status field per table) with a migration.
+12. **Performance**: split the main bundle further (charts, particles, locomotive-scroll on demand), compress images, add a favicon.
+13. **SEO**: sitemap.xml, robots.txt, Open Graph images per project.
+14. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
+15. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.
+16. **TypeScript** migration, module by module, starting with the backend.
+
+---
+
+## How to verify a change
+
+```bash
+cd backend && npm run db:check            # database reachable and up to date
+cd frontend && npm run build              # frontend builds
+curl https://<site>/api/test-db           # production database connection
+```
+
+After deploying, load the home page, log in to `/admin`, and open the dashboard.

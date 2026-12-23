@@ -14,8 +14,8 @@ export const updateProfile = async (req, res) => {
 
 export const updatePassword = async (req, res) => {
   const { currentPassword, newPassword } = req.body;
-  await adminService.updatePassword(req.user.id, currentPassword, newPassword);
-  return successResponse(res, 200, 'Password updated successfully');
+  const token = await adminService.updatePassword(req.user.id, currentPassword, newPassword);
+  return successResponse(res, 200, 'Password updated successfully', { token });
 };
 
 export const getLogs = async (req, res) => {

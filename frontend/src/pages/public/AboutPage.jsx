@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { safeHtml } from '../../utils/sanitize.js'
 import { motion } from 'motion/react'
 import { experienceApi } from '../../services/experience.api.js'
 import { skillsApi } from '../../services/skills.api.js'
@@ -44,7 +45,7 @@ export default function AboutPage() {
               <div className="h-1 w-24 bg-linear-to-r from-blue-500 to-emerald-500 rounded-full mb-10"></div>
               <div
                 className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-4xl font-light prose prose-invert whitespace-pre-wrap"
-                dangerouslySetInnerHTML={{ __html: (settings.about_long || settings.about_text || '<p>Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, Python, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, and deploying production applications.</p>') }}
+                dangerouslySetInnerHTML={safeHtml(settings.about_long || settings.about_text || '<p>Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, Python, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, and deploying production applications.</p>')}
               />
             </div>
           </ScrollReveal>

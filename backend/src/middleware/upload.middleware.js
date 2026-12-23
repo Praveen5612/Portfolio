@@ -5,6 +5,15 @@ import multer from 'multer';
 import { env } from '../config/env.js';
 import { ApiError } from '../core/ApiError.js';
 
+// Allowed MIME type → extension saved on disk. The extension never comes from the client's filename,
+// so a file can't be stored as .html/.svg/.js and served back as a page from this domain.
+const EXTENSIONS = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/gif': '.gif',
+  'image/webp': '.webp',
+  'application/pdf': '.pdf',
+};
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 const DOCUMENT_TYPES = ['application/pdf'];
 
@@ -12,11 +21,19 @@ const storageFor = (folder) =>
   multer.diskStorage({
     destination: (req, file, cb) => {
       const dir = path.join(env.upload.dir, folder);
-      fs.mkdirSync(dir, { recursive: true });
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+      } catch (err) {
+        // Serverless hosts (Vercel) have a read-only file system: files can't be stored there.
+        if (['EROFS', 'EACCES', 'EPERM'].includes(err.code)) {
+          return cb(new ApiError(503, 'File uploads are not available on this server (read-only file system). Use cloud storage for uploads.'));
+        }
+        return cb(err);
+      }
       cb(null, dir);
     },
     filename: (req, file, cb) => {
-      cb(null, `${crypto.randomUUID()}${path.extname(file.originalname).toLowerCase()}`);
+      cb(null, `${crypto.randomUUID()}${EXTENSIONS[file.mimetype]}`);
     },
   });
 

@@ -5,7 +5,7 @@
  */
 import pool from '../config/db.js';
 import { env } from '../config/env.js';
-import { schemas, INDEXES, FOREIGN_KEYS } from './schema.js';
+import { schemas, COLUMNS, INDEXES, FOREIGN_KEYS } from './schema.js';
 import { dbHint } from './hints.js';
 
 
@@ -27,6 +27,10 @@ try {
   const missingTables = expected.filter((t) => !tables.has(t));
   line(!missingTables.length, `Tables: ${expected.length - missingTables.length}/${expected.length} present${missingTables.length ? ` (missing: ${missingTables.join(', ')})` : ''}`);
 
+  const columns = new Set((await q(`SELECT table_name || '.' || column_name AS c FROM information_schema.columns WHERE table_schema = current_schema()`)).map((r) => r.c));
+  const missingCols = COLUMNS.filter(([t, c]) => tables.has(t) && !columns.has(`${t}.${c}`));
+  line(!missingCols.length, `Columns: ${missingCols.length ? `missing ${missingCols.map(([t, c]) => `${t}.${c}`).join(', ')}` : 'up to date'}`);
+
   const indexes = new Set((await q(`SELECT indexname AS n FROM pg_indexes WHERE schemaname = current_schema()`)).map((r) => r.n));
   const missingIdx = INDEXES.filter(([, n]) => !indexes.has(n));
   line(!missingIdx.length, `Indexes: ${INDEXES.length - missingIdx.length}/${INDEXES.length} present`);
@@ -44,7 +48,7 @@ try {
     line(n > 0, `Active admins: ${n}`);
   }
 
-  const needsMigrate = missingTables.length || missingIdx.length || missingFk.length || triggers < expectedTriggers;
+  const needsMigrate = missingTables.length || missingCols.length || missingIdx.length || missingFk.length || triggers < expectedTriggers;
   console.log(needsMigrate ? '\n→ Run "npm run db:migrate" to apply the missing pieces.\n' : '\nAll good.\n');
 } catch (err) {
   line(false, `Connection failed: ${err.code ?? ''} ${err.message}`);

@@ -2,6 +2,7 @@
  * PostgreSQL schema, applied by migrate.js (npm run db:migrate). Everything here is idempotent.
  *
  *   schemas       CREATE TABLE IF NOT EXISTS: columns only, parents before children.
+ *   COLUMNS       Columns added later; added to existing databases when missing.
  *   INDEXES       Secondary indexes for the queries the app runs.
  *   FOREIGN_KEYS  Relationships between tables.
  *
@@ -27,6 +28,7 @@ export const schemas = [
       is_active SMALLINT DEFAULT 1,
       avatar VARCHAR(255) DEFAULT NULL,
       last_login TIMESTAMPTZ DEFAULT NULL,
+      password_changed_at TIMESTAMPTZ DEFAULT NULL,
       created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
   )`,
@@ -323,6 +325,13 @@ export const schemas = [
       created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
   )`
+];
+
+/** [table, index name, columns] */
+/** Columns added after the first release: [table, column, definition]. Added when missing. */
+export const COLUMNS = [
+  // Tokens issued before this moment are rejected, so a password change logs out other sessions.
+  ['admins', 'password_changed_at', 'TIMESTAMPTZ DEFAULT NULL'],
 ];
 
 /** [table, index name, columns] */

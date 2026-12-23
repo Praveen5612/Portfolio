@@ -2,6 +2,8 @@
 
 A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Email System.
 
+> Project status, change history and roadmap: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -64,8 +66,8 @@ portfolio-system/
 ### 1. Clone & Setup
 
 ```bash
-git clone <your-repo>
-cd portfolio-system
+git clone https://github.com/Praveen5612/Portfolio.git
+cd Portfolio
 ```
 
 ### 2. Backend Setup
@@ -78,6 +80,7 @@ cp .env.example .env
 npm install                       # Node 24+ required
 npm run db:check                  # Read-only: tests the connection, lists what is missing
 npm run db:migrate                # Creates tables/columns + first admin (prints a temporary password)
+npm run db:seed                   # Optional: loads the portfolio content (replaces content tables)
 npm run dev                       # Starts on port 5000 with auto-reload
 ```
 
@@ -172,83 +175,45 @@ See [`frontend/.env.example`](frontend/.env.example).
 
 ## Deployment on Vercel
 
-### Backend
-```bash
-cd backend
-vercel --prod
-# Set all .env variables in Vercel dashboard
-```
+One Vercel project serves both parts (see `vercel.json`): the frontend is built to `frontend/dist`,
+and `/api/*` runs the Express app through `api/index.js`. Pushing to `main` deploys.
 
-### Frontend
-```bash
-cd frontend
-# Update .env: VITE_API_URL=https://your-backend.vercel.app
-vercel --prod
-```
+1. In Vercel → Project → Settings → Environment Variables, add every variable from `backend/.env.example`:
+   - `NODE_ENV=production`
+   - `FRONTEND_URL`, `PORTFOLIO_URL`, `RESUME_URL` → your live site URL
+   - `DB_SSL_CA` → the certificate **text** (from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`), not a file path
+2. Run `npm run db:migrate` locally against the production database before deploying code that needs new columns.
+3. Check `https://<your-site>/api/test-db`: it reports "Database connected", or an error code with a hint.
+
+Uploaded files can't be stored on Vercel (read-only file system); see `docs/PROJECT_STATUS.md`.
 
 ---
 
 ## Database Schema
 
-Tables: `admins`, `login_logs`, `projects`, `project_images`, `skills`, `experience`, `resumes`, `blogs`, `settings`, `social_links`, `visitors`, `visitor_sessions`, `page_views`, `visitor_events`, `resume_downloads`, `project_clicks`, `leads`, `lead_notes`, `contact_messages`, `message_replies`, `email_logs`
+PostgreSQL, 23 tables (defined in `backend/src/database/schema.js`):
 
----
+| Area | Tables |
+|---|---|
+| Admin | `admins`, `login_logs` |
+| Content | `projects`, `skills`, `work_experience`, `services`, `blogs`, `education`, `certifications`, `achievements`, `settings`, `social_links` |
+| Resume | `resumes`, `resume_downloads` |
+| Leads & contact | `leads`, `lead_notes`, `contact_messages`, `message_replies` |
+| Analytics | `visitors`, `visitor_sessions`, `page_views`, `visitor_events`, `project_clicks` |
 
-## API Routes
-
-### Public
-```
-GET  /api/projects          - All published projects
-GET  /api/projects/:id      - Single project
-GET  /api/skills            - All skills
-GET  /api/experience        - Work experience
-GET  /api/resume/active     - Active resume
-GET  /api/blogs             - Blog posts
-GET  /api/blogs/:slug       - Single blog post
-GET  /api/settings/public   - Public settings
-GET  /api/settings/social-links - Social links
-POST /api/contact           - Submit contact form
-POST /api/leads             - Submit lead form
-POST /api/analytics/track   - Track visitor
-POST /api/analytics/pageview - Track page view
-POST /api/analytics/event   - Track event
-```
-
-### Admin (requires JWT)
-```
-POST /api/auth/login        - Admin login
-GET  /api/auth/me           - Current admin
-PUT  /api/auth/profile      - Update profile
-PUT  /api/auth/password     - Change password
-
-GET  /api/dashboard/stats          - Analytics overview
-GET  /api/dashboard/visitors-chart - 30-day chart
-GET  /api/dashboard/countries      - Top countries
-GET  /api/dashboard/devices        - Device breakdown
-GET  /api/dashboard/top-pages      - Most visited pages
-GET  /api/dashboard/traffic-sources - Traffic sources
-
-GET/POST/PUT/DELETE /api/projects/admin/all
-GET/POST/PUT/DELETE /api/skills/admin/all
-GET/POST/PUT/DELETE /api/experience/admin/all
-GET/POST/PUT/DELETE /api/blogs/admin/all
-GET/DELETE          /api/contact
-POST                /api/contact/:id/reply
-GET/PATCH/DELETE    /api/leads
-GET                 /api/visitors
-GET                 /api/settings
-PUT                 /api/settings
-```
+Foreign keys: notes/replies are deleted with their lead/message; logs, clicks and downloads keep their
+history (reference set to NULL) when an admin, project or resume is deleted.
 
 ---
 
 ## Security Notes
 
-1. Change `JWT_SECRET` to a random 64+ character string
-2. Change default admin password immediately
-3. Use environment variables — never commit `.env`
-4. Enable SSL for the PostgreSQL connection (`DB_SSL=true`) and paste the CA certificate text into `DB_SSL_CA`
-5. The uploads folder is served statically — consider using S3 for production
+1. `JWT_SECRET`: at least 32 random characters (`node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`)
+2. Change the temporary admin password after the first login; changing it signs out other sessions
+3. Never commit `.env` or `backend/certs/` (both are git-ignored)
+4. Keep `DB_SSL=true` and set `DB_SSL_CA` so the database certificate is verified
+5. Admin-written HTML (hero title, about text, blog posts) is sanitized before display
+6. Uploads are stored with an extension derived from the checked file type (JPEG/PNG/GIF/WebP/PDF only)
 
 ---
 
