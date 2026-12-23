@@ -1,10 +1,7 @@
 import bcrypt from 'bcryptjs';
 
-export const hashPassword = async (password) => {
-  const salt = await bcrypt.genSalt(10);
-  return bcrypt.hash(password, salt);
-};
+const SALT_ROUNDS = 10;
 
-export const comparePassword = async (password, hash) => {
-  return bcrypt.compare(password, hash);
-};
+export const hashPassword = (password) => bcrypt.hash(password, SALT_ROUNDS);
+
+export const comparePassword = (password, hash) => bcrypt.compare(password, hash);

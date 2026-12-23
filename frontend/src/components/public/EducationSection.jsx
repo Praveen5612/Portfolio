@@ -26,7 +26,7 @@ export default function EducationSection() {
             <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">
               Education & <span className="gradient-text">Certifications</span>
             </h2>
-            <div className="h-1.5 w-20 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto shadow-lg shadow-blue-500/20" />
+            <div className="h-1.5 w-20 bg-linear-to-r from-blue-500 to-indigo-500 rounded-full mx-auto shadow-lg shadow-blue-500/20" />
           </div>
         </ScrollReveal>
 

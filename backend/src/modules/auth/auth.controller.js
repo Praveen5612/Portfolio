@@ -1,18 +1,12 @@
-import { successResponse } from '../../global/response.js';
-import { asyncHandler } from '../../global/asyncHandler.js';
+import { successResponse } from '../../core/response.js';
 import authService from './auth.service.js';
+import { getClientIp, getUserAgent } from '../../utils/request.js';
 
-export const login = asyncHandler(async (req, res) => {
+export const login = async (req, res) => {
   const { email, password } = req.body;
-  const ipAddress = req.ip;
-  const userAgent = req.headers['user-agent'] || 'Unknown';
+  const data = await authService.login(email, password, getClientIp(req), getUserAgent(req));
+  return successResponse(res, 200, 'Login successful', data);
+};
 
-  const loginData = await authService.login(email, password, ipAddress, userAgent);
-
-  return successResponse(res, 200, 'Login successful', loginData);
-});
-
-export const getMe = asyncHandler(async (req, res) => {
-  // req.user is set by authenticate middleware
-  return successResponse(res, 200, 'User data retrieved', req.user);
-});
+/** Current admin profile, loaded fresh from the database by `authenticate`. */
+export const getMe = async (req, res) => successResponse(res, 200, 'User data retrieved', req.user);

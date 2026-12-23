@@ -1,88 +1,88 @@
-import { v4 as uuidv4 } from 'uuid'
 import { trackingApi } from '../services/tracking.api.js'
+import { API_BASE_URL } from '../services/api.js'
 
 const VISITOR_KEY = 'pf_visitor_id'
 const SESSION_KEY = 'pf_session_id'
 const SESSION_START_KEY = 'pf_session_start'
 
+let trackerStarted = false
+
 export const getVisitorId = () => {
   let id = localStorage.getItem(VISITOR_KEY)
-  if (!id) { id = uuidv4(); localStorage.setItem(VISITOR_KEY, id) }
+  if (!id) {
+    id = crypto.randomUUID()
+    localStorage.setItem(VISITOR_KEY, id)
+  }
   return id
 }
 
 export const getSessionId = () => {
   let id = sessionStorage.getItem(SESSION_KEY)
   if (!id) {
-    id = uuidv4()
+    id = crypto.randomUUID()
     sessionStorage.setItem(SESSION_KEY, id)
     sessionStorage.setItem(SESSION_START_KEY, Date.now().toString())
   }
   return id
 }
 
-export const initTracker = async () => {
-  try {
-    const visitorId = getVisitorId()
-    const sessionId = getSessionId()
-    const referrer = document.referrer
-    const urlParams = new URLSearchParams(window.location.search)
-
-    await trackingApi.trackVisitorStart({
-      visitor_id: visitorId,
-      session_id: sessionId,
-      referrer,
-      utm_source: urlParams.get('utm_source') || '',
-      utm_medium: urlParams.get('utm_medium') || '',
-      utm_campaign: urlParams.get('utm_campaign') || '',
-      page: window.location.pathname,
-    })
-    return { visitorId, sessionId }
-  } catch { return { visitorId: getVisitorId(), sessionId: getSessionId() } }
+/** Sends the session-end beacon (reliable during page unload). */
+const endSession = () => {
+  const sessionId = sessionStorage.getItem(SESSION_KEY)
+  if (!sessionId) return
+  const startTime = Number(sessionStorage.getItem(SESSION_START_KEY))
+  const timeSpent = startTime ? Math.round((Date.now() - startTime) / 1000) : 0
+  const body = new Blob([JSON.stringify({ session_id: sessionId, time_spent: timeSpent })], { type: 'application/json' })
+  navigator.sendBeacon(`${API_BASE_URL}/analytics/session-end`, body)
 }
 
-export const trackPage = async (pagePath, pageTitle) => {
-  try {
-    await trackingApi.trackPageView({
+/**
+ * Registers the visitor/session once per page load (safe to call repeatedly,
+ * e.g. from StrictMode's double-invoked effects) and ends the session on unload.
+ */
+export const startTracking = () => {
+  if (trackerStarted) return
+  trackerStarted = true
+
+  const params = new URLSearchParams(window.location.search)
+  trackingApi
+    .trackVisitorStart({
+      visitor_id: getVisitorId(),
+      session_id: getSessionId(),
+      referrer: document.referrer,
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      page: window.location.pathname,
+    })
+    .catch(() => {})
+
+  window.addEventListener('pagehide', endSession)
+}
+
+export const trackPage = (pagePath, pageTitle) =>
+  trackingApi
+    .trackPageView({
       visitor_id: getVisitorId(),
       session_id: getSessionId(),
       page_path: pagePath,
       page_title: pageTitle,
       time_on_page: 0,
     })
-  } catch {}
-}
+    .catch(() => {})
 
-export const trackEvent = async (eventType, eventData = {}, pagePath) => {
-  try {
-    await trackingApi.trackEvent({
+export const trackEvent = (eventType, eventData = {}, pagePath = window.location.pathname) =>
+  trackingApi
+    .trackEvent({
       visitor_id: getVisitorId(),
       session_id: getSessionId(),
       event_type: eventType,
       event_data: eventData,
-      page_path: pagePath || window.location.pathname,
+      page_path: pagePath,
     })
-  } catch {}
-}
+    .catch(() => {})
 
-export const trackProjectClick = async (projectId, clickType = 'view') => {
-  try {
-    await trackingApi.trackProjectClick({
-      visitor_id: getVisitorId(),
-      project_id: projectId,
-      click_type: clickType,
-    })
-  } catch {}
-}
-
-export const endSession = () => {
-  const sessionId = sessionStorage.getItem(SESSION_KEY)
-  const startTime = sessionStorage.getItem(SESSION_START_KEY)
-  if (!sessionId) return
-  const timeSpent = startTime ? Math.round((Date.now() - parseInt(startTime)) / 1000) : 0
-  
-  // Use navigator.sendBeacon for reliable async tracking during page unload
-  const data = JSON.stringify({ session_id: sessionId, time_spent: timeSpent });
-  const blob = new Blob([data], { type: 'application/json' });
-  navigator.sendBeacon('/api/analytics/session-end', blob);
-}
+export const trackProjectClick = (projectId, clickType = 'view') =>
+  trackingApi
+    .trackProjectClick({ visitor_id: getVisitorId(), project_id: projectId, click_type: clickType })
+    .catch(() => {})

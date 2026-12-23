@@ -1,8 +1,8 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import geoip from 'geoip-lite';
 import UAParser from 'ua-parser-js';
 import analyticsModel from './analytics.model.js';
-import logger from '../../global/logger.js';
+import logger from '../../core/logger.js';
 
 class AnalyticsService {
   _getGeoData(ip) {
@@ -64,17 +64,17 @@ class AnalyticsService {
         isReturning = true;
         await analyticsModel.updateReturningVisitor(visitorId);
       } else {
-        visitorId = uuidv4();
+        visitorId = randomUUID();
         await analyticsModel.createVisitor(visitorId, ip, geo, uaData);
       }
 
-      const sessionId = data.session_id || uuidv4();
+      const sessionId = data.session_id || randomUUID();
       await analyticsModel.createSession(visitorId, sessionId, data, trafficSource);
 
       return { visitorId, sessionId, isReturning };
     } catch (err) {
       logger.error(`Track visitor error: ${err.message}`);
-      return { visitorId: uuidv4(), sessionId: uuidv4(), isReturning: false };
+      return { visitorId: randomUUID(), sessionId: randomUUID(), isReturning: false };
     }
   }
 

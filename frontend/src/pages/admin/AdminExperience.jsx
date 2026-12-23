@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PlusIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import { experienceApi } from '../../services/experience.api.js'
 
@@ -107,7 +107,7 @@ export default function AdminExperience() {
       </div>
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
             <div className="p-5 border-b border-slate-700 flex items-center justify-between">
               <h3 className="text-white font-semibold">{editing ? 'Edit Experience' : 'Add Experience'}</h3>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { motion } from 'motion/react'
 import { ArrowDownTrayIcon, DocumentTextIcon, EyeIcon, AcademicCapIcon, TrophyIcon } from '@heroicons/react/24/outline'
 import { resumeApi } from '../../services/resume.api.js'
 import { experienceApi } from '../../services/experience.api.js'
@@ -49,7 +48,7 @@ export default function ResumePage() {
 
   return (
     <>
-      <Helmet><title>{`Resume | ${settings.site_name || 'Portfolio'}`}</title></Helmet>
+      <title>{`Resume | ${settings.site_name || 'Portfolio'}`}</title>
       <section className="py-20 min-h-screen bg-slate-950">
         <div className="container-custom max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12 border-b border-slate-800 pb-8">
@@ -177,7 +176,7 @@ export default function ResumePage() {
                       <div key={a.id} className="card p-4 bg-slate-900/70 border-white/5 rounded-xl">
                         <div className="flex justify-between items-start gap-2 mb-1">
                           <h4 className="text-white font-bold text-sm">{a.title}</h4>
-                          {a.year && <span className="text-xs text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">{a.year}</span>}
+                          {a.year && <span className="text-xs text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded-sm border border-amber-500/20">{a.year}</span>}
                         </div>
                         <p className="text-slate-400 text-xs mb-1">{a.organization}</p>
                         {a.description && <p className="text-slate-300 text-xs leading-relaxed">{a.description}</p>}

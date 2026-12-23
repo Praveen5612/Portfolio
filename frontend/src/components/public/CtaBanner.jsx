@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { Link } from 'react-router'
+import { motion } from 'motion/react'
 import { ArrowRightIcon, EnvelopeIcon } from '@heroicons/react/24/outline'
 import { FiLinkedin, FiGithub } from 'react-icons/fi'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
@@ -9,7 +9,7 @@ export default function CtaBanner() {
     <section className="py-20 bg-slate-950 relative overflow-hidden">
       <div className="container-custom relative z-10">
         <ScrollReveal>
-          <div className="relative rounded-3xl bg-gradient-to-r from-blue-900/60 via-indigo-900/60 to-purple-900/60 border border-blue-500/30 p-10 md:p-16 text-center shadow-2xl overflow-hidden backdrop-blur-2xl">
+          <div className="relative rounded-3xl bg-linear-to-r from-blue-900/60 via-indigo-900/60 to-purple-900/60 border border-blue-500/30 p-10 md:p-16 text-center shadow-2xl overflow-hidden backdrop-blur-2xl">
             <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] pointer-events-none" />
 

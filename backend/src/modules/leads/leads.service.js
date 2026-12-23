@@ -1,3 +1,4 @@
+import { ApiError } from '../../core/ApiError.js';
 import leadsModel from './leads.model.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 
@@ -10,7 +11,7 @@ class LeadsService {
   async getLead(id) {
     const lead = await leadsModel.getLeadById(id);
     if (!lead) {
-      const err = new Error('Lead not found'); err.statusCode = 404; throw err;
+      throw new ApiError(404, 'Lead not found');
     }
     const notes = await leadsModel.getLeadNotes(id);
     return { ...lead, notes };

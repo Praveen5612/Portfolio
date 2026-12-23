@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export default function Hero3D() {
   return (
@@ -14,7 +14,7 @@ export default function Hero3D() {
           ease: "linear",
           repeat: Infinity,
         }}
-        className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-gradient-to-tr from-blue-500/20 to-emerald-500/20 blur-3xl mix-blend-screen"
+        className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-linear-to-tr from-blue-500/20 to-emerald-500/20 blur-3xl mix-blend-screen"
         style={{
           boxShadow: "inset 0 0 100px rgba(59, 130, 246, 0.5), 0 0 100px rgba(16, 185, 129, 0.5)"
         }}
@@ -31,7 +31,7 @@ export default function Hero3D() {
           ease: "linear",
           repeat: Infinity,
         }}
-        className="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-gradient-to-br from-purple-500/10 to-blue-500/20 blur-2xl mix-blend-screen"
+        className="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-linear-to-br from-purple-500/10 to-blue-500/20 blur-2xl mix-blend-screen"
       />
     </div>
   );

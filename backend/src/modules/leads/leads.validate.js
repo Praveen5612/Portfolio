@@ -12,7 +12,7 @@ export const leadSchema = joi.object({
 });
 
 export const leadStatusSchema = joi.object({
-  status: joi.string().valid('new', 'contacted', 'qualified', 'lost').required(), // Example statuses
+  status: joi.string().valid('new', 'contacted', 'replied', 'closed').required(),
 });
 
 export const leadNoteSchema = joi.object({

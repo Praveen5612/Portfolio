@@ -17,8 +17,9 @@ class SettingsModel {
       await conn.beginTransaction();
       for (const [key, value] of Object.entries(updatesObj)) {
         await conn.execute(
-          `INSERT INTO settings (key_name, value) VALUES (?,?) ON DUPLICATE KEY UPDATE value=?, updated_at=NOW()`,
-          [key, value, value]
+          `INSERT INTO settings (key_name, value) VALUES (?,?)
+           ON CONFLICT (key_name) DO UPDATE SET value = EXCLUDED.value`,
+          [key, value]
         );
       }
       await conn.commit();

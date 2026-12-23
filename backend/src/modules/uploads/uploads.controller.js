@@ -1,22 +1,23 @@
-import { successResponse } from '../../global/response.js';
-import { asyncHandler } from '../../global/asyncHandler.js';
-import pool from '../../config/db.js';
+import { ApiError } from '../../core/ApiError.js';
+import { successResponse } from '../../core/response.js';
+import { UPLOAD_FOLDERS } from '../../core/constants.js';
+import { publicUploadPath } from '../../middleware/upload.middleware.js';
+import { deleteUploadedFile } from '../../utils/file.js';
+import adminModel from '../admin/admin.model.js';
 
-export const uploadProfileAvatar = asyncHandler(async (req, res) => {
-  if (!req.file) {
-    const err = new Error('No file uploaded'); err.statusCode = 400; throw err;
-  }
-  const path = `/uploads/profile/${req.file.filename}`;
-  // Update admin avatar (assuming only 1 admin for portfolio)
-  await pool.execute('UPDATE admins SET avatar=? WHERE id=?', [path, req.user.id]);
-  
+export const uploadProfileAvatar = async (req, res) => {
+  if (!req.file) throw ApiError.badRequest('No file uploaded');
+
+  const path = publicUploadPath(UPLOAD_FOLDERS.PROFILE, req.file);
+  const previous = req.user.avatar;
+
+  await adminModel.updateAvatar(req.user.id, path);
+  if (previous && previous !== path) await deleteUploadedFile(previous);
+
   return successResponse(res, 200, 'Avatar updated', { path });
-});
+};
 
-export const uploadGenericFile = asyncHandler(async (req, res) => {
-  if (!req.file) {
-    const err = new Error('No file uploaded'); err.statusCode = 400; throw err;
-  }
-  const path = `/uploads/misc/${req.file.filename}`;
-  return successResponse(res, 201, 'File uploaded', { path });
-});
+export const uploadGenericFile = async (req, res) => {
+  if (!req.file) throw ApiError.badRequest('No file uploaded');
+  return successResponse(res, 201, 'File uploaded', { path: publicUploadPath(UPLOAD_FOLDERS.MISC, req.file) });
+};

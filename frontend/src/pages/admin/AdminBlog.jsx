@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PlusIcon, PencilIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/outline'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import { blogsApi } from '../../services/blogs.api.js'
 
@@ -95,7 +95,7 @@ export default function AdminBlog() {
               <tr key={p.id}>
                 <td>
                   <div className="flex items-center gap-3">
-                    {p.thumbnail && <img src={`${import.meta.env.VITE_API_URL}${p.thumbnail}`} alt="" className="w-10 h-8 rounded object-cover bg-slate-700" />}
+                    {p.thumbnail && <img src={`${import.meta.env.VITE_API_URL}${p.thumbnail}`} alt="" className="w-10 h-8 rounded-sm object-cover bg-slate-700" />}
                     <div>
                       <p className="text-white text-sm font-medium line-clamp-1">{p.title}</p>
                       <div className="flex gap-1 mt-0.5">
@@ -130,7 +130,7 @@ export default function AdminBlog() {
       </div>
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
             <div className="p-5 border-b border-slate-700 flex items-center justify-between">
               <h3 className="text-white font-semibold">{editing ? 'Edit Post' : 'New Post'}</h3>

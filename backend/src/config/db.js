@@ -1,93 +1,127 @@
-import mysql from 'mysql2/promise';
+import pg from 'pg';
 import { env } from './env.js';
+import logger from '../core/logger.js';
 
-const poolConfig = {
-  host: env.db.host,
-  port: env.db.port,
-  user: env.db.user,
-  password: env.db.password,
-  database: env.db.name,
-  waitForConnections: true,
-  connectionLimit: 10,
-  maxIdle: 10,
-  idleTimeout: 30000,
-  queueLimit: 0,
-  enableKeepAlive: true,
-  keepAliveInitialDelay: 10000,
-  connectTimeout: 20000,
-};
+/*
+ * PostgreSQL pool behind a small adapter, so every model uses one calling convention:
+ *
+ *   const [rows] = await pool.execute('SELECT * FROM x WHERE id = ?', [id]);
+ *   const [result] = await pool.execute('INSERT INTO x (a, b) VALUES (?, ?)', [a, b]);
+ *   result.insertId, result.affectedRows
+ *
+ * What the adapter does: `?` placeholders become $1, $2, ...; JS booleans are sent as 1/0 (flag
+ * columns are SMALLINT); INSERTs get `RETURNING id` so insertId works.
+ */
 
-if (env.db.ssl) {
-  poolConfig.ssl = { rejectUnauthorized: false };
-}
+// Counts (BIGINT) and AVG (NUMERIC) come back as numbers, not strings. Values here stay far below 2^53.
+pg.types.setTypeParser(pg.types.builtins.INT8, Number);
+pg.types.setTypeParser(pg.types.builtins.NUMERIC, Number);
+// DATE columns stay 'YYYY-MM-DD' so no time zone can shift them by a day.
+pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
+// JS Date parameters are sent as UTC (pg defaults to the machine's local zone, which shifts dates).
+pg.defaults.parseInputDatesAsUTC = true;
 
-let pool;
+// Network drops plus Postgres "admin shutdown" / "connection failure" SQLSTATEs.
+const TRANSIENT_CODES = new Set(['ENOTFOUND', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '08006', '08003']);
 
-if (!global.pool) {
-  pool = mysql.createPool(poolConfig);
+const isTransientError = (err) =>
+  Boolean(err) &&
+  (TRANSIENT_CODES.has(err.code) || /ECONNRESET|Connection terminated unexpectedly/.test(err.message ?? ''));
 
-  // Helper to check for transient connection/DNS errors
-  const isTransientError = (err) => {
-    if (!err) return false;
-    const code = err.code || '';
-    const msg = err.message || '';
-    return (
-      code === 'ENOTFOUND' ||
-      code === 'ECONNRESET' ||
-      code === 'PROTOCOL_CONNECTION_LOST' ||
-      code === 'ETIMEDOUT' ||
-      code === 'EPIPE' ||
-      code === 'ER_NET_READ_INTERRUPTED' ||
-      msg.includes('ENOTFOUND') ||
-      msg.includes('ECONNRESET') ||
-      msg.includes('Connection lost')
-    );
-  };
-
-  // Wrap query with single auto-retry for transient cloud database connection drops
-  const rawQuery = pool.query.bind(pool);
-  pool.query = async function (...args) {
-    try {
-      return await rawQuery(...args);
-    } catch (err) {
-      if (isTransientError(err)) {
-        console.warn(`[MySQL Warning] Transient network error (${err.code || err.message}). Retrying query...`);
-        await new Promise((resolve) => setTimeout(resolve, 250));
-        return await rawQuery(...args);
-      }
-      throw err;
+/** Convert `?` placeholders to `$n`, leaving quoted text and $$-bodies alone. */
+const toPgPlaceholders = (sql) => {
+  if (!sql.includes('?')) return sql;
+  let index = 0;
+  let quote = null;
+  let out = '';
+  for (const ch of sql) {
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (ch === '?') {
+      out += `$${++index}`;
+      continue;
     }
-  };
-
-  // Wrap execute with single auto-retry
-  const rawExecute = pool.execute.bind(pool);
-  pool.execute = async function (...args) {
-    try {
-      return await rawExecute(...args);
-    } catch (err) {
-      if (isTransientError(err)) {
-        console.warn(`[MySQL Warning] Transient network error (${err.code || err.message}). Retrying execute...`);
-        await new Promise((resolve) => setTimeout(resolve, 250));
-        return await rawExecute(...args);
-      }
-      throw err;
-    }
-  };
-
-  global.pool = pool;
-} else {
-  pool = global.pool;
-}
-
-export const testConnection = async () => {
-  try {
-    const conn = await pool.getConnection();
-    console.log('✅ Database connected successfully');
-    conn.release();
-  } catch (err) {
-    console.error('❌ Database connection failed:', err.message);
-    throw err;
+    out += ch;
   }
+  return out;
 };
+
+const toPgValue = (value) => {
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  return value === undefined ? null : value;
+};
+
+const isInsert = (sql) => /^\s*INSERT\s/i.test(sql);
+
+/** Run on a pool or client; returns [rows, fields] for reads, [{ insertId, affectedRows }] for writes. */
+const run = async (target, sql, params = []) => {
+  let text = toPgPlaceholders(sql);
+  if (isInsert(text) && !/\bRETURNING\b/i.test(text)) text = `${text.trimEnd().replace(/;$/, '')} RETURNING id`;
+
+  const result = await target.query(text, params.map(toPgValue));
+
+  if (result.command === 'SELECT') return [result.rows, result.fields];
+  return [{ insertId: result.rows?.[0]?.id ?? null, affectedRows: result.rowCount ?? 0, rows: result.rows }];
+};
+
+const withRetry = (fn) =>
+  async (...args) => {
+    try {
+      return await fn(...args);
+    } catch (err) {
+      if (!isTransientError(err)) throw err;
+      logger.warn(`[DB] Transient error (${err.code || err.message}); retrying`);
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return fn(...args);
+    }
+  };
+
+const createPool = () => {
+  const pgPool = new pg.Pool({
+    host: env.db.host,
+    port: env.db.port,
+    user: env.db.user,
+    password: env.db.password,
+    database: env.db.name,
+    max: 10,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 20_000,
+    keepAlive: true,
+    // Sessions run in UTC so local dev and Vercel agree.
+    options: '-c timezone=UTC',
+    // With a CA certificate the server is verified; without one the link is encrypted but unverified.
+    ssl: env.db.ssl ? (env.db.sslCa ? { ca: env.db.sslCa, rejectUnauthorized: true } : { rejectUnauthorized: false }) : false,
+  });
+
+  // A dropped idle connection must not crash the process; the pool replaces it.
+  pgPool.on('error', (err) => logger.warn(`[DB] Idle client error: ${err.message}`));
+
+  const query = withRetry((sql, params) => run(pgPool, sql, params));
+
+  return {
+    query,
+    execute: query,
+    /** One dedicated connection, for transactions. Always release() it. */
+    async getConnection() {
+      const client = await pgPool.connect();
+      const clientQuery = (sql, params) => run(client, sql, params);
+      return {
+        query: clientQuery,
+        execute: clientQuery,
+        beginTransaction: () => client.query('BEGIN'),
+        commit: () => client.query('COMMIT'),
+        rollback: () => client.query('ROLLBACK'),
+        release: () => client.release(),
+      };
+    },
+    end: () => pgPool.end(),
+  };
+};
+
+// Reuse one pool across hot reloads and warm serverless invocations.
+globalThis.__portfolioPool ??= createPool();
+const pool = globalThis.__portfolioPool;
 
 export default pool;

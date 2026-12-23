@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { useParams, Link } from 'react-router'
+import { motion } from 'motion/react'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import { blogsApi } from '../../services/blogs.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
@@ -21,10 +20,8 @@ export default function BlogPostPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${post.meta_title || post.title} | ${settings.site_name || 'Portfolio'}`}</title>
-        <meta name="description" content={post.meta_description || post.excerpt} />
-      </Helmet>
+      <title>{`${post.meta_title || post.title} | ${settings.site_name || 'Portfolio'}`}</title>
+      <meta name="description" content={post.meta_description || post.excerpt} />
       <section className="py-20">
         <div className="container-custom max-w-3xl">
           <Link to="/blog" className="btn-ghost mb-8 inline-flex">

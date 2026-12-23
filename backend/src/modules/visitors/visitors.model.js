@@ -15,14 +15,14 @@ class VisitorsModel {
       params.push(filters.device_type);
     }
 
-    const [rows] = await pool.execute(
+    const [rows] = await pool.query(
       `SELECT v.*, COUNT(pv.id) as total_pages_viewed 
        FROM visitors v
        LEFT JOIN page_views pv ON v.visitor_id = pv.visitor_id
        ${where}
        GROUP BY v.id
        ORDER BY v.last_visit DESC LIMIT ? OFFSET ?`,
-      [...params, String(limit), String(offset)]
+      [...params, limit, offset]
     );
     
     const [count] = await pool.execute(`SELECT COUNT(*) as total FROM visitors ${where}`, params);

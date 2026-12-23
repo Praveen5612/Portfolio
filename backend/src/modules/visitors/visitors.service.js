@@ -1,3 +1,4 @@
+import { ApiError } from '../../core/ApiError.js';
 import visitorsModel from './visitors.model.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
 
@@ -10,9 +11,7 @@ class VisitorsService {
   async getVisitorDetails(visitorId) {
     const data = await visitorsModel.getVisitorData(visitorId);
     if (!data) {
-      const err = new Error('Visitor not found');
-      err.statusCode = 404;
-      throw err;
+      throw new ApiError(404, 'Visitor not found');
     }
     return data;
   }

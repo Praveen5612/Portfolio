@@ -19,7 +19,7 @@ class ServicesModel {
   async createService(data) {
     const [res] = await pool.execute(
       'INSERT INTO services (title, description, icon, tags, sort_order, is_active) VALUES (?,?,?,?,?,?)',
-      [data.title, data.description, data.icon || 'code', JSON.stringify(data.tags || []), data.sort_order || 0, data.is_active ?? 1]
+      [data.title, data.description, data.icon || 'code', JSON.stringify(data.tags || []), data.sort_order || 0, data.is_active ? 1 : 0]
     );
     return res.insertId;
   }
@@ -27,7 +27,7 @@ class ServicesModel {
   async updateService(id, data) {
     await pool.execute(
       'UPDATE services SET title=?, description=?, icon=?, tags=?, sort_order=?, is_active=?, updated_at=NOW() WHERE id=?',
-      [data.title, data.description, data.icon || 'code', JSON.stringify(data.tags || []), data.sort_order || 0, data.is_active ?? 1, id]
+      [data.title, data.description, data.icon || 'code', JSON.stringify(data.tags || []), data.sort_order || 0, data.is_active ? 1 : 0, id]
     );
   }
 

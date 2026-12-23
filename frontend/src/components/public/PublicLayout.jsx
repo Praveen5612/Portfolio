@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Outlet, Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Outlet, Link, useLocation } from 'react-router'
+import { motion, AnimatePresence } from 'motion/react'
 import { useSettings } from '../../context/SettingsContext.jsx'
 import LeadPopup from './LeadPopup.jsx'
-import { trackPage } from '../../utils/analytics.js'
+import LocomotiveScroll from 'locomotive-scroll'
+import { startTracking, trackPage } from '../../utils/analytics.js'
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -19,6 +20,13 @@ export default function PublicLayout() {
   const [scrolled, setScrolled] = useState(false)
   const { settings, socialLinks } = useSettings()
   const location = useLocation()
+
+  // Public site only: visitor analytics and smooth scrolling (never on admin pages).
+  useEffect(() => {
+    startTracking()
+    const scroll = new LocomotiveScroll()
+    return () => scroll.destroy()
+  }, [])
 
   useEffect(() => {
     trackPage(location.pathname, document.title)

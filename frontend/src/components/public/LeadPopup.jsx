@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'motion/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import api from '../../utils/api.js'
 import { getVisitorId } from '../../utils/analytics.js'
@@ -50,7 +50,7 @@ export default function LeadPopup({ delay = 25000 }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-100 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
           onClick={(e) => e.target === e.currentTarget && dismiss()}
         >
           <motion.div
@@ -61,7 +61,7 @@ export default function LeadPopup({ delay = 25000 }) {
             className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="relative bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5">
+            <div className="relative bg-linear-to-r from-blue-600 to-blue-700 px-6 py-5">
               <button onClick={dismiss} className="absolute top-4 right-4 text-white/70 hover:text-white">
                 <XMarkIcon className="w-5 h-5" />
               </button>

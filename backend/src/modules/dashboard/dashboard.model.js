@@ -29,11 +29,11 @@ class DashboardModel {
 
   async getVisitorsChart() {
     const [rows] = await pool.query(`
-      SELECT DATE(started_at) as date, COUNT(*) as count 
-      FROM visitor_sessions 
-      WHERE started_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
-      GROUP BY DATE(started_at)
-      ORDER BY date ASC
+      SELECT (started_at AT TIME ZONE 'UTC')::date AS date, COUNT(*) AS count
+      FROM visitor_sessions
+      WHERE started_at >= NOW() - INTERVAL '30 days'
+      GROUP BY 1
+      ORDER BY 1 ASC
     `);
     return rows;
   }

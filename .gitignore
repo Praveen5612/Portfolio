@@ -1,10 +1,19 @@
+# Dependencies & build output
 node_modules/
-.env
 dist/
 build/
-.DS_Store
+
+# Environment files (templates are committed)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
 *.log
 logs/
+.DS_Store
+
+# Uploaded files (keep folder placeholders)
 backend/uploads/projects/*
 backend/uploads/resumes/*
 backend/uploads/profile/*
@@ -14,8 +23,5 @@ backend/uploads/blogs/*
 !backend/uploads/profile/.gitkeep
 !backend/uploads/blogs/.gitkeep
 
-.env
-.env.*
-node_modules
-dist
-build
+# Database CA certificates (kept local; on Vercel paste it into DB_SSL_CA)
+backend/certs/

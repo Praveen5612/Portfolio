@@ -1,5 +1,8 @@
+import logger from '../../core/logger.js';
+import { ApiError } from '../../core/ApiError.js';
 import resumeModel from './resume.model.js';
 import analyticsService from '../analytics/analytics.service.js';
+import { deleteUploadedFile } from '../../utils/file.js';
 
 class ResumeService {
   async getActiveResume() {
@@ -13,14 +16,21 @@ class ResumeService {
   async downloadResume(id, visitorId, sessionId, ipAddress) {
     const resume = await resumeModel.getResumeById(id);
     if (!resume) {
-      const err = new Error('Resume not found'); err.statusCode = 404; throw err;
+      throw new ApiError(404, 'Resume not found');
     }
 
     await resumeModel.incrementDownloadCount(id);
 
+    // Tracking is best-effort: a missing session or analytics hiccup must never block the download.
     if (visitorId) {
-      await resumeModel.logDownload(visitorId, id, ipAddress);
-      await analyticsService.trackEvent(visitorId, sessionId, 'resume_download', { resume_id: id }, '/resume');
+      try {
+        await resumeModel.logDownload(visitorId, id, ipAddress);
+        if (sessionId) {
+          await analyticsService.trackEvent(visitorId, sessionId, 'resume_download', { resume_id: id }, '/resume');
+        }
+      } catch (err) {
+        logger.warn(`Resume download tracking failed: ${err.message}`);
+      }
     }
 
     return resume;
@@ -28,7 +38,7 @@ class ResumeService {
 
   async uploadResume(file, version) {
     if (!file) {
-      const err = new Error('No file uploaded'); err.statusCode = 400; throw err;
+      throw new ApiError(400, 'No file uploaded');
     }
     
     await resumeModel.deactivateAllOtherResumes();
@@ -37,7 +47,10 @@ class ResumeService {
   }
 
   async deleteResume(id) {
+    const resume = await resumeModel.getResumeById(id);
+    if (!resume) throw ApiError.notFound('Resume not found');
     await resumeModel.deleteResume(id);
+    await deleteUploadedFile(resume.file_path);
     return true;
   }
 

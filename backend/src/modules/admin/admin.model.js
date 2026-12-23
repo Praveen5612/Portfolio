@@ -2,7 +2,7 @@ import pool from '../../config/db.js';
 
 class AdminModel {
   async getAdminById(id) {
-    const [rows] = await pool.execute('SELECT id, name, email, role, is_active, last_login, created_at, updated_at FROM admins WHERE id = ?', [id]);
+    const [rows] = await pool.execute('SELECT id, name, email, role, avatar, is_active, last_login, created_at, updated_at FROM admins WHERE id = ?', [id]);
     return rows[0];
   }
 
@@ -15,18 +15,22 @@ class AdminModel {
     await pool.execute('UPDATE admins SET name=?, email=?, updated_at=NOW() WHERE id=?', [name, email, id]);
   }
 
+  async updateAvatar(id, avatarPath) {
+    await pool.execute('UPDATE admins SET avatar=?, updated_at=NOW() WHERE id=?', [avatarPath, id]);
+  }
+
   async updatePassword(id, hashedPassword) {
     await pool.execute('UPDATE admins SET password=?, updated_at=NOW() WHERE id=?', [hashedPassword, id]);
   }
 
   async getLogs(limit = 50, offset = 0) {
-    const [rows] = await pool.execute(
+    const [rows] = await pool.query(
       `SELECT ll.*, a.name as admin_name 
        FROM login_logs ll 
        LEFT JOIN admins a ON ll.admin_id=a.id 
        ORDER BY ll.created_at DESC 
        LIMIT ? OFFSET ?`,
-      [String(limit), String(offset)] // Execute requires string for limits in some versions or direct numbers
+      [limit, offset],
     );
     
     // Get total

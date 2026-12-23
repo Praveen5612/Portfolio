@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Outlet, Link, useLocation, useNavigate } from 'react-router'
+import { motion, AnimatePresence } from 'motion/react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import {
   HomeIcon, FolderIcon, UserIcon, BriefcaseIcon, EnvelopeIcon,
@@ -47,7 +47,7 @@ export default function AdminLayout() {
 
       {/* Admin Info */}
       <div className="card p-3 mb-6 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0 overflow-hidden">
+        <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0 overflow-hidden">
           {admin?.avatar ? <img src={`${import.meta.env.VITE_API_URL}${admin.avatar}`} alt="" className="w-full h-full object-cover" /> : admin?.name?.[0]?.toUpperCase()}
         </div>
         <div className="min-w-0">

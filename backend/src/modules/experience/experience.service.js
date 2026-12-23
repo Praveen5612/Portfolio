@@ -1,17 +1,9 @@
 import experienceModel from './experience.model.js';
+import { parseArrayFields } from '../../utils/json.js';
 
 class ExperienceService {
-  _parseJsonField(str) {
-    if (Array.isArray(str)) return str;
-    try { return str ? JSON.parse(str) : []; } catch { return []; }
-  }
-
   _formatRows(rows) {
-    return rows.map(r => ({
-      ...r,
-      achievements: this._parseJsonField(r.achievements),
-      tech_stack: this._parseJsonField(r.tech_stack)
-    }));
+    return rows.map((row) => parseArrayFields(row, ['achievements', 'tech_stack']));
   }
 
   async getPublicExperience() {

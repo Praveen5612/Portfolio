@@ -87,7 +87,7 @@ export default function AdminProfile() {
         <h3 className="text-white font-semibold mb-4">Profile Photo</h3>
         <div className="flex items-center gap-6">
           <div className="relative">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl font-bold overflow-hidden">
+            <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl font-bold overflow-hidden">
               {admin?.avatar ? (
                 <img src={`${import.meta.env.VITE_API_URL}${admin.avatar}`} alt="" className="w-full h-full object-cover" />
               ) : admin?.name?.[0]?.toUpperCase()}

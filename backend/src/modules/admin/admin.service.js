@@ -1,3 +1,4 @@
+import { ApiError } from '../../core/ApiError.js';
 import adminModel from './admin.model.js';
 import { comparePassword, hashPassword } from '../../utils/hash.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
@@ -6,9 +7,7 @@ class AdminService {
   async getProfile(adminId) {
     const admin = await adminModel.getAdminById(adminId);
     if (!admin) {
-      const err = new Error('Admin not found');
-      err.statusCode = 404;
-      throw err;
+      throw new ApiError(404, 'Admin not found');
     }
     return admin;
   }
@@ -22,9 +21,7 @@ class AdminService {
     const hash = await adminModel.getAdminPassword(adminId);
     const isMatch = await comparePassword(currentPassword, hash);
     if (!isMatch) {
-      const err = new Error('Current password is incorrect');
-      err.statusCode = 400;
-      throw err;
+      throw new ApiError(400, 'Current password is incorrect');
     }
 
     const newHash = await hashPassword(newPassword);

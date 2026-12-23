@@ -16,10 +16,7 @@ class ContactModel {
       where = 'WHERE status = ?';
       params.push(status);
     }
-
-    const l = String(Number(limit) || 10);
-    const o = String(Number(offset) || 0);
-    const [rows] = await pool.execute(`SELECT * FROM contact_messages ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?`, [...params, l, o]);
+    const [rows] = await pool.query(`SELECT * FROM contact_messages ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?`, [...params, limit, offset]);
     const [count] = await pool.execute(`SELECT COUNT(*) as total FROM contact_messages ${where}`, params);
     
     return { messages: rows, total: count[0].total };
@@ -32,7 +29,7 @@ class ContactModel {
   }
 
   async markAsRead(id) {
-    await pool.execute("UPDATE contact_messages SET is_read=1, status=IF(status='new','read',status) WHERE id=?", [id]);
+    await pool.execute("UPDATE contact_messages SET is_read=1, status=CASE WHEN status='new' THEN 'read' ELSE status END WHERE id=?", [id]);
   }
 
   async getReplies(messageId) {

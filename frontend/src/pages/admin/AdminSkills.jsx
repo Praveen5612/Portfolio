@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PlusIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import { skillsApi } from '../../services/skills.api.js'
 
@@ -84,7 +84,7 @@ export default function AdminSkills() {
                       </div>
                     </div>
                     <div className="h-1.5 bg-slate-700 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full" style={{ width: `${skill.proficiency}%` }} />
+                      <div className="h-full bg-linear-to-r from-blue-500 to-emerald-500 rounded-full" style={{ width: `${skill.proficiency}%` }} />
                     </div>
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export default function AdminSkills() {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
             <div className="p-5 border-b border-slate-700 flex items-center justify-between">
               <h3 className="text-white font-semibold">{editing ? 'Edit Skill' : 'Add Skill'}</h3>

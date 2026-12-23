@@ -1,67 +1,70 @@
-import blogsModel from './blogs.model.js';
+import { ApiError } from '../../core/ApiError.js';
+import { UPLOAD_FOLDERS } from '../../core/constants.js';
+import { publicUploadPath } from '../../middleware/upload.middleware.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
+import { toArray, parseArrayFields } from '../../utils/json.js';
+import { slugify } from '../../utils/slug.js';
+import { deleteUploadedFile } from '../../utils/file.js';
+import blogsModel from './blogs.model.js';
+
+const format = (blog) => parseArrayFields(blog, ['tags']);
 
 class BlogsService {
-  _parseTags(tagsStr) {
-    if (Array.isArray(tagsStr)) return tagsStr;
-    try { return tagsStr ? JSON.parse(tagsStr) : []; } catch { return []; }
-  }
-
-  _formatBlogs(blogs) {
-    return blogs.map(b => ({ ...b, tags: this._parseTags(b.tags) }));
-  }
-
   async getPublicBlogs(page, limit, offset) {
     const { blogs, total } = await blogsModel.getPublicBlogs(limit, offset);
-    return { data: this._formatBlogs(blogs), meta: buildPaginationMeta(total, page, limit) };
+    return { data: blogs.map(format), meta: buildPaginationMeta(total, page, limit) };
   }
 
   async getAdminBlogs(page, limit, offset) {
     const { blogs, total } = await blogsModel.getAllAdminBlogs(limit, offset);
-    return { data: this._formatBlogs(blogs), meta: buildPaginationMeta(total, page, limit) };
+    return { data: blogs.map(format), meta: buildPaginationMeta(total, page, limit) };
   }
 
   async getBlogBySlug(slug) {
     const blog = await blogsModel.getBlogByIdOrSlug(slug);
-    if (!blog) {
-      const err = new Error('Blog not found'); err.statusCode = 404; throw err;
-    }
+    if (!blog) throw ApiError.notFound('Blog not found');
     await blogsModel.incrementViews(blog.id);
-    blog.tags = this._parseTags(blog.tags);
-    return blog;
+    return format(blog);
   }
 
   async createBlog(data, file) {
-    const slug = data.title.toLowerCase().replace(/\\s+/g, '-').replace(/[^a-z0-9-]/g, '') + '-' + Date.now();
-    const tagsStr = JSON.stringify(this._parseTags(data.tags));
-    const thumbnail = file ? `/uploads/blogs/${file.filename}` : null;
-    const isPublished = data.is_published === '1' || data.is_published === true || data.is_published === 'true';
-    const status = isPublished ? 'published' : 'draft';
-
-    const insertData = { ...data, slug, tags: tagsStr, thumbnail, is_published: isPublished ? 1 : 0, status };
-    return await blogsModel.createBlog(insertData);
+    return blogsModel.createBlog({
+      ...data,
+      // Timestamp suffix keeps slugs unique when titles repeat.
+      slug: `${slugify(data.title)}-${Date.now()}`,
+      tags: JSON.stringify(toArray(data.tags)),
+      thumbnail: file ? publicUploadPath(UPLOAD_FOLDERS.BLOGS, file) : null,
+      is_published: data.is_published ? 1 : 0,
+      excerpt: data.excerpt ?? null,
+      meta_title: data.meta_title ?? null,
+      meta_description: data.meta_description ?? null,
+    });
   }
 
   async updateBlog(id, data, file) {
-    const tagsStr = JSON.stringify(this._parseTags(data.tags));
-    const isPublished = data.is_published === '1' || data.is_published === true || data.is_published === 'true';
-    const status = isPublished ? 'published' : 'draft';
-    const thumbnail = file ? `/uploads/blogs/${file.filename}` : null;
+    const existing = await blogsModel.getAdminBlogById(id);
+    if (!existing) throw ApiError.notFound('Blog not found');
 
-    const updateData = { ...data, tags: tagsStr, is_published: isPublished ? 1 : 0, status, thumbnail };
-    await blogsModel.updateBlog(id, updateData, !!file);
-    return true;
+    const thumbnail = file ? publicUploadPath(UPLOAD_FOLDERS.BLOGS, file) : undefined;
+    await blogsModel.updateBlog(id, {
+      ...data,
+      tags: JSON.stringify(toArray(data.tags)),
+      is_published: data.is_published ? 1 : 0,
+      thumbnail,
+    });
+
+    if (thumbnail && existing.thumbnail) await deleteUploadedFile(existing.thumbnail);
   }
 
   async deleteBlog(id) {
+    const existing = await blogsModel.getAdminBlogById(id);
+    if (!existing) throw ApiError.notFound('Blog not found');
     await blogsModel.deleteBlog(id);
-    return true;
+    await deleteUploadedFile(existing.thumbnail);
   }
 
   async toggleStatus(id, isPublished) {
-    const published = isPublished === true || isPublished === 1 || isPublished === 'true' || isPublished === '1';
-    await blogsModel.updatePublishStatus(id, published ? 1 : 0);
-    return true;
+    await blogsModel.updatePublishStatus(id, isPublished ? 1 : 0);
   }
 }
 

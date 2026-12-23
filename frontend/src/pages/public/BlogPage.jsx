@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router'
+import { motion } from 'motion/react'
 import { blogsApi } from '../../services/blogs.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
 
@@ -16,7 +15,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <Helmet><title>{`Blog | ${settings.site_name || 'Portfolio'}`}</title></Helmet>
+      <title>{`Blog | ${settings.site_name || 'Portfolio'}`}</title>
       <section className="py-20">
         <div className="container-custom">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12">

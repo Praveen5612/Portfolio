@@ -1,24 +1,30 @@
-import jwt from 'jsonwebtoken';
-import { env } from '../config/env.js';
-import { errorResponse } from '../global/response.js';
+import { verifyToken } from '../utils/jwt.js';
+import { errorResponse } from '../core/response.js';
+import adminModel from '../modules/admin/admin.model.js';
 
-export const authenticate = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+/**
+ * Requires a valid `Authorization: Bearer <jwt>` header for an active admin.
+ * Sets req.user to the admin's current profile (never the password).
+ */
+export const authenticate = async (req, res, next) => {
+  const header = req.headers.authorization;
+  if (!header?.startsWith('Bearer ')) {
     return errorResponse(res, 401, 'Unauthorized', 'No token provided');
   }
 
-  const token = authHeader.split(' ')[1];
-
+  let payload;
   try {
-    const decoded = jwt.verify(token, env.jwt.secret);
-    req.user = decoded; // Assuming standard token payload
-    next();
+    payload = verifyToken(header.slice('Bearer '.length));
   } catch (error) {
-    if (error.name === 'TokenExpiredError') {
-      return errorResponse(res, 401, 'Unauthorized', 'Token expired');
-    }
-    return errorResponse(res, 401, 'Unauthorized', 'Invalid token');
+    const reason = error.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
+    return errorResponse(res, 401, 'Unauthorized', reason);
   }
+
+  const admin = await adminModel.getAdminById(payload.id);
+  if (!admin || !admin.is_active) {
+    return errorResponse(res, 401, 'Unauthorized', 'Account not found or inactive');
+  }
+
+  req.user = admin;
+  next();
 };

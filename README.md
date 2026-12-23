@@ -6,14 +6,14 @@ A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Em
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18 + Vite + Tailwind CSS |
-| Backend | Node.js + Express (ES Modules) |
-| Database | MySQL (Aiven cloud or self-hosted) |
+| Frontend | React 19 + React Router 8 + Vite 8 + Tailwind CSS 4 |
+| Backend | Node.js 24 + Express 5 (ES Modules) |
+| Database | PostgreSQL (Aiven cloud or self-hosted) |
 | Email | Nodemailer + Gmail SMTP |
 | Auth | JWT (jsonwebtoken) |
 | File Upload | Multer (local storage) |
 | Analytics | Custom + geoip-lite |
-| Animations | Framer Motion |
+| Animations | Motion, tsParticles, Locomotive Scroll |
 | Charts | Chart.js + react-chartjs-2 |
 
 ---
@@ -24,13 +24,16 @@ A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Em
 portfolio-system/
 ├── backend/
 │   ├── src/
-│   │   ├── config/         # DB config
-│   │   ├── middleware/      # Auth, upload, error handler
-│   │   ├── routes/          # All API routes
-│   │   ├── services/        # Email, Analytics services
-│   │   └── utils/           # Logger
-│   ├── scripts/
-│   │   └── setupDatabase.js # DB setup + seed
+│   │   ├── app.js           # Express app (also used by api/index.js on Vercel)
+│   │   ├── server.js        # Local entry point
+│   │   ├── config/          # env validation, PostgreSQL pool, mail transport
+│   │   ├── core/            # ApiError, response envelope, logger, constants
+│   │   ├── middleware/      # auth, validation, rate limits, uploads, errors
+│   │   ├── utils/           # jwt, hashing, email, pagination, slugs, JSON helpers
+│   │   ├── database/        # schema.js + migrate.js
+│   │   ├── routes/          # Mounts every module router
+│   │   └── modules/<name>/  # routes → controller → service → model (+ validate)
+│   ├── scripts/             # One-off content seed/update scripts
 │   ├── uploads/             # File storage (gitignored)
 │   ├── .env.example
 │   └── package.json
@@ -38,7 +41,8 @@ portfolio-system/
 └── frontend/
     ├── src/
     │   ├── components/
-    │   │   ├── public/      # PublicLayout, LeadPopup
+    │   │   ├── animations/  # Motion-based effects (tilt, reveal, count-up, marquee, particles)
+    │   │   ├── public/      # PublicLayout, LeadPopup, sections
     │   │   └── admin/       # AdminLayout
     │   ├── context/         # AuthContext, SettingsContext
     │   ├── pages/
@@ -46,8 +50,9 @@ portfolio-system/
     │   │   └── admin/       # Dashboard, Projects, Skills, Experience,
     │   │                    # Leads, Messages, Visitors, Blog, Resume,
     │   │                    # Settings, Profile
-    │   ├── styles/          # Global CSS (Tailwind)
-    │   └── utils/           # api.js, analytics.js
+    │   ├── services/        # axios client + one API module per backend module
+    │   ├── styles/          # Tailwind v4 CSS (theme + component classes)
+    │   └── utils/           # analytics, pagination
     ├── .env.example
     └── package.json
 ```
@@ -68,10 +73,12 @@ cd portfolio-system
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env with your MySQL credentials and Gmail App Password
-npm install
-node scripts/setupDatabase.js    # Creates all tables + default admin
-npm run dev                       # Starts on port 5000
+# Edit .env with your PostgreSQL credentials and Gmail App Password
+# Put the database CA certificate at backend/certs/ca.pem and set DB_SSL_CA=./certs/ca.pem
+npm install                       # Node 24+ required
+npm run db:check                  # Read-only: tests the connection, lists what is missing
+npm run db:migrate                # Creates tables/columns + first admin (prints a temporary password)
+npm run dev                       # Starts on port 5000 with auto-reload
 ```
 
 ### 3. Frontend Setup
@@ -79,7 +86,7 @@ npm run dev                       # Starts on port 5000
 ```bash
 cd frontend
 cp .env.example .env
-# Edit .env: VITE_API_URL=http://localhost:5000
+# Default VITE_API_URL=/api works with the Vite dev proxy
 npm install
 npm run dev                       # Starts on port 5173
 ```
@@ -90,13 +97,11 @@ npm run dev                       # Starts on port 5173
 |-----|-------------|
 | http://localhost:5173 | Portfolio (public) |
 | http://localhost:5173/admin | Admin login |
-| http://localhost:5000/health | Backend health check |
+| http://localhost:5000/api | Backend health check |
+| http://localhost:5000/api/test-db | Database connectivity check |
 
-**Default Admin Credentials:**
-- Email: `admin@portfolio.com`
-- Password: `Admin@123`
-
-> ⚠️ Change the password immediately after first login!
+**First admin:** `npm run db:migrate` creates an admin with `ADMIN_EMAIL` / `ADMIN_NAME` and prints a
+temporary password once. Log in and change it immediately.
 
 ---
 
@@ -104,35 +109,7 @@ npm run dev                       # Starts on port 5173
 
 ### Backend `.env`
 
-```env
-PORT=5000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:5173
-
-# MySQL (Aiven)
-DB_HOST=your-host.aivencloud.com
-DB_PORT=3306
-DB_USER=avnadmin
-DB_PASSWORD=your-password
-DB_NAME=portfolio
-DB_SSL=true
-
-# JWT
-JWT_SECRET=your-super-secret-key-min-32-chars
-JWT_EXPIRES_IN=7d
-
-# Gmail SMTP
-GMAIL_USER=your@gmail.com
-GMAIL_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx
-
-# Admin
-ADMIN_EMAIL=your@gmail.com
-ADMIN_NAME=Your Name
-
-# URLs (for email links)
-PORTFOLIO_URL=https://yourportfolio.com
-RESUME_URL=https://yourportfolio.com/resume
-```
+See [`backend/.env.example`](backend/.env.example) for every variable with notes.
 
 ### How to get Gmail App Password
 1. Go to Google Account → Security
@@ -143,10 +120,7 @@ RESUME_URL=https://yourportfolio.com/resume
 
 ### Frontend `.env`
 
-```env
-VITE_API_URL=http://localhost:5000
-VITE_SITE_NAME=My Portfolio
-```
+See [`frontend/.env.example`](frontend/.env.example).
 
 ---
 
@@ -229,8 +203,8 @@ GET  /api/projects/:id      - Single project
 GET  /api/skills            - All skills
 GET  /api/experience        - Work experience
 GET  /api/resume/active     - Active resume
-GET  /api/blog              - Blog posts
-GET  /api/blog/:slug        - Single blog post
+GET  /api/blogs             - Blog posts
+GET  /api/blogs/:slug       - Single blog post
 GET  /api/settings/public   - Public settings
 GET  /api/settings/social-links - Social links
 POST /api/contact           - Submit contact form
@@ -257,7 +231,7 @@ GET  /api/dashboard/traffic-sources - Traffic sources
 GET/POST/PUT/DELETE /api/projects/admin/all
 GET/POST/PUT/DELETE /api/skills/admin/all
 GET/POST/PUT/DELETE /api/experience/admin/all
-GET/POST/PUT/DELETE /api/blog/admin/all
+GET/POST/PUT/DELETE /api/blogs/admin/all
 GET/DELETE          /api/contact
 POST                /api/contact/:id/reply
 GET/PATCH/DELETE    /api/leads
@@ -273,7 +247,7 @@ PUT                 /api/settings
 1. Change `JWT_SECRET` to a random 64+ character string
 2. Change default admin password immediately
 3. Use environment variables — never commit `.env`
-4. Enable SSL for MySQL connection (`DB_SSL=true`)
+4. Enable SSL for the PostgreSQL connection (`DB_SSL=true`) and paste the CA certificate text into `DB_SSL_CA`
 5. The uploads folder is served statically — consider using S3 for production
 
 ---
@@ -288,5 +262,3 @@ PUT                 /api/settings
 6. **Configure email**: Set `GMAIL_USER` and `GMAIL_APP_PASSWORD` in `.env`
 7. **Set contact info**: Admin → Settings → Contact
 8. **Add social links**: Admin → Settings → Social Links
-#   P o r t f o l i o  
- 

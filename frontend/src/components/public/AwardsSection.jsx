@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { TrophyIcon, SparklesIcon } from '@heroicons/react/24/outline'
 import { resumeApi } from '../../services/resume.api.js'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
@@ -32,9 +32,9 @@ export default function AwardsSection() {
         <div className="max-w-4xl mx-auto space-y-6">
           {achievements.map((item, i) => (
             <ScrollReveal key={item.id || i} delay={i * 0.1}>
-              <div className="relative p-8 rounded-3xl bg-gradient-to-r from-amber-500/10 via-slate-900/90 to-slate-950 border border-amber-500/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl group hover:border-amber-400/60 transition-all">
+              <div className="relative p-8 rounded-3xl bg-linear-to-r from-amber-500/10 via-slate-900/90 to-slate-950 border border-amber-500/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl group hover:border-amber-400/60 transition-all">
                 <div className="flex items-center gap-5">
-                  <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 bg-linear-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform">
                     <TrophyIcon className="w-9 h-9" />
                   </div>
                   <div>

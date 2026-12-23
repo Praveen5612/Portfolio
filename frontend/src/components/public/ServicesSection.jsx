@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { FiCode, FiServer, FiCloud, FiCpu, FiCheckCircle } from 'react-icons/fi'
 import { servicesApi } from '../../services/services.api.js'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
@@ -34,7 +34,7 @@ export default function ServicesSection() {
             <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">
               What I <span className="gradient-text">Do & Build</span>
             </h2>
-            <div className="h-1.5 w-20 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full mx-auto shadow-lg shadow-blue-500/20" />
+            <div className="h-1.5 w-20 bg-linear-to-r from-blue-500 to-emerald-500 rounded-full mx-auto shadow-lg shadow-blue-500/20" />
           </div>
         </ScrollReveal>
 
@@ -50,9 +50,9 @@ export default function ServicesSection() {
             return (
               <ScrollReveal key={service.id} delay={i * 0.1}>
                 <TiltCard>
-                  <div className="h-full card p-8 bg-gradient-to-b from-slate-900/90 to-slate-950/95 border-white/10 hover:border-blue-500/40 transition-all rounded-3xl shadow-2xl flex flex-col justify-between group backdrop-blur-xl">
+                  <div className="h-full card p-8 bg-linear-to-b from-slate-900/90 to-slate-950/95 border-white/10 hover:border-blue-500/40 transition-all rounded-3xl shadow-2xl flex flex-col justify-between group backdrop-blur-xl">
                     <div>
-                      <div className="w-14 h-14 bg-gradient-to-br from-blue-600/20 to-indigo-600/30 border border-blue-500/30 rounded-2xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-lg">
+                      <div className="w-14 h-14 bg-linear-to-br from-blue-600/20 to-indigo-600/30 border border-blue-500/30 rounded-2xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-lg">
                         <Icon className="w-7 h-7" />
                       </div>
 

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { motion, AnimatePresence } from 'motion/react'
 import { FiGithub, FiExternalLink, FiClock, FiUser, FiCheckCircle, FiArrowRight, FiInfo } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
@@ -44,7 +43,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <Helmet><title>{`Featured Projects | ${settings.site_name || 'Portfolio'}`}</title></Helmet>
+      <title>{`Featured Projects | ${settings.site_name || 'Portfolio'}`}</title>
 
       <section className="py-24 bg-slate-950 min-h-screen relative overflow-hidden">
         {/* Abstract background gradient lights */}
@@ -60,7 +59,7 @@ export default function ProjectsPage() {
               <h1 className="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-6">
                 Featured <span className="gradient-text">Projects</span>
               </h1>
-              <div className="h-1.5 w-24 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full mx-auto mb-6 shadow-lg shadow-blue-500/20" />
+              <div className="h-1.5 w-24 bg-linear-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full mx-auto mb-6 shadow-lg shadow-blue-500/20" />
               <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
                 Explore real-world production platforms, enterprise management systems, and web applications I've architected and built.
               </p>
@@ -72,9 +71,9 @@ export default function ProjectsPage() {
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="card p-6 border-slate-800 bg-slate-900/50 animate-pulse border rounded-2xl">
                   <div className="w-full h-56 bg-slate-800/70 rounded-xl mb-6" />
-                  <div className="h-7 bg-slate-800 rounded mb-3 w-3/4" />
-                  <div className="h-4 bg-slate-800 rounded mb-2 w-full" />
-                  <div className="h-4 bg-slate-800 rounded w-2/3" />
+                  <div className="h-7 bg-slate-800 rounded-sm mb-3 w-3/4" />
+                  <div className="h-4 bg-slate-800 rounded-sm mb-2 w-full" />
+                  <div className="h-4 bg-slate-800 rounded-sm w-2/3" />
                 </div>
               ))}
             </div>
@@ -105,11 +104,11 @@ export default function ProjectsPage() {
                             trackProjectClick(project.id, 'view')
                             setSelectedProject(project)
                           }}
-                          className="group relative h-full rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/95 border border-white/10 hover:border-blue-500/50 shadow-2xl hover:shadow-blue-500/10 overflow-hidden flex flex-col transition-all duration-300 cursor-pointer backdrop-blur-xl"
+                          className="group relative h-full rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950/95 border border-white/10 hover:border-blue-500/50 shadow-2xl hover:shadow-blue-500/10 overflow-hidden flex flex-col transition-all duration-300 cursor-pointer backdrop-blur-xl"
                         >
                           {/* Image Container */}
                           <div className="w-full relative h-[230px] overflow-hidden bg-slate-900 flex items-center justify-center p-2">
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent z-10 pointer-events-none" />
+                            <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/20 to-transparent z-10 pointer-events-none" />
                             
                             {imgUrl ? (
                               <motion.img
@@ -124,7 +123,7 @@ export default function ProjectsPage() {
                                 }}
                               />
                             ) : (
-                              <div className="w-full h-full bg-gradient-to-br from-blue-900/30 to-slate-900 flex items-center justify-center">
+                              <div className="w-full h-full bg-linear-to-br from-blue-900/30 to-slate-900 flex items-center justify-center">
                                 <span className="text-6xl opacity-30">⚡</span>
                               </div>
                             )}
@@ -141,7 +140,7 @@ export default function ProjectsPage() {
                                   In Development
                                 </span>
                               ) : project.featured === 1 && (
-                                <span className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg tracking-wider uppercase">
+                                <span className="bg-linear-to-r from-blue-500 to-indigo-600 text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg tracking-wider uppercase">
                                   Featured
                                 </span>
                               )}
@@ -222,7 +221,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] overflow-y-auto p-4 sm:p-6 md:p-8 flex items-center justify-center bg-slate-950/90 backdrop-blur-2xl"
+            className="fixed inset-0 z-100 overflow-y-auto p-4 sm:p-6 md:p-8 flex items-center justify-center bg-slate-950/90 backdrop-blur-2xl"
             onClick={() => setSelectedProject(null)}
             onWheel={(e) => e.stopPropagation()}
           >

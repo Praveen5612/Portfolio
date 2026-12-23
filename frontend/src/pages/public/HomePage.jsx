@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router'
+import { motion, AnimatePresence } from 'motion/react'
 import { ArrowDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 import { FiGithub, FiLinkedin, FiMail, FiTwitter, FiExternalLink } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
@@ -16,8 +15,8 @@ import AnimatedButton from '../../components/animations/AnimatedButton.jsx'
 import Hero3D from '../../components/animations/Hero3D.jsx'
 import AnimatedBackground from '../../components/animations/AnimatedBackground.jsx'
 import { TypeAnimation } from 'react-type-animation'
-import CountUp from 'react-countup'
-import Marquee from 'react-fast-marquee'
+import CountUp from '../../components/animations/CountUp.jsx'
+import Marquee from '../../components/animations/Marquee.jsx'
 
 import ServicesSection from '../../components/public/ServicesSection.jsx'
 import AwardsSection from '../../components/public/AwardsSection.jsx'
@@ -49,10 +48,8 @@ export default function HomePage() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${settings.meta_title || settings.site_name || 'Portfolio'}`}</title>
-        <meta name="description" content={settings.meta_description || ''} />
-      </Helmet>
+      <title>{`${settings.meta_title || settings.site_name || 'Portfolio'}`}</title>
+      <meta name="description" content={settings.meta_description || ''} />
 
       {/* Hero */}
       <section className="min-h-screen flex items-center relative overflow-hidden bg-slate-950">
@@ -79,7 +76,7 @@ export default function HomePage() {
 
           <motion.div
             variants={fadeUp} initial="hidden" animate="show" custom={2}
-            className="text-xl md:text-3xl text-emerald-400 mb-8 mt-2 max-w-2xl font-light min-h-[3rem]"
+            className="text-xl md:text-3xl text-emerald-400 mb-8 mt-2 max-w-2xl font-light min-h-12"
           >
             <TypeAnimation
               sequence={[
@@ -127,7 +124,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, translateY: -5, boxShadow: '0 10px 25px -5px rgba(59, 130, 246, 0.5)' }}
-                  className="w-12 h-12 rounded-xl bg-slate-800/80 backdrop-blur-sm border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/50 transition-colors"
+                  className="w-12 h-12 rounded-xl bg-slate-800/80 backdrop-blur-xs border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/50 transition-colors"
                 >
                   <Icon className="w-5 h-5" />
                 </motion.a>
@@ -148,7 +145,7 @@ export default function HomePage() {
 
       {/* Marquee Section */}
       <section className="py-10 bg-slate-950 border-b border-slate-900 overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,0.5)] relative z-20">
-        <Marquee gradient={true} gradientColor="#0f172a" gradientWidth={150} speed={40} className="w-full">
+        <Marquee fadeColor="#0f172a" fadeWidth={150} speed={40} className="w-full">
           {["REACT", "NODE.JS", "TAILWIND", "THREE.JS", "GSAP", "FRAMER MOTION", "TYPESCRIPT", "MONGODB", "POSTGRESQL", "AWS", "DOCKER", "NEXT.JS"].map((tech, i) => (
             <div key={i} className="mx-8 md:mx-16 text-3xl font-extrabold text-slate-800/80 font-display tracking-widest hover:text-slate-600 transition-colors cursor-default">
               {tech}
@@ -159,7 +156,7 @@ export default function HomePage() {
 
       {/* Stats */}
       {settings.stats && (
-        <section className="py-16 border-y border-slate-800/50 bg-slate-900/30 backdrop-blur-sm relative z-10 shadow-xl overflow-hidden">
+        <section className="py-16 border-y border-slate-800/50 bg-slate-900/30 backdrop-blur-xs relative z-10 shadow-xl overflow-hidden">
           <div className="container-custom">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
               {JSON.parse(settings.stats).map((stat, i) => (
@@ -170,7 +167,7 @@ export default function HomePage() {
                       transition={{ type: "spring", stiffness: 300 }}
                       className="text-4xl font-bold text-white mb-2 font-display tracking-tight flex items-center justify-center gap-1"
                     >
-                      <CountUp end={parseInt(stat.value) || 0} duration={2.5} enableScrollSpy scrollSpyOnce />
+                      <CountUp end={parseInt(stat.value) || 0} duration={2.5} />
                       <span className="text-emerald-400">{isNaN(parseInt(stat.value)) ? stat.value.replace(/[0-9]/g, '') : '+'}</span>
                     </motion.div>
                     <div className="text-xs text-slate-500 group-hover:text-slate-400 transition-colors font-medium uppercase tracking-widest">{stat.label}</div>
@@ -215,7 +212,7 @@ export default function HomePage() {
                           <div className="card h-full border-white/5 bg-slate-900/80 hover:bg-slate-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all border hover:border-blue-500/40 rounded-2xl">
                             {imgUrl && (
                               <div className="w-full relative h-[220px] overflow-hidden bg-slate-800">
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent z-10" />
+                                <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/20 to-transparent z-10" />
                                 <motion.img
                                   whileHover={{ scale: 1.08 }}
                                   transition={{ duration: 0.5 }}

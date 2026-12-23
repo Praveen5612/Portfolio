@@ -48,7 +48,7 @@ export default function AdminVisitors() {
                   <tr key={v.id} className="cursor-pointer" onClick={() => loadDetail(v)}>
                     <td>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-slate-600 flex items-center justify-center text-xs text-slate-400 font-mono">
+                        <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-500/20 to-purple-500/20 border border-slate-600 flex items-center justify-center text-xs text-slate-400 font-mono">
                           {v.visitor_id?.slice(0, 2).toUpperCase()}
                         </div>
                         <div>

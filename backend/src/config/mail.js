@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { env } from './env.js';
+import logger from '../core/logger.js';
 
 export const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -9,11 +10,12 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
+/** Non-fatal SMTP check, used at server start-up. */
 export const verifyTransporter = async () => {
   try {
     await transporter.verify();
-    console.log('✅ Mail server ready');
+    logger.info('Mail server ready');
   } catch (error) {
-    console.error('❌ Mail server connection failed:', error.message);
+    logger.warn(`Mail server connection failed: ${error.message}`);
   }
 };

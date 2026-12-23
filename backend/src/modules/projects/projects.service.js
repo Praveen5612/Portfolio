@@ -1,12 +1,22 @@
-import projectsModel from './projects.model.js';
+import { ApiError } from '../../core/ApiError.js';
+import { UPLOAD_FOLDERS } from '../../core/constants.js';
+import { publicUploadPath } from '../../middleware/upload.middleware.js';
 import { buildPaginationMeta } from '../../utils/pagination.js';
+import { toArray } from '../../utils/json.js';
+import { slugify } from '../../utils/slug.js';
+import { deleteUploadedFile } from '../../utils/file.js';
+import projectsModel from './projects.model.js';
+
+/** Accepts either `status` ('published' | 'draft' | 'archived') or a boolean-ish `is_published`. */
+const toPublishedFlag = (statusOrPublished) =>
+  typeof statusOrPublished === 'string' ? (statusOrPublished === 'published' ? 1 : 0) : statusOrPublished ? 1 : 0;
+
+const uploadedPaths = (files) => (files ?? []).map((file) => publicUploadPath(UPLOAD_FOLDERS.PROJECTS, file));
+
+/** Replace undefined with null so mysql2 accepts the values. */
+const nullify = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v === undefined ? null : v]));
 
 class ProjectsService {
-  _parseTech(str) {
-    if (Array.isArray(str)) return str;
-    try { return str ? JSON.parse(str) : []; } catch { return []; }
-  }
-
   async getPublicProjects(page, limit, offset) {
     const { projects, total } = await projectsModel.getPublicProjects(limit, offset);
     return { data: projects, meta: buildPaginationMeta(total, page, limit) };
@@ -17,102 +27,66 @@ class ProjectsService {
     return { data: projects, meta: buildPaginationMeta(total, page, limit) };
   }
 
-  async getProject(id) {
-    const project = await projectsModel.getProjectByIdOrSlug(id);
-    if (!project) {
-      const err = new Error('Project not found'); err.statusCode = 404; throw err;
-    }
+  async getProject(idOrSlug) {
+    const project = await projectsModel.getProjectByIdOrSlug(idOrSlug);
+    if (!project) throw ApiError.notFound('Project not found');
     return project;
   }
 
   async createProject(data, files) {
-    const slug = data.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    const tech_stack = this._parseTech(data.tech_stack);
-    const thumbnail = files?.[0] ? `/uploads/projects/${files[0].filename}` : null;
-    const images = files?.length ? files.map(f => `/uploads/projects/${f.filename}`) : [];
+    const images = uploadedPaths(files);
 
-    const mappedData = {
-      ...data,
-      slug,
-      tech_stack,
-      thumbnail,
-      images,
-      url: data.live_url || data.url,
-      featured: data.is_featured !== undefined ? data.is_featured : data.featured,
-      is_published: data.status === 'published' ? 1 : (data.is_published ? 1 : 0)
-    };
-
-    for (const key in mappedData) {
-      if (mappedData[key] === undefined) {
-        mappedData[key] = null;
-      }
-    }
-
-    const projectId = await projectsModel.createProject(mappedData);
-    return projectId;
+    return projectsModel.createProject(
+      nullify({
+        ...data,
+        slug: slugify(data.title),
+        tech_stack: toArray(data.tech_stack),
+        images,
+        thumbnail: images[0] ?? null,
+        url: data.live_url ?? data.url,
+        featured: data.is_featured ?? data.featured ?? false,
+        is_published: data.status !== undefined ? toPublishedFlag(data.status) : toPublishedFlag(data.is_published),
+      }),
+    );
   }
 
   async updateProject(id, data, files) {
-    const existing = await projectsModel.getProjectByIdOrSlug(id);
-    if (!existing) {
-      const err = new Error('Project not found'); err.statusCode = 404; throw err;
-    }
+    const existing = await this.getProject(id);
+    const newImages = uploadedPaths(files);
 
-    const mergedData = { ...existing, ...data };
-    
-    if (data.title) {
-      mergedData.slug = data.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    } else {
-      mergedData.slug = existing.slug;
-    }
+    const merged = {
+      ...existing,
+      ...data,
+      slug: data.title ? slugify(data.title) : existing.slug,
+      tech_stack: data.tech_stack !== undefined ? toArray(data.tech_stack) : existing.tech_stack,
+      url: data.live_url ?? data.url ?? existing.url,
+      featured: data.is_featured ?? data.featured ?? existing.featured,
+      is_published:
+        data.status !== undefined
+          ? toPublishedFlag(data.status)
+          : data.is_published !== undefined
+            ? toPublishedFlag(data.is_published)
+            : existing.is_published,
+      images: newImages.length ? newImages : existing.images,
+      thumbnail: newImages.length ? newImages[0] : existing.thumbnail,
+    };
 
-    if (data.tech_stack !== undefined) {
-      mergedData.tech_stack = this._parseTech(data.tech_stack);
-    } else {
-      mergedData.tech_stack = existing.tech_stack;
-    }
-    
-    mergedData.url = data.live_url !== undefined ? data.live_url : (data.url !== undefined ? data.url : existing.url);
-    mergedData.featured = data.is_featured !== undefined ? data.is_featured : (data.featured !== undefined ? data.featured : existing.featured);
-    
-    if (data.status !== undefined) {
-        mergedData.is_published = data.status === 'published' ? 1 : 0;
-    } else if (data.is_published !== undefined) {
-        mergedData.is_published = data.is_published ? 1 : 0;
-    } else {
-        mergedData.is_published = existing.is_published;
-    }
+    await projectsModel.updateProject(existing.id, nullify(merged));
 
-    if (files?.[0]) {
-       mergedData.thumbnail = `/uploads/projects/${files[0].filename}`;
-       mergedData.images = files.map(f => `/uploads/projects/${f.filename}`);
-    } else {
-       mergedData.thumbnail = existing.thumbnail;
-       mergedData.images = existing.images || [];
+    // New uploads replace the old gallery; remove the files that are no longer referenced.
+    if (newImages.length) {
+      await Promise.all((existing.images ?? []).filter((p) => !newImages.includes(p)).map(deleteUploadedFile));
     }
-
-    for (const key in mergedData) {
-       if (mergedData[key] === undefined) {
-           mergedData[key] = null;
-       }
-    }
-
-    await projectsModel.updateProject(id, mergedData);
-    return true;
   }
 
   async togglePublish(id, statusOrPublished) {
-    let isPublished = statusOrPublished;
-    if (typeof statusOrPublished === 'string') {
-        isPublished = statusOrPublished === 'published' ? 1 : 0;
-    }
-    await projectsModel.updatePublishStatus(id, isPublished);
-    return true;
+    await projectsModel.updatePublishStatus(id, toPublishedFlag(statusOrPublished));
   }
 
   async deleteProject(id) {
-    await projectsModel.deleteProject(id);
-    return true;
+    const existing = await this.getProject(id);
+    await projectsModel.deleteProject(existing.id);
+    await Promise.all((existing.images ?? []).map(deleteUploadedFile));
   }
 }
 

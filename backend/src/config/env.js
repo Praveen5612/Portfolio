@@ -1,72 +1,94 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import joi from 'joi';
-import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// Backend root (…/backend), independent of the process working directory.
+export const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
 
-dotenv.config({ path: path.join(__dirname, '../../.env') });
-
-const envVarsSchema = joi.object({
-  PORT: joi.number().default(5000),
-  NODE_ENV: joi.string().valid('development', 'production', 'test').default('development'),
-  FRONTEND_URL: joi.string().required(),
-  DB_HOST: joi.string().required(),
-  DB_PORT: joi.number().default(25902),
-  DB_USER: joi.string().required(),
-  DB_PASSWORD: joi.string().required(),
-  DB_NAME: joi.string().required(),
-  DB_SSL: joi.string().default('true'),
-  JWT_SECRET: joi.string().required(),
-  JWT_EXPIRES_IN: joi.string().default('7d'),
-  GMAIL_USER: joi.string().required(),
-  GMAIL_APP_PASSWORD: joi.string().required(),
-  ADMIN_EMAIL: joi.string().required(),
-  ADMIN_NAME: joi.string().required(),
-  MAX_FILE_SIZE: joi.number().default(5242880),
-  UPLOAD_PATH: joi.string().default('uploads'),
-  PORTFOLIO_URL: joi.string().required(),
-  RESUME_URL: joi.string().required(),
-}).unknown();
-
-const { value: envVars, error } = envVarsSchema.validate(process.env);
-
-if (error) {
-  throw new Error(`Config validation error: ${error.message}`);
+// Load backend/.env for local development. On Vercel the variables are injected directly.
+const envFile = path.join(ROOT_DIR, '.env');
+if (fs.existsSync(envFile)) {
+  process.loadEnvFile(envFile);
 }
 
+const schema = joi
+  .object({
+    PORT: joi.number().port().default(5000),
+    NODE_ENV: joi.string().valid('development', 'production', 'test').default('development'),
+    FRONTEND_URL: joi.string().required(),
+
+    DB_HOST: joi.string().required(),
+    DB_PORT: joi.number().port().default(5432),
+    DB_USER: joi.string().required(),
+    DB_PASSWORD: joi.string().required(),
+    DB_NAME: joi.string().required(),
+    DB_SSL: joi.boolean().default(true),
+    // Optional CA certificate for verified TLS: a PEM string or a path to a .pem file.
+    DB_SSL_CA: joi.string().allow('').optional(),
+
+    JWT_SECRET: joi.string().min(32).required(),
+    JWT_EXPIRES_IN: joi.string().default('7d'),
+
+    GMAIL_USER: joi.string().email().required(),
+    GMAIL_APP_PASSWORD: joi.string().required(),
+
+    ADMIN_EMAIL: joi.string().email().required(),
+    ADMIN_NAME: joi.string().required(),
+
+    MAX_FILE_SIZE: joi.number().integer().positive().default(5 * 1024 * 1024),
+    UPLOAD_PATH: joi.string().default('uploads'),
+
+    PORTFOLIO_URL: joi.string().uri().required(),
+    RESUME_URL: joi.string().uri().required(),
+  })
+  .unknown();
+
+const { value: vars, error } = schema.validate(process.env, { abortEarly: false });
+
+if (error) {
+  throw new Error(`Invalid environment configuration: ${error.message}`);
+}
+
+/** DB_SSL_CA may hold the certificate itself (Vercel) or a path to it (local .env). */
+const readCa = (value) => {
+  if (!value) return undefined;
+  const pem = value.includes('BEGIN CERTIFICATE') ? value : fs.readFileSync(path.resolve(ROOT_DIR, value), 'utf8');
+  return pem.replace(/\\n/g, '\n');
+};
+
 export const env = {
-  port: envVars.PORT,
-  nodeEnv: envVars.NODE_ENV,
-  corsOrigin: envVars.FRONTEND_URL,
-  frontendUrl: envVars.FRONTEND_URL,
+  port: vars.PORT,
+  nodeEnv: vars.NODE_ENV,
+  isProduction: vars.NODE_ENV === 'production',
+  frontendUrl: vars.FRONTEND_URL,
   db: {
-    host: envVars.DB_HOST,
-    port: envVars.DB_PORT,
-    user: envVars.DB_USER,
-    password: envVars.DB_PASSWORD,
-    name: envVars.DB_NAME,
-    ssl: envVars.DB_SSL === 'true',
+    host: vars.DB_HOST,
+    port: vars.DB_PORT,
+    user: vars.DB_USER,
+    password: vars.DB_PASSWORD,
+    name: vars.DB_NAME,
+    ssl: vars.DB_SSL,
+    sslCa: readCa(vars.DB_SSL_CA),
   },
   jwt: {
-    secret: envVars.JWT_SECRET,
-    expiresIn: envVars.JWT_EXPIRES_IN,
+    secret: vars.JWT_SECRET,
+    expiresIn: vars.JWT_EXPIRES_IN,
   },
   gmail: {
-    user: envVars.GMAIL_USER,
-    password: envVars.GMAIL_APP_PASSWORD,
+    user: vars.GMAIL_USER,
+    password: vars.GMAIL_APP_PASSWORD,
   },
   admin: {
-    email: envVars.ADMIN_EMAIL,
-    name: envVars.ADMIN_NAME,
+    email: vars.ADMIN_EMAIL,
+    name: vars.ADMIN_NAME,
   },
   upload: {
-    maxSize: envVars.MAX_FILE_SIZE,
-    path: envVars.UPLOAD_PATH,
+    maxSize: vars.MAX_FILE_SIZE,
+    // Absolute path so multer (writes) and express.static (reads) always agree.
+    dir: path.resolve(ROOT_DIR, vars.UPLOAD_PATH),
   },
   urls: {
-    portfolio: envVars.PORTFOLIO_URL,
-    resume: envVars.RESUME_URL,
-  }
+    portfolio: vars.PORTFOLIO_URL,
+    resume: vars.RESUME_URL,
+  },
 };

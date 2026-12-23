@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import { motion } from 'motion/react'
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import toast from 'react-hot-toast'
 import { contactApi } from '../../services/contact.api.js'
@@ -32,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <Helmet><title>{`Contact | ${settings.site_name || 'Portfolio'}`}</title></Helmet>
+      <title>{`Contact | ${settings.site_name || 'Portfolio'}`}</title>
 
       <section className="py-20">
         <div className="container-custom">

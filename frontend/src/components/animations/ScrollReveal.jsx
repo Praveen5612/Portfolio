@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export default function ScrollReveal({ children, delay = 0, yOffset = 50, duration = 0.6 }) {
   return (

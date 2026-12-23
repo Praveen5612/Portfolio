@@ -14,5 +14,5 @@ export const replySchema = joi.object({
 });
 
 export const contactStatusSchema = joi.object({
-  status: joi.string().valid('new', 'read', 'replied').required(),
+  status: joi.string().valid('new', 'read', 'replied', 'archived').required(),
 });

@@ -23,8 +23,9 @@ class AnalyticsModel {
 
   async createSession(vId, sId, data, trafficSource) {
     await pool.execute(
-      `INSERT IGNORE INTO visitor_sessions (visitor_id, session_id, referrer, utm_source, utm_medium, utm_campaign, traffic_source, entry_page)
-       VALUES (?,?,?,?,?,?,?,?)`,
+      `INSERT INTO visitor_sessions (visitor_id, session_id, referrer, utm_source, utm_medium, utm_campaign, traffic_source, entry_page)
+       VALUES (?,?,?,?,?,?,?,?)
+       ON CONFLICT (session_id) DO NOTHING`,
       [vId, sId, data.referrer || '', data.utm_source || '', data.utm_medium || '', data.utm_campaign || '', trafficSource, data.page || '/']
     );
   }
