@@ -52,8 +52,14 @@ if (error) {
 /** DB_SSL_CA may hold the certificate itself (Vercel) or a path to it (local .env). */
 const readCa = (value) => {
   if (!value) return undefined;
-  const pem = value.includes('BEGIN CERTIFICATE') ? value : fs.readFileSync(path.resolve(ROOT_DIR, value), 'utf8');
-  return pem.replace(/\\n/g, '\n');
+  if (value.includes('BEGIN CERTIFICATE')) return value.replace(/\\n/g, '\n');
+  const file = path.resolve(ROOT_DIR, value);
+  if (!fs.existsSync(file)) {
+    throw new Error(
+      `DB_SSL_CA points to a file that does not exist (${value}). On Vercel, set DB_SSL_CA to the certificate text itself (from -----BEGIN CERTIFICATE----- to -----END CERTIFICATE-----).`,
+    );
+  }
+  return fs.readFileSync(file, 'utf8');
 };
 
 export const env = {
