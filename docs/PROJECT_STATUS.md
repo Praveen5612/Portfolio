@@ -57,6 +57,7 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 - Startup errors are shown as JSON with the variable name instead of `FUNCTION_INVOCATION_FAILED`.
 - `DB_SSL_CA` accepts the certificate text however it was pasted (spaces, `\n`, quotes).
 - One database connection per serverless instance with a 5 s idle timeout (Aiven free tier has ~20 connections).
+- The database closes idle sessions itself (`idle_session_timeout`: 20 s on Vercel, 5 min locally), because frozen serverless instances can't run their own idle timers and kept connections open until the database ran out of slots.
 - `/api/test-db` reports an error code and plain-language hint, never secrets.
 
 ### 2026-12-23: Content

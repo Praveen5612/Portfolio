@@ -22,11 +22,11 @@ pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
 pg.defaults.parseInputDatesAsUTC = true;
 
 // Network drops plus Postgres "admin shutdown" / "connection failure" SQLSTATEs.
-const TRANSIENT_CODES = new Set(['ENOTFOUND', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '08006', '08003']);
+const TRANSIENT_CODES = new Set(['ENOTFOUND', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '57P05', '08006', '08003']);
 
 const isTransientError = (err) =>
   Boolean(err) &&
-  (TRANSIENT_CODES.has(err.code) || /ECONNRESET|Connection terminated unexpectedly/.test(err.message ?? ''));
+  (TRANSIENT_CODES.has(err.code) || /ECONNRESET|Connection terminated/.test(err.message ?? ''));
 
 /** Convert `?` placeholders to `$n`, leaving quoted text and $$-bodies alone. */
 const toPgPlaceholders = (sql) => {
@@ -94,8 +94,10 @@ const createPool = () => {
     idleTimeoutMillis: isServerless ? 5_000 : 30_000,
     connectionTimeoutMillis: 20_000,
     keepAlive: true,
-    // Sessions run in UTC so local dev and Vercel agree.
-    options: '-c timezone=UTC',
+    // Sessions run in UTC so local dev and Vercel agree. The server also closes idle sessions itself:
+    // Vercel freezes idle instances, so the client-side idle timer can't run and a frozen instance
+    // would otherwise hold its connection until the database runs out of slots.
+    options: `-c timezone=UTC -c idle_session_timeout=${isServerless ? 20_000 : 300_000} -c idle_in_transaction_session_timeout=60000`,
     // With a CA certificate the server is verified; without one the link is encrypted but unverified.
     ssl: env.db.ssl ? (env.db.sslCa ? { ca: env.db.sslCa, rejectUnauthorized: true } : { rejectUnauthorized: false }) : false,
   });
