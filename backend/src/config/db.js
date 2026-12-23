@@ -78,6 +78,8 @@ const withRetry = (fn) =>
     }
   };
 
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
 const createPool = () => {
   const pgPool = new pg.Pool({
     host: env.db.host,
@@ -85,8 +87,11 @@ const createPool = () => {
     user: env.db.user,
     password: env.db.password,
     database: env.db.name,
-    max: 10,
-    idleTimeoutMillis: 30_000,
+    // Serverless (Vercel) runs many short-lived copies of the app, each with its own pool, and a
+    // frozen copy keeps its connections open. Small cloud databases allow few connections (Aiven
+    // free: ~20), so there each copy holds one connection and drops it after a few idle seconds.
+    max: isServerless ? 1 : 10,
+    idleTimeoutMillis: isServerless ? 5_000 : 30_000,
     connectionTimeoutMillis: 20_000,
     keepAlive: true,
     // Sessions run in UTC so local dev and Vercel agree.

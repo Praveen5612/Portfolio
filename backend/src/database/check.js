@@ -6,22 +6,8 @@
 import pool from '../config/db.js';
 import { env } from '../config/env.js';
 import { schemas, INDEXES, FOREIGN_KEYS } from './schema.js';
+import { dbHint } from './hints.js';
 
-// Postgres error codes (SQLSTATE) and Node network/TLS codes → what to change.
-const HINTS = {
-  ENOTFOUND: 'DB_HOST does not resolve. Copy the host exactly from your provider (no "postgres://", no port).',
-  EAI_AGAIN: 'DNS lookup failed. Check your internet connection and DB_HOST.',
-  ECONNREFUSED: 'Nothing is listening on DB_HOST:DB_PORT. Check DB_PORT (Aiven uses a custom port, not 5432) and that the service is running.',
-  ETIMEDOUT: 'Connection timed out. Check DB_PORT, that the service is powered on, and any IP allow-list on the database.',
-  '28P01': 'Wrong DB_USER or DB_PASSWORD.',
-  '28000': 'Login rejected. Check DB_USER, and set DB_SSL=true for cloud databases.',
-  '3D000': 'DB_NAME does not exist on this server. Names are case-sensitive. Create it (Aiven: Databases tab) or use "defaultdb".',
-  DEPTH_ZERO_SELF_SIGNED_CERT: 'Certificate not trusted. Point DB_SSL_CA at the CA certificate from your provider (Aiven: "CA certificate" download).',
-  SELF_SIGNED_CERT_IN_CHAIN: 'Certificate not trusted. Point DB_SSL_CA at the CA certificate from your provider (Aiven: "CA certificate" download).',
-  ERR_TLS_CERT_ALTNAME_INVALID: 'Certificate does not match DB_HOST. Use the exact hostname from your provider.',
-  'does not support SSL': 'The server does not support TLS. Set DB_SSL=false (local Postgres only).',
-  'no encryption': 'The server requires TLS. Set DB_SSL=true.',
-};
 
 const line = (ok, text) => console.log(`${ok ? '  ✔' : '  ✘'} ${text}`);
 const q = (sql, params) => pool.query(sql, params).then(([rows]) => rows);
@@ -62,7 +48,7 @@ try {
   console.log(needsMigrate ? '\n→ Run "npm run db:migrate" to apply the missing pieces.\n' : '\nAll good.\n');
 } catch (err) {
   line(false, `Connection failed: ${err.code ?? ''} ${err.message}`);
-  const hint = HINTS[err.code] ?? Object.entries(HINTS).find(([key]) => err.message?.includes(key))?.[1];
+  const hint = dbHint(err);
   if (hint) console.log(`\n  Hint: ${hint}\n`);
   process.exitCode = 1;
 } finally {

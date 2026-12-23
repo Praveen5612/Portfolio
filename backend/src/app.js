@@ -5,6 +5,7 @@ import helmet from 'helmet';
 
 import { env } from './config/env.js';
 import pool from './config/db.js';
+import { dbHint } from './database/hints.js';
 import routes from './routes/index.js';
 import { successResponse, errorResponse } from './core/response.js';
 import { globalLimiter } from './middleware/rateLimit.middleware.js';
@@ -41,7 +42,8 @@ app.get('/api/test-db', async (req, res) => {
     const [rows] = await pool.execute('SELECT 1 AS ok, NOW() AS ts');
     return successResponse(res, 200, 'Database connected', rows[0]);
   } catch (err) {
-    return errorResponse(res, 500, 'Database connection failed', env.isProduction ? undefined : err);
+    // Error code and a plain hint only: never the raw message, host or credentials.
+    return errorResponse(res, 500, 'Database connection failed', { code: err.code ?? null, hint: dbHint(err) ?? null });
   }
 });
 

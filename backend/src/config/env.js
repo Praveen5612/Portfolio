@@ -49,10 +49,25 @@ if (error) {
   throw new Error(`Invalid environment configuration: ${error.message}`);
 }
 
+/**
+ * Rebuild a PEM certificate pasted into a single-line field: dashboard inputs often turn line
+ * breaks into spaces or literal \\n, or keep surrounding quotes. Each certificate's base64 body
+ * is re-wrapped at 64 characters between its BEGIN/END lines.
+ */
+const normalizePem = (text) => {
+  const blocks = [...text.matchAll(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g)];
+  return blocks
+    .map(([, body]) => {
+      const base64 = body.replace(/\\n|\s|"/g, '');
+      return `-----BEGIN CERTIFICATE-----\n${base64.match(/.{1,64}/g).join('\n')}\n-----END CERTIFICATE-----\n`;
+    })
+    .join('');
+};
+
 /** DB_SSL_CA may hold the certificate itself (Vercel) or a path to it (local .env). */
 const readCa = (value) => {
   if (!value) return undefined;
-  if (value.includes('BEGIN CERTIFICATE')) return value.replace(/\\n/g, '\n');
+  if (value.includes('BEGIN CERTIFICATE')) return normalizePem(value);
   const file = path.resolve(ROOT_DIR, value);
   if (!fs.existsSync(file)) {
     throw new Error(
