@@ -21,7 +21,7 @@ export default function BlogPostPage() {
 
   return (
     <>
-      <title>{`${post.meta_title || post.title} | ${settings.site_name || 'Portfolio'}`}</title>
+      <title>{`${post.meta_title || post.title} | ${settings.site_name}`}</title>
       <meta name="description" content={post.meta_description || post.excerpt} />
       <section className="py-20">
         <div className="container-custom max-w-3xl">

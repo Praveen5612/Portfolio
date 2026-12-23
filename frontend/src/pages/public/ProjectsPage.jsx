@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { motion, AnimatePresence } from 'motion/react'
 import { FiGithub, FiExternalLink, FiClock, FiUser, FiCheckCircle, FiArrowRight, FiInfo } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
@@ -19,16 +21,9 @@ export const getImageUrl = (url) => {
 
 export default function ProjectsPage() {
   const { settings } = useSettings()
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [projects, loading] = usePublicData('projects', () => projectsApi.getAll(), snapshot.projects)
   const [selectedProject, setSelectedProject] = useState(null)
 
-  useEffect(() => {
-    projectsApi.getAll()
-      .then(r => setProjects(r.data || []))
-      .catch(() => { })
-      .finally(() => setLoading(false))
-  }, [])
 
   useEffect(() => {
     if (selectedProject) {
@@ -43,7 +38,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <title>{`Featured Projects | ${settings.site_name || 'Portfolio'}`}</title>
+      <title>{`Featured Projects | ${settings.site_name}`}</title>
 
       <section className="py-24 bg-slate-950 min-h-screen relative overflow-hidden">
         {/* Abstract background gradient lights */}

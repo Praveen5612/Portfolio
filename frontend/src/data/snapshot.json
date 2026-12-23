@@ -1,0 +1,809 @@
+{
+  "settings": {
+    "site_name": "G Praveen Kumar Reddy",
+    "meta_title": "G Praveen Kumar Reddy | Software Developer | Node.js, React.js, Express.js",
+    "meta_description": "Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, MySQL and PostgreSQL. REST APIs, authentication, database optimization and production deployments.",
+    "meta_keywords": "Software Developer, Full Stack Developer, Node.js Developer, React.js Developer, Express.js, REST APIs, MySQL, PostgreSQL, JWT, Docker, Nginx, Bengaluru",
+    "hero_title": "Software <span class=\"gradient-text\">Developer</span>",
+    "hero_subtitle": "Full Stack & Backend Development | Node.js · Express.js · React.js",
+    "hero_description": "I design REST APIs, build React.js dashboards and ship production applications with secure authentication, optimized databases and reliable deployments.",
+    "about_text": "Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, integrating third-party services, and deploying production applications. Strong focus on building maintainable architectures, reusable components, and reliable software solutions.",
+    "about_long": "I am a Software Developer at Blackcube Solutions LLC, where I build and maintain scalable REST APIs with Node.js and Express.js and integrate React.js dashboards for real-time monitoring and analytics.\nI design modular backend services using MVC architecture, request validation, JWT authentication and optimized MySQL queries, and I work across application, database and deployment layers to deliver production-ready full-stack applications.\nI hold a B.Tech. in Computer Science (AI/ML) from Alliance University, and I have deployed platforms on VPS environments with Docker, Nginx, PM2 and SSL.",
+    "contact_email": "praveenreddyg5612@gmail.com",
+    "contact_phone": "6303141676",
+    "contact_location": "Bengaluru, India",
+    "stats": "[{\"label\":\"Projects Built\",\"value\":\"5+\"},{\"label\":\"Live Production Apps\",\"value\":\"4+\"},{\"label\":\"Technologies\",\"value\":\"25+\"},{\"label\":\"Certifications\",\"value\":\"3\"},{\"label\":\"Hackathon Wins\",\"value\":\"1\"},{\"label\":\"Years Experience\",\"value\":\"1+\"}]"
+  },
+  "socialLinks": [
+    {
+      "id": 1,
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/in/praveen-reddy-gollapalli-6372a8299/",
+      "icon": "linkedin",
+      "sort_order": 1,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "platform": "GitHub",
+      "url": "https://github.com/Praveen5612",
+      "icon": "github",
+      "sort_order": 2,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "platform": "Email",
+      "url": "mailto:praveenreddyg5612@gmail.com",
+      "icon": "mail",
+      "sort_order": 3,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "LiveMentorHub – Learning Management Platform",
+      "slug": "livementorhub-learning-management-platform",
+      "brief": "Multi-role learning platform with dedicated workflows for students, teachers and administrators.",
+      "description": "LiveMentorHub is a multi-role learning management platform with dedicated workflows for students, teachers, and administrators, including role-based access control. REST APIs built with Node.js and Express.js power user management, courses, learning workflows, authentication and platform operations, with React.js and Next.js applications backed by PostgreSQL.",
+      "long_description": null,
+      "thumbnail": null,
+      "cover_image": null,
+      "images": [],
+      "url": "https://livementorhub.com",
+      "github_url": null,
+      "repo_type": "public",
+      "platform": "web",
+      "tech_stack": [
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "Next.js",
+        "JavaScript",
+        "PostgreSQL",
+        "REST APIs",
+        "Docker",
+        "Nginx",
+        "PM2"
+      ],
+      "features": [
+        "Multi-role platform for students, teachers and administrators with role-based access control",
+        "REST APIs for user management, courses, learning workflows, authentication and platform operations (Node.js, Express.js)",
+        "React.js and Next.js applications integrated with backend services and PostgreSQL",
+        "Deployed on a VPS with Docker, Nginx, PM2 and SSL for production-ready delivery"
+      ],
+      "role": "Full Stack Developer",
+      "duration": "5 Months",
+      "status": "completed",
+      "is_published": 1,
+      "featured": 1,
+      "sort_order": 1,
+      "meta_title": "LiveMentorHub – Learning Management Platform",
+      "meta_description": "Multi-role learning platform with dedicated workflows for students, teachers and administrators.",
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "title": "BCPAY360 – Employee Management System",
+      "slug": "bcpay360-employee-management-system",
+      "brief": "HRMS covering onboarding, attendance, leave, payroll, assets and recruitment with role-based access.",
+      "description": "BCPAY360 is an HRMS and employee management platform covering onboarding, employee profiles, attendance, leave, payroll, assets, recruitment, announcements, and role-based access. Payroll APIs calculate salaries from attendance, deductions, incentives and salary structures, with OTP-based authentication, JWT authorization and AWS S3 document storage.",
+      "long_description": null,
+      "thumbnail": null,
+      "cover_image": null,
+      "images": [],
+      "url": "https://bcpay360.com",
+      "github_url": null,
+      "repo_type": "public",
+      "platform": "web",
+      "tech_stack": [
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "MySQL",
+        "REST APIs",
+        "JWT",
+        "AWS S3"
+      ],
+      "features": [
+        "Employee lifecycle: onboarding, profiles, assets, recruitment and announcements with role-based access",
+        "Payroll APIs calculating salaries from attendance, deductions, incentives and salary structures",
+        "Attendance and leave workflows with approval processes",
+        "Secure OTP-based authentication with JWT authorization",
+        "AWS S3 document storage and modular backend services for scalable enterprise applications"
+      ],
+      "role": "Full Stack Developer",
+      "duration": "4 Months",
+      "status": "completed",
+      "is_published": 1,
+      "featured": 1,
+      "sort_order": 2,
+      "meta_title": "BCPAY360 – Employee Management System",
+      "meta_description": "HRMS covering onboarding, attendance, leave, payroll, assets and recruitment with role-based access.",
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "title": "SmartRangers – Security Operations Platform",
+      "slug": "smartrangers-security-operations-platform",
+      "brief": "Security guard management platform with a web Admin Panel and mobile app backend.",
+      "description": "SmartRangers is a security operations and guard management platform with a web Admin Panel and REST API backends for mobile guard applications, covering shift scheduling, document verification, supervisor escalation and incident reporting.",
+      "long_description": null,
+      "thumbnail": null,
+      "cover_image": null,
+      "images": [],
+      "url": "https://smartrangers.auby.in",
+      "github_url": null,
+      "repo_type": "public",
+      "platform": "web",
+      "tech_stack": [
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "MySQL",
+        "REST APIs",
+        "JWT"
+      ],
+      "features": [
+        "Web Admin Panel for security operations management",
+        "Mobile app REST API backend for guard shift check-ins and GPS location logs",
+        "Guard onboarding, identity verification and document management",
+        "Supervisor escalation workflows and incident tracking"
+      ],
+      "role": "Full Stack & Mobile Backend Developer",
+      "duration": "4 Months",
+      "status": "completed",
+      "is_published": 1,
+      "featured": 0,
+      "sort_order": 3,
+      "meta_title": "SmartRangers – Security Operations Platform",
+      "meta_description": "Security guard management platform with a web Admin Panel and mobile app backend.",
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 4,
+      "title": "Shipzyy – Logistics & Delivery Platform",
+      "slug": "shipzyy-logistics-delivery-platform",
+      "brief": "Delivery management platform for order dispatching, rider tracking and inventory workflows.",
+      "description": "Shipzyy is a logistics and last-mile delivery management platform for store managers, riders and admins, with order dispatching, rider allocation, shipment status tracking and inventory management.",
+      "long_description": null,
+      "thumbnail": null,
+      "cover_image": null,
+      "images": [],
+      "url": "https://shipzyy.com",
+      "github_url": null,
+      "repo_type": "public",
+      "platform": "web",
+      "tech_stack": [
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "MySQL",
+        "REST APIs",
+        "AWS SDK",
+        "Nginx"
+      ],
+      "features": [
+        "Order dispatching and rider allocation",
+        "Shipment status tracking and delivery monitoring",
+        "Inventory workflows for store managers",
+        "AWS SDK integration for documents and proof of delivery"
+      ],
+      "role": "Full Stack Developer",
+      "duration": "3 Months",
+      "status": "completed",
+      "is_published": 1,
+      "featured": 0,
+      "sort_order": 4,
+      "meta_title": "Shipzyy – Logistics & Delivery Platform",
+      "meta_description": "Delivery management platform for order dispatching, rider tracking and inventory workflows.",
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 5,
+      "title": "Snowlines – Hotel Management System",
+      "slug": "snowlines-hotel-management-system",
+      "brief": "Hotel management system with an Admin Panel, Front Office Desk and Django REST APIs.",
+      "description": "Snowlines HMS is a hotel management system (in active development) with an Admin Panel and Front Office Desk built with React.js and Vite, backed by Django REST Framework and MySQL, covering bookings, room inventory, check-in/check-out and billing.",
+      "long_description": null,
+      "thumbnail": null,
+      "cover_image": null,
+      "images": [],
+      "url": null,
+      "github_url": null,
+      "repo_type": "public",
+      "platform": "web",
+      "tech_stack": [
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "React.js",
+        "Vite",
+        "Tailwind CSS",
+        "MySQL",
+        "JWT"
+      ],
+      "features": [
+        "Admin Panel and Front Office Desk interfaces",
+        "Room inventory, pricing tiers and floor allocation",
+        "Walk-in and online bookings with fast check-in/check-out",
+        "Billing and occupancy reporting"
+      ],
+      "role": "Full Stack Developer",
+      "duration": "5 Months",
+      "status": "in_progress",
+      "is_published": 1,
+      "featured": 0,
+      "sort_order": 5,
+      "meta_title": "Snowlines – Hotel Management System",
+      "meta_description": "Hotel management system with an Admin Panel, Front Office Desk and Django REST APIs.",
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "category": "Frontend",
+      "name": "HTML5",
+      "icon": null,
+      "proficiency": 90,
+      "experience_years": 0,
+      "sort_order": 1,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 7,
+      "category": "Backend",
+      "name": "Node.js",
+      "icon": null,
+      "proficiency": 90,
+      "experience_years": 0,
+      "sort_order": 1,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 15,
+      "category": "Databases & Tools",
+      "name": "MySQL",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 1,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "category": "Frontend",
+      "name": "CSS3",
+      "icon": null,
+      "proficiency": 85,
+      "experience_years": 0,
+      "sort_order": 2,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 8,
+      "category": "Backend",
+      "name": "Express.js",
+      "icon": null,
+      "proficiency": 90,
+      "experience_years": 0,
+      "sort_order": 2,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 16,
+      "category": "Databases & Tools",
+      "name": "PostgreSQL",
+      "icon": null,
+      "proficiency": 82,
+      "experience_years": 0,
+      "sort_order": 2,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "category": "Frontend",
+      "name": "JavaScript (ES6+)",
+      "icon": null,
+      "proficiency": 90,
+      "experience_years": 0,
+      "sort_order": 3,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 9,
+      "category": "Backend",
+      "name": "REST APIs",
+      "icon": null,
+      "proficiency": 92,
+      "experience_years": 0,
+      "sort_order": 3,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 17,
+      "category": "Databases & Tools",
+      "name": "Git",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 3,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 4,
+      "category": "Frontend",
+      "name": "React.js",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 4,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 10,
+      "category": "Backend",
+      "name": "JWT",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 4,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 18,
+      "category": "Databases & Tools",
+      "name": "GitHub",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 4,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 5,
+      "category": "Frontend",
+      "name": "React Router",
+      "icon": null,
+      "proficiency": 85,
+      "experience_years": 0,
+      "sort_order": 5,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 11,
+      "category": "Backend",
+      "name": "Authentication",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 5,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 19,
+      "category": "Databases & Tools",
+      "name": "VS Code",
+      "icon": null,
+      "proficiency": 90,
+      "experience_years": 0,
+      "sort_order": 5,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 6,
+      "category": "Frontend",
+      "name": "Responsive UI",
+      "icon": null,
+      "proficiency": 85,
+      "experience_years": 0,
+      "sort_order": 6,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 12,
+      "category": "Backend",
+      "name": "Authorization",
+      "icon": null,
+      "proficiency": 85,
+      "experience_years": 0,
+      "sort_order": 6,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 20,
+      "category": "Databases & Tools",
+      "name": "Docker",
+      "icon": null,
+      "proficiency": 78,
+      "experience_years": 0,
+      "sort_order": 6,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 13,
+      "category": "Backend",
+      "name": "MVC",
+      "icon": null,
+      "proficiency": 85,
+      "experience_years": 0,
+      "sort_order": 7,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 21,
+      "category": "Databases & Tools",
+      "name": "Nginx",
+      "icon": null,
+      "proficiency": 80,
+      "experience_years": 0,
+      "sort_order": 7,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 14,
+      "category": "Backend",
+      "name": "Joi",
+      "icon": null,
+      "proficiency": 82,
+      "experience_years": 0,
+      "sort_order": 8,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 22,
+      "category": "Databases & Tools",
+      "name": "PM2",
+      "icon": null,
+      "proficiency": 82,
+      "experience_years": 0,
+      "sort_order": 8,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 23,
+      "category": "Databases & Tools",
+      "name": "AWS S3",
+      "icon": null,
+      "proficiency": 80,
+      "experience_years": 0,
+      "sort_order": 9,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 24,
+      "category": "Databases & Tools",
+      "name": "Render",
+      "icon": null,
+      "proficiency": 78,
+      "experience_years": 0,
+      "sort_order": 10,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 25,
+      "category": "Databases & Tools",
+      "name": "Vercel",
+      "icon": null,
+      "proficiency": 82,
+      "experience_years": 0,
+      "sort_order": 11,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 26,
+      "category": "Databases & Tools",
+      "name": "CI/CD",
+      "icon": null,
+      "proficiency": 75,
+      "experience_years": 0,
+      "sort_order": 12,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 27,
+      "category": "Databases & Tools",
+      "name": "Postman",
+      "icon": null,
+      "proficiency": 88,
+      "experience_years": 0,
+      "sort_order": 13,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "company": "Blackcube Solutions LLC",
+      "position": "Software Developer",
+      "location": "Delhi",
+      "type": "full-time",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "is_current": 1,
+      "description": "Building scalable REST APIs and React.js dashboards for data processing, authentication and business workflows.",
+      "achievements": [
+        "Developed and maintained scalable REST APIs using Node.js and Express.js for data processing, authentication, and business workflows.",
+        "Built and integrated React.js dashboards with backend services, supporting real-time monitoring, area-wise data visualization, and analytics.",
+        "Designed modular backend services using MVC architecture, request validation, JWT authentication, and optimized MySQL queries for reliable application performance.",
+        "Developed reusable frontend and backend components and collaborated across application, database, and deployment layers to deliver production-ready full-stack applications."
+      ],
+      "tech_stack": [
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "MySQL",
+        "REST APIs",
+        "JWT",
+        "MVC"
+      ],
+      "is_published": 1,
+      "sort_order": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "company": "CodTech IT Solutions",
+      "position": "Machine Learning Intern",
+      "location": "Bengaluru",
+      "type": "internship",
+      "start_date": "2025-06-01",
+      "end_date": "2025-08-31",
+      "is_current": 0,
+      "description": "Built a Python recommendation system using collaborative and content-based filtering.",
+      "achievements": [
+        "Developed a Python-based recommendation system using collaborative filtering, content-based filtering, and data preprocessing.",
+        "Implemented K-Nearest Neighbors (KNN) and evaluated model performance using precision and accuracy metrics."
+      ],
+      "tech_stack": [
+        "Python",
+        "Machine Learning",
+        "KNN",
+        "Collaborative Filtering",
+        "Content-Based Filtering"
+      ],
+      "is_published": 1,
+      "sort_order": 2,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "REST API Development",
+      "description": "Secure, validated and documented Node.js/Express.js APIs for web and mobile apps.",
+      "icon": "code",
+      "tags": [
+        "Node.js",
+        "Express.js",
+        "JWT"
+      ],
+      "sort_order": 1,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "title": "Full Stack Web Applications",
+      "description": "React.js frontends connected to reliable backends, from first screen to production.",
+      "icon": "layout",
+      "tags": [
+        "React.js",
+        "Node.js"
+      ],
+      "sort_order": 2,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "title": "Admin Panels & Dashboards",
+      "description": "Role-based admin panels with analytics, reporting and real-time monitoring.",
+      "icon": "chart",
+      "tags": [
+        "React.js",
+        "Charts"
+      ],
+      "sort_order": 3,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 4,
+      "title": "Authentication & Authorization",
+      "description": "JWT and OTP login, role-based access control and secure session handling.",
+      "icon": "lock",
+      "tags": [
+        "JWT",
+        "RBAC"
+      ],
+      "sort_order": 4,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 5,
+      "title": "Database Design & Optimization",
+      "description": "MySQL and PostgreSQL schemas, relations, indexes and query tuning.",
+      "icon": "database",
+      "tags": [
+        "MySQL",
+        "PostgreSQL"
+      ],
+      "sort_order": 5,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 6,
+      "title": "Deployment & DevOps",
+      "description": "VPS and cloud deployments with Docker, Nginx, PM2, SSL, Vercel and Render.",
+      "icon": "server",
+      "tags": [
+        "Docker",
+        "Nginx",
+        "PM2"
+      ],
+      "sort_order": 6,
+      "is_active": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Alliance University",
+      "degree": "B.Tech. in Computer Science (AI/ML)",
+      "field_of_study": "Computer Science (AI/ML)",
+      "start_year": "2021",
+      "end_year": "2025",
+      "gpa": "7.3/10.0",
+      "sort_order": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "institution": "Sri Siddhartha Junior College",
+      "degree": "Intermediate – Mathematics, Physics, Chemistry (MPC)",
+      "field_of_study": "MPC",
+      "start_year": "2019",
+      "end_year": "2021",
+      "gpa": "9.05/10.0",
+      "sort_order": 2,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "institution": "Sathya Sai High School",
+      "degree": "Secondary School (SSC)",
+      "field_of_study": null,
+      "start_year": "2018",
+      "end_year": "2019",
+      "gpa": "9.3/10.0",
+      "sort_order": 3,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "title": "AI Python for Beginners",
+      "issuer": "Coursera",
+      "issue_date": null,
+      "credential_url": null,
+      "sort_order": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 2,
+      "title": "Introduction to Machine Learning",
+      "issuer": "Coursera",
+      "issue_date": null,
+      "credential_url": null,
+      "sort_order": 2,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    },
+    {
+      "id": 3,
+      "title": "Getting Started with Enterprise Data Science",
+      "issuer": "IBM",
+      "issue_date": null,
+      "credential_url": null,
+      "sort_order": 3,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Winner, TechTrunk Hackathon 2024",
+      "organization": "Alliance University",
+      "description": "Secured 1st place among 50 teams.",
+      "year": "2024",
+      "sort_order": 1,
+      "created_at": "2026-12-23T14:36:09.604Z",
+      "updated_at": "2026-12-23T14:36:09.604Z"
+    }
+  ]
+}

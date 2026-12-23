@@ -37,6 +37,9 @@ api.interceptors.response.use(
   (error) => {
     // Pass `{ silent: true }` in the request config to skip toasts/redirects (e.g. analytics).
     if (error.config?.silent) return Promise.reject(error);
+    // Public pages already show saved content, so a failed background read stays quiet for visitors.
+    const publicRead = error.config?.method === 'get' && !window.location.pathname.startsWith('/admin');
+    if (publicRead) return Promise.reject(error);
 
     const status = error.response?.status;
     const message = error.response?.data?.error || error.response?.data?.message || error.message || 'Server error occurred';

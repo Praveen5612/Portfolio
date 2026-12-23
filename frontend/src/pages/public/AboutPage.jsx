@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { safeHtml } from '../../utils/sanitize.js'
 import { motion } from 'motion/react'
 import { experienceApi } from '../../services/experience.api.js'
@@ -13,13 +14,8 @@ import CtaBanner from '../../components/public/CtaBanner.jsx'
 
 export default function AboutPage() {
   const { settings } = useSettings()
-  const [experience, setExperience] = useState([])
-  const [skills, setSkills] = useState([])
-
-  useEffect(() => {
-    experienceApi.getAll().then(r => setExperience(r.data || [])).catch(() => {})
-    skillsApi.getAll().then(r => setSkills(r.data || [])).catch(() => {})
-  }, [])
+  const [experience] = usePublicData('experience', () => experienceApi.getAll(), snapshot.experience)
+  const [skills] = usePublicData('skills', () => skillsApi.getAll(), snapshot.skills)
 
   const grouped = skills.reduce((acc, s) => {
     if (!acc[s.category]) acc[s.category] = []
@@ -31,7 +27,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <title>{`About | ${settings.site_name || 'Portfolio'}`}</title>
+      <title>{`About | ${settings.site_name}`}</title>
 
       <section className="py-32 relative overflow-hidden bg-slate-950">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -45,7 +41,7 @@ export default function AboutPage() {
               <div className="h-1 w-24 bg-linear-to-r from-blue-500 to-emerald-500 rounded-full mb-10"></div>
               <div
                 className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-4xl font-light prose prose-invert whitespace-pre-wrap"
-                dangerouslySetInnerHTML={safeHtml(settings.about_long || settings.about_text || '<p>Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, Python, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, and deploying production applications.</p>')}
+                dangerouslySetInnerHTML={safeHtml(settings.about_long || settings.about_text)}
               />
             </div>
           </ScrollReveal>

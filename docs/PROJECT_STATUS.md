@@ -63,6 +63,13 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 ### 2026-12-23: Content
 - `backend/scripts/seed_portfolio.js` rebuilt from the 2026 resume; outdated MySQL-era scripts removed.
 
+### 2026-12-23: Instant real content (no placeholder flash)
+- Pages render real content on the first paint instead of "Portfolio" / "Your Name" placeholders that changed after loading.
+- `frontend/src/data/snapshot.json` (built in) holds the public content; `npm run snapshot` in `frontend/` refreshes it from the live API and writes the real `<title>`, description and Open Graph tags into `index.html`.
+- `usePublicData` hook: shows the last copy this browser saw (or the snapshot), refreshes from the API in the background, saves the result.
+- Failed background reads on public pages no longer show "Network Error" toasts to visitors.
+- Added a favicon.
+
 ### 2026-12-23: Security and bug audit
 Security:
 - Uploads saved with an extension derived from the verified MIME type (an `.html` file can no longer be stored and served).
@@ -98,7 +105,7 @@ Verified (2026-12-23):
 | Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
 | Main JS bundle ~680 KB | Slower first load on mobile. |
 | Overlapping columns | `blogs.status` vs `is_published`, `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
-| No `/favicon.svg` | 404 in the browser console. |
+| Snapshot can go stale | First-time visitors see the content from the last `npm run snapshot` for a moment, until the API answers. Re-run it after big content changes. |
 | Blog routes disabled in the frontend | Blog admin exists but public blog pages are not routed. |
 
 ---
@@ -123,7 +130,8 @@ Ordered by priority. Move items to the change log when done.
 ### Priority 3: product and quality
 10. **Enable the blog** on the public site (routes, list and post pages, sitemap entries).
 11. **Simplify overlapping columns** (single publish/status field per table) with a migration.
-12. **Performance**: split the main bundle further (charts, particles, locomotive-scroll on demand), compress images, add a favicon.
+12. **Performance**: split the main bundle further (charts, particles, locomotive-scroll on demand), compress images.
+    Consider regenerating the snapshot automatically at build time.
 13. **SEO**: sitemap.xml, robots.txt, Open Graph images per project.
 14. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
 15. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { motion } from 'motion/react'
 import { FiCode, FiServer, FiCloud, FiCpu, FiCheckCircle } from 'react-icons/fi'
 import { servicesApi } from '../../services/services.api.js'
@@ -13,13 +14,7 @@ const iconMap = {
 }
 
 export default function ServicesSection() {
-  const [services, setServices] = useState([])
-
-  useEffect(() => {
-    servicesApi.getAll()
-      .then(r => setServices(r.data || []))
-      .catch(() => {})
-  }, [])
+  const [services] = usePublicData('services', () => servicesApi.getAll(), snapshot.services)
 
   if (!services.length) return null
 

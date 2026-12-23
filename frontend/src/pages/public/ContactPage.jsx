@@ -31,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <title>{`Contact | ${settings.site_name || 'Portfolio'}`}</title>
+      <title>{`Contact | ${settings.site_name}`}</title>
 
       <section className="py-20">
         <div className="container-custom">

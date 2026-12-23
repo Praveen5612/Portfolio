@@ -51,7 +51,7 @@ export default function PublicLayout() {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="text-xl font-bold gradient-text font-display">
-              {settings.site_name || 'Portfolio'}
+              {settings.site_name}
             </Link>
 
             {/* Desktop Nav */}
@@ -137,7 +137,7 @@ export default function PublicLayout() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col items-center md:items-start text-center md:text-left">
               <Link to="/" className="text-2xl font-bold gradient-text font-display mb-2">
-                {settings.site_name || 'Portfolio'}
+                {settings.site_name}
               </Link>
               <p className="text-slate-500 text-sm max-w-sm">
                 Crafting exceptional digital experiences with modern web technologies.
@@ -160,7 +160,7 @@ export default function PublicLayout() {
             </div>
             
             <p className="text-slate-600 text-xs">
-              © {new Date().getFullYear()} {settings.site_name || 'Portfolio'}. All rights reserved.
+              © {new Date().getFullYear()} {settings.site_name}. All rights reserved.
             </p>
           </div>
         </div>

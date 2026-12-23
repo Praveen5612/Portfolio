@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { motion } from 'motion/react'
 import { ArrowDownTrayIcon, DocumentTextIcon, EyeIcon, AcademicCapIcon, TrophyIcon } from '@heroicons/react/24/outline'
 import { resumeApi } from '../../services/resume.api.js'
@@ -12,19 +14,14 @@ import toast from 'react-hot-toast'
 export default function ResumePage() {
   const { settings } = useSettings()
   const [resume, setResume] = useState(null)
-  const [experience, setExperience] = useState([])
-  const [skills, setSkills] = useState([])
-  const [education, setEducation] = useState([])
-  const [certifications, setCertifications] = useState([])
-  const [achievements, setAchievements] = useState([])
+  const [experience] = usePublicData('experience', () => experienceApi.getAll(), snapshot.experience)
+  const [skills] = usePublicData('skills', () => skillsApi.getAll(), snapshot.skills)
+  const [education] = usePublicData('education', () => resumeApi.getEducation(), snapshot.education)
+  const [certifications] = usePublicData('certifications', () => resumeApi.getCertifications(), snapshot.certifications)
+  const [achievements] = usePublicData('achievements', () => resumeApi.getAchievements(), snapshot.achievements)
 
   useEffect(() => {
     resumeApi.getActive().then(r => setResume(r.data)).catch(() => {})
-    experienceApi.getAll().then(r => setExperience(r.data || [])).catch(() => {})
-    skillsApi.getAll().then(r => setSkills(r.data || [])).catch(() => {})
-    resumeApi.getEducation().then(r => setEducation(r.data || [])).catch(() => {})
-    resumeApi.getCertifications().then(r => setCertifications(r.data || [])).catch(() => {})
-    resumeApi.getAchievements().then(r => setAchievements(r.data || [])).catch(() => {})
   }, [])
 
   const handleDownload = async () => {
@@ -48,7 +45,7 @@ export default function ResumePage() {
 
   return (
     <>
-      <title>{`Resume | ${settings.site_name || 'Portfolio'}`}</title>
+      <title>{`Resume | ${settings.site_name}`}</title>
       <section className="py-20 min-h-screen bg-slate-950">
         <div className="container-custom max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12 border-b border-slate-800 pb-8">

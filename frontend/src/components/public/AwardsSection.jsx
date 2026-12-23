@@ -1,17 +1,12 @@
-import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { motion } from 'motion/react'
 import { TrophyIcon, SparklesIcon } from '@heroicons/react/24/outline'
 import { resumeApi } from '../../services/resume.api.js'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
 
 export default function AwardsSection() {
-  const [achievements, setAchievements] = useState([])
-
-  useEffect(() => {
-    resumeApi.getAchievements()
-      .then(r => setAchievements(r.data || []))
-      .catch(() => {})
-  }, [])
+  const [achievements] = usePublicData('achievements', () => resumeApi.getAchievements(), snapshot.achievements)
 
   if (!achievements.length) return null
 

@@ -1,17 +1,13 @@
-import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { AcademicCapIcon, CheckBadgeIcon } from '@heroicons/react/24/outline'
 import { resumeApi } from '../../services/resume.api.js'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
 import TiltCard from '../animations/TiltCard.jsx'
 
 export default function EducationSection() {
-  const [education, setEducation] = useState([])
-  const [certifications, setCertifications] = useState([])
-
-  useEffect(() => {
-    resumeApi.getEducation().then(r => setEducation(r.data || [])).catch(() => {})
-    resumeApi.getCertifications().then(r => setCertifications(r.data || [])).catch(() => {})
-  }, [])
+  const [education] = usePublicData('education', () => resumeApi.getEducation(), snapshot.education)
+  const [certifications] = usePublicData('certifications', () => resumeApi.getCertifications(), snapshot.certifications)
 
   if (!education.length && !certifications.length) return null
 

@@ -92,6 +92,7 @@ cp .env.example .env
 # Default VITE_API_URL=/api works with the Vite dev proxy
 npm install
 npm run dev                       # Starts on port 5173
+npm run snapshot                  # Optional: refresh the built-in content snapshot from the live API
 ```
 
 ### 4. Access

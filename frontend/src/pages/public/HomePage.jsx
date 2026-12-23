@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { usePublicData } from '../../hooks/usePublicData.js'
+import snapshot from '../../data/snapshot.json'
 import { safeHtml } from '../../utils/sanitize.js'
 import { Link } from 'react-router'
 import { motion, AnimatePresence } from 'motion/react'
@@ -33,13 +34,8 @@ const fadeUp = {
 
 export default function HomePage() {
   const { settings, socialLinks } = useSettings()
-  const [projects, setProjects] = useState([])
-  const [skills, setSkills] = useState([])
-
-  useEffect(() => {
-    projectsApi.getAll({ limit: 3 }).then(r => setProjects(r.data || [])).catch(() => { })
-    skillsApi.getAll().then(r => setSkills(r.data || [])).catch(() => { })
-  }, [])
+  const [projects] = usePublicData('projects:home', () => projectsApi.getAll({ limit: 3 }), snapshot.projects.slice(0, 3))
+  const [skills] = usePublicData('skills', () => skillsApi.getAll(), snapshot.skills)
 
   const grouped = skills.reduce((acc, s) => {
     if (!acc[s.category]) acc[s.category] = []
@@ -49,7 +45,7 @@ export default function HomePage() {
 
   return (
     <>
-      <title>{`${settings.meta_title || settings.site_name || 'Portfolio'}`}</title>
+      <title>{settings.meta_title || settings.site_name}</title>
       <meta name="description" content={settings.meta_description || ''} />
 
       {/* Hero */}
@@ -72,7 +68,7 @@ export default function HomePage() {
           <motion.h1
             variants={fadeUp} initial="hidden" animate="show" custom={1}
             className="text-5xl md:text-7xl font-bold leading-tight mb-6 font-display"
-            dangerouslySetInnerHTML={safeHtml(settings.hero_title || 'Hi, I\'m <span class="gradient-text">Your Name</span>')}
+            dangerouslySetInnerHTML={safeHtml(settings.hero_title)}
           />
 
           <motion.div
@@ -81,7 +77,7 @@ export default function HomePage() {
           >
             <TypeAnimation
               sequence={[
-                settings.hero_subtitle || 'Full Stack Developer',
+                settings.hero_subtitle,
                 2000,
                 'UI/UX Enthusiast',
                 2000,
@@ -98,7 +94,7 @@ export default function HomePage() {
             variants={fadeUp} initial="hidden" animate="show" custom={3}
             className="text-slate-400 mb-10 max-w-xl leading-relaxed whitespace-pre-wrap"
           >
-            {settings.hero_description || 'I craft beautiful, fast, and scalable web applications. Passionate about clean code, great UX, and solving real problems.'}
+            {settings.hero_description}
           </motion.p>
 
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4} className="flex flex-wrap gap-5 mb-12">
