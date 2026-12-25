@@ -99,7 +99,7 @@ export default function AdminSettings() {
             <F label="Site Name" k="site_name" placeholder="My Portfolio" settings={settings} onChange={setVal} />
             <F label="Tagline" k="site_tagline" placeholder="Full Stack Developer" settings={settings} onChange={setVal} />
             <div className="sm:col-span-2">
-              <F label="Resume URL" k="resume_url" placeholder="/resume" settings={settings} onChange={setVal} />
+              <F label="Resume URL" k="resume_url" placeholder="/about" settings={settings} onChange={setVal} />
             </div>
           </div>
         )}

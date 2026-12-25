@@ -49,7 +49,7 @@ portfolio-system/
     │   │   └── admin/       # AdminLayout
     │   ├── context/         # AuthContext, SettingsContext
     │   ├── pages/
-    │   │   ├── public/      # Home, About, Projects, Contact, Resume, Blog
+    │   │   ├── public/      # Home, About, Projects, ProjectDetail, Contact, Blog
     │   │   └── admin/       # Dashboard, Projects, Skills, Experience,
     │   │                    # Leads, Messages, Visitors, Blog, Resume,
     │   │                    # Settings, Profile
@@ -136,7 +136,8 @@ See [`frontend/.env.example`](frontend/.env.example).
 - **About**: Bio, work experience timeline, skills
 - **Projects**: Filterable project grid with tech stack
 - **Contact**: Form with email notification + auto-reply
-- **Resume**: View and download PDF resume
+- **Project pages**: Each project has its own page (`/projects/:slug`) with features, stack and links
+- **Resume**: Download / view the PDF on the About page (`/resume` redirects there)
 - **Blog**: Posts with tags, search
 
 ### Admin Panel (`/admin`)

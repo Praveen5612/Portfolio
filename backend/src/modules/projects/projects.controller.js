@@ -15,7 +15,7 @@ export const getAdminProjects = async (req, res) => {
 };
 
 export const getProject = async (req, res) => {
-  const project = await projectsService.getProject(req.params.id);
+  const project = await projectsService.getPublicProject(req.params.id);
   return successResponse(res, 200, 'Project retrieved', project);
 };
 

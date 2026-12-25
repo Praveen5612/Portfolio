@@ -1,333 +1,48 @@
-import { useEffect, useState } from 'react'
 import { usePublicData } from '../../hooks/usePublicData.js'
 import snapshot from '../../data/snapshot.json'
-import { motion, AnimatePresence } from 'motion/react'
-import { FiGithub, FiExternalLink, FiClock, FiUser, FiCheckCircle, FiArrowRight, FiInfo } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
-import { trackProjectClick } from '../../utils/analytics.js'
-
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
-import TiltCard from '../../components/animations/TiltCard.jsx'
-import { fileUrl } from '../../utils/fileUrl.js'
-
+import ProjectCard from '../../components/public/ProjectCard.jsx'
 
 export default function ProjectsPage() {
   const { settings } = useSettings()
   const [projects, loading] = usePublicData('projects', () => projectsApi.getAll(), snapshot.projects)
-  const [selectedProject, setSelectedProject] = useState(null)
-
-
-  useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [selectedProject])
 
   return (
     <>
-      <title>{`Featured Projects | ${settings.site_name}`}</title>
+      <title>{`Projects | ${settings.site_name}`}</title>
 
-      <section className="py-24 bg-ink-950 min-h-screen relative overflow-hidden">
-        {/* Abstract background gradient lights */}
-        <div className="absolute top-10 right-10 w-96 h-96 bg-brand-600/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-brand-600/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
+      <section className="pt-32 pb-20 min-h-screen">
+        <div className="container-custom">
           <ScrollReveal>
-            <div className="mb-16 text-center max-w-3xl mx-auto">
-              <span className="text-brand-400 font-semibold text-sm tracking-widest uppercase mb-3 block">
-                Portfolio Showcase
-              </span>
-              <h1 className="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-6">
-                Featured <span className="gradient-text">Projects</span>
-              </h1>
-              <div className="h-1.5 w-24 bg-linear-to-r from-brand-500 via-brand-500 to-brand-500 rounded-full mx-auto mb-6 shadow-lg shadow-brand-500/20" />
-              <p className="text-lg md:text-xl text-ink-300 font-light leading-relaxed">
-                Explore real-world production platforms, enterprise management systems, and web applications I've architected and built.
+            <div className="mb-14 max-w-3xl">
+              <h1 className="text-5xl md:text-6xl font-display font-bold text-white mb-6">Projects</h1>
+              <div className="h-1 w-20 bg-brand-500 rounded-full mb-6" />
+              <p className="text-lg text-ink-400 leading-relaxed">
+                Production platforms, management systems and web applications I've built. Open a project for the full details.
               </p>
             </div>
           </ScrollReveal>
 
-          {loading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="card p-6 border-ink-800 bg-ink-900/50 animate-pulse border rounded-2xl">
-                  <div className="w-full h-56 bg-ink-800/70 rounded-xl mb-6" />
-                  <div className="h-7 bg-ink-800 rounded-sm mb-3 w-3/4" />
-                  <div className="h-4 bg-ink-800 rounded-sm mb-2 w-full" />
-                  <div className="h-4 bg-ink-800 rounded-sm w-2/3" />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <AnimatePresence mode="popLayout">
-                {projects.map((project, i) => {
-                  const featuresList = Array.isArray(project.features)
-                    ? project.features
-                    : typeof project.features === 'string'
-                    ? JSON.parse(project.features || '[]')
-                    : []
-
-                  const imgUrl = fileUrl(project.thumbnail || project.cover_image)
-
-                  return (
-                    <motion.div
-                      layout
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.4, delay: i * 0.08 }}
-                      key={project.id}
-                    >
-                      <TiltCard>
-                        <div
-                          onClick={() => {
-                            trackProjectClick(project.id, 'view')
-                            setSelectedProject(project)
-                          }}
-                          className="group relative h-full rounded-2xl bg-linear-to-b from-ink-900/90 to-ink-950/95 border border-white/10 hover:border-brand-500/50 shadow-2xl hover:shadow-brand-500/10 overflow-hidden flex flex-col transition-all duration-300 cursor-pointer backdrop-blur-xl"
-                        >
-                          {/* Image Container */}
-                          <div className="w-full relative h-[230px] overflow-hidden bg-ink-900 flex items-center justify-center p-2">
-                            <div className="absolute inset-0 bg-linear-to-t from-ink-950 via-ink-950/20 to-transparent z-10 pointer-events-none" />
-                            
-                            {imgUrl ? (
-                              <motion.img
-                                whileHover={{ scale: 1.06 }}
-                                transition={{ duration: 0.5 }}
-                                src={imgUrl}
-                                alt={project.title}
-                                className="w-full h-full object-contain relative z-0 rounded-xl"
-                                onError={(e) => {
-                                  e.target.onerror = null
-                                  e.target.style.display = 'none'
-                                }}
-                              />
-                            ) : (
-                              <div className="w-full h-full bg-linear-to-br from-brand-900/30 to-ink-900 flex items-center justify-center">
-                                <span className="text-6xl opacity-30">⚡</span>
-                              </div>
-                            )}
-
-                            {/* Top Badges */}
-                            <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                              {project.role && (
-                                <span className="bg-ink-900/85 backdrop-blur-md text-brand-400 border border-brand-500/30 text-xs px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5 shadow-lg">
-                                  <FiUser className="w-3 h-3" /> {project.role}
-                                </span>
-                              )}
-                              {project.status === 'in_progress' ? (
-                                <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs px-3 py-1.5 rounded-full font-bold shadow-lg">
-                                  In Development
-                                </span>
-                              ) : project.featured === 1 && (
-                                <span className="bg-linear-to-r from-brand-500 to-brand-600 text-ink-950 text-xs px-3 py-1.5 rounded-full font-bold shadow-lg tracking-wider uppercase">
-                                  Featured
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Card Content */}
-                          <div className="p-6 md:p-7 flex flex-col flex-1">
-                            <h3 className="text-white font-bold text-xl md:text-2xl font-display tracking-tight group-hover:text-brand-400 transition-colors mb-3">
-                              {project.title}
-                            </h3>
-
-                            <p className="text-ink-300 text-sm leading-relaxed mb-5 line-clamp-3 font-normal">
-                              {project.description || project.brief}
-                            </p>
-
-                            {/* Key Features Bullet Highlights */}
-                            {featuresList.length > 0 && (
-                              <div className="mb-6 space-y-2 flex-1">
-                                {featuresList.slice(0, 3).map((feat, idx) => (
-                                  <div key={idx} className="flex items-start gap-2.5 text-xs text-ink-400">
-                                    <FiCheckCircle className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
-                                    <span className="line-clamp-1">{feat}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-
-                            {/* Card Footer / Action Button */}
-                            <div className="pt-4 border-t border-ink-800/80 flex items-center justify-between mt-auto">
-                              <span className="text-xs font-semibold text-brand-400 flex items-center gap-1 group-hover:gap-2 transition-all">
-                                View Full Details <FiArrowRight className="w-4 h-4" />
-                              </span>
-
-                              <div className="flex items-center gap-3" onClick={e => e.stopPropagation()}>
-                                {project.url && (
-                                  <a
-                                    href={project.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackProjectClick(project.id, 'live')}
-                                    className="p-2 rounded-lg bg-brand-600/20 text-brand-400 hover:bg-brand-600 hover:text-ink-950 transition-all border border-brand-500/30"
-                                    title="Live Website"
-                                  >
-                                    <FiExternalLink className="w-4 h-4" />
-                                  </a>
-                                )}
-                                {project.github_url && (
-                                  <a
-                                    href={project.github_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackProjectClick(project.id, 'github')}
-                                    className="p-2 rounded-lg bg-ink-800 text-ink-300 hover:bg-ink-700 hover:text-white transition-all border border-ink-700"
-                                    title="Source Code"
-                                  >
-                                    <FiGithub className="w-4 h-4" />
-                                  </a>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </TiltCard>
-                    </motion.div>
-                  )
-                })}
-              </AnimatePresence>
-            </div>
-          )}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {loading
+              ? [...Array(6)].map((_, i) => (
+                  <div key={i} className="card p-6 animate-pulse">
+                    <div className="h-3 bg-ink-800 rounded-sm w-1/3 mb-5" />
+                    <div className="h-6 bg-ink-800 rounded-sm w-3/4 mb-4" />
+                    <div className="h-3 bg-ink-800 rounded-sm w-full mb-2" />
+                    <div className="h-3 bg-ink-800 rounded-sm w-2/3" />
+                  </div>
+                ))
+              : projects.map((project, i) => (
+                  <ScrollReveal key={project.id} delay={(i % 3) * 0.08}>
+                    <ProjectCard project={project} />
+                  </ScrollReveal>
+                ))}
+          </div>
         </div>
       </section>
-
-      {/* Detail Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-100 overflow-y-auto p-4 sm:p-6 md:p-8 flex items-center justify-center bg-ink-950/90 backdrop-blur-2xl"
-            onClick={() => setSelectedProject(null)}
-            onWheel={(e) => e.stopPropagation()}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="relative w-full max-w-4xl bg-ink-900 rounded-3xl shadow-2xl overflow-y-auto max-h-[85vh] border border-white/10 my-auto flex flex-col md:flex-row custom-scrollbar"
-              onClick={e => e.stopPropagation()}
-              onWheel={e => e.stopPropagation()}
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-50 w-10 h-10 bg-ink-950/80 backdrop-blur-md hover:bg-red-500/30 text-ink-300 hover:text-white rounded-full flex items-center justify-center transition-all border border-white/10 shadow-lg"
-              >
-                ✕
-              </button>
-
-              {/* Image Section */}
-              <div className="md:w-1/2 relative bg-ink-950 border-b md:border-b-0 md:border-r border-white/10 p-6 md:p-8 flex items-center justify-center min-h-[260px] md:min-h-full shrink-0">
-                {fileUrl(selectedProject.cover_image || selectedProject.thumbnail) ? (
-                  <img
-                    src={fileUrl(selectedProject.cover_image || selectedProject.thumbnail)}
-                    alt={selectedProject.title}
-                    className="w-full max-h-[45vh] md:max-h-[55vh] object-contain rounded-2xl shadow-2xl border border-white/5"
-                    onError={(e) => {
-                      e.target.onerror = null
-                      e.target.style.display = 'none'
-                    }}
-                  />
-                ) : (
-                  <span className="text-8xl opacity-20">🚀</span>
-                )}
-              </div>
-
-              {/* Content Section */}
-              <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-between bg-ink-900/90 flex-1">
-                <div>
-                  {/* Meta Badges */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {selectedProject.role && (
-                      <span className="px-3 py-1 bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-full text-xs font-semibold flex items-center gap-1.5">
-                        <FiUser className="w-3.5 h-3.5" /> {selectedProject.role}
-                      </span>
-                    )}
-                    {selectedProject.duration && (
-                      <span className="px-3 py-1 bg-ink-800 text-ink-300 border border-ink-700 rounded-full text-xs font-semibold flex items-center gap-1.5">
-                        <FiClock className="w-3.5 h-3.5" /> {selectedProject.duration}
-                      </span>
-                    )}
-                    {selectedProject.status === 'in_progress' && (
-                      <span className="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-bold">
-                        In Active Development
-                      </span>
-                    )}
-                  </div>
-
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 font-display">
-                    {selectedProject.title}
-                  </h2>
-
-                  <p className="text-ink-300 text-sm leading-relaxed mb-6 font-normal">
-                    {selectedProject.description}
-                  </p>
-
-                  {/* Key Features List */}
-                  {selectedProject.features && (
-                    <div className="mb-8">
-                      <h4 className="text-xs uppercase tracking-wider text-ink-400 font-bold mb-3">Key Features & Architecture</h4>
-                      <div className="space-y-2.5">
-                        {(Array.isArray(selectedProject.features)
-                          ? selectedProject.features
-                          : JSON.parse(selectedProject.features || '[]')
-                        ).map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-3 text-xs text-ink-300">
-                            <FiCheckCircle className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
-                            <span className="leading-normal">{feat}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Actions Footer */}
-                <div className="flex flex-wrap gap-3 pt-6 border-t border-ink-800 mt-auto">
-                  {selectedProject.url ? (
-                    <a
-                      href={selectedProject.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-w-[140px] px-6 py-3 bg-brand-600 hover:bg-brand-500 text-ink-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(198,244,50,0.4)] text-sm"
-                    >
-                      <FiExternalLink className="w-4 h-4" /> Open Project Live
-                    </a>
-                  ) : (
-                    <div className="flex-1 px-4 py-3 bg-ink-800/80 text-amber-300 text-xs font-medium rounded-xl flex items-center justify-center gap-2 border border-amber-500/20">
-                      <FiInfo className="w-4 h-4 shrink-0" /> Live Domain Under Active Setup
-                    </div>
-                  )}
-                  {selectedProject.github_url && (
-                    <a
-                      href={selectedProject.github_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-3 bg-ink-800 hover:bg-ink-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all border border-ink-600 text-sm"
-                    >
-                      <FiGithub className="w-4 h-4" /> Source Code
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   )
 }

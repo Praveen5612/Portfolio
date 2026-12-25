@@ -2,7 +2,7 @@ import { usePublicData } from '../../hooks/usePublicData.js'
 import snapshot from '../../data/snapshot.json'
 import { safeHtml } from '../../utils/sanitize.js'
 import { Link } from 'react-router'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion } from 'motion/react'
 import { ArrowDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 import { FiGithub, FiLinkedin, FiMail, FiTwitter, FiExternalLink } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
@@ -10,15 +10,13 @@ import { skillsApi } from '../../services/skills.api.js'
 import { experienceApi } from '../../services/experience.api.js'
 import { resumeApi } from '../../services/resume.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
-import { trackProjectClick } from '../../utils/analytics.js'
 
 // Animation Components
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
-import TiltCard from '../../components/animations/TiltCard.jsx'
 import Hero3D from '../../components/animations/Hero3D.jsx'
 
 import CtaBanner from '../../components/public/CtaBanner.jsx'
-import { fileUrl } from '../../utils/fileUrl.js'
+import ProjectCard from '../../components/public/ProjectCard.jsx'
 
 const iconMap = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, twitter: FiTwitter }
 
@@ -184,49 +182,12 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <AnimatePresence>
-                {projects.map((project, i) => {
-                  const rawImg = project.thumbnail || project.cover_image
-                  const imgUrl = fileUrl(rawImg)
-                  return (
-                    <ScrollReveal key={project.id} delay={i * 0.15}>
-                      <Link to="/projects">
-                        <TiltCard onClick={() => trackProjectClick(project.id, 'view')}>
-                          <div className="card h-full border-white/5 bg-ink-900/80 hover:bg-ink-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all border hover:border-brand-500/40 rounded-2xl">
-                            {imgUrl && (
-                              <div className="w-full relative h-[220px] overflow-hidden bg-ink-800">
-                                <div className="absolute inset-0 bg-linear-to-t from-ink-950/90 via-ink-950/20 to-transparent z-10" />
-                                <motion.img
-                                  whileHover={{ scale: 1.08 }}
-                                  transition={{ duration: 0.5 }}
-                                  src={imgUrl}
-                                  alt={project.title}
-                                  className="w-full h-full object-cover relative z-0"
-                                />
-                                {project.role && (
-                                  <div className="absolute top-4 left-4 z-20">
-                                    <span className="bg-ink-900/80 backdrop-blur-md text-brand-400 border border-brand-500/30 text-xs px-3 py-1.5 rounded-full font-semibold shadow-lg">
-                                      {project.role}
-                                    </span>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                            <div className="p-6 flex-1 flex flex-col">
-                              <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-brand-400 transition-colors font-display">{project.title}</h3>
-                              <p className="text-ink-300 text-sm mb-6 line-clamp-3 leading-relaxed flex-1 font-normal">{project.description || project.brief}</p>
-                              <div className="flex items-center justify-between mt-auto pt-4 border-t border-ink-800/80 text-xs font-semibold text-brand-400">
-                                <span>Explore Project Details →</span>
-                              </div>
-                            </div>
-                          </div>
-                        </TiltCard>
-                      </Link>
-                    </ScrollReveal>
-                  )
-                })}
-              </AnimatePresence>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project, i) => (
+                <ScrollReveal key={project.id} delay={i * 0.08}>
+                  <ProjectCard project={project} />
+                </ScrollReveal>
+              ))}
             </div>
           </div>
         </section>

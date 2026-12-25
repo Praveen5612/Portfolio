@@ -13,9 +13,9 @@ _Last updated: 2026-12-25_
 | Area | State |
 |---|---|
 | Live site | https://portfolio-seven-rouge-vu8wm48kad.vercel.app (deploys on every push to `main`) |
-| Frontend | React 19, React Router 8, Vite 8, Tailwind CSS 4, Motion. Admin pages lazy-loaded. Main bundle 583 KB (189 KB gzip). |
+| Frontend | React 19, React Router 8, Vite 8, Tailwind CSS 4, Motion. Admin pages lazy-loaded. Main bundle 571 KB (186 KB gzip). |
 | Design | Three colors: ink `#0B0B0C`, white `#FFFFFF`, lime `#C6F432`, defined once as `ink-*` / `brand-*` in `frontend/src/styles/index.css`. |
-| Pages | **Home**: hero → experience (short) → featured projects → skills → CTA. **About**: intro → stats → experience timeline → services. **Resume**: education, experience, certifications, achievements, skills, PDF. **Projects**, **Contact**. No section is repeated across pages. |
+| Pages | **Home**: hero → experience (short) → featured projects → skills → CTA. **About**: intro + resume PDF → stats → experience timeline → education, achievements, certifications → services. **Projects**: text-only cards → **project detail page** (`/projects/:slug`) with overview, features, stack and live/GitHub links. **Contact**. `/resume` redirects to About. No section is repeated across pages. |
 | Backend | Node.js 24, Express 5 (ES modules), Joi validation, JWT auth, Winston logging. |
 | Database | PostgreSQL (Aiven), 23 tables, 7 foreign keys, 21 indexes, `updated_at` triggers. TLS with CA verification. |
 | Uploads | Cloudinary (`portfolio/` folder). Local `backend/uploads/` only when `CLOUDINARY_*` is not set. Resume PDFs served through signed links. |
@@ -43,8 +43,8 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 
 ## Next steps (content, no code needed)
 
-1. **Project screenshots**: Admin → Projects → edit each project → upload images. Cards currently show a placeholder icon.
-2. **Resume PDF**: Admin → Resume → Upload. The Resume page shows "available soon" until one is uploaded.
+1. **Project details**: fill in `long_description` for richer detail pages (Overview falls back to the short description). Project images are stored but not shown on the public site.
+2. **Resume PDF**: Admin → Resume → Upload. The Download / View PDF buttons on About appear once one is uploaded.
 3. **Cloudinary on Vercel**: make sure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` are set, then check `/api/test-storage`.
 4. **Refresh the snapshot** after content changes: `cd frontend && npm run snapshot`, commit, push.
 
@@ -53,6 +53,14 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 ## Change log
 
 Newest first.
+
+### 2026-12-25: Project detail pages, Resume merged into About
+- Projects: cards are text only (role, title, summary, top tech, duration), no images and no external links; hover changes colors only (3D tilt removed everywhere, `TiltCard` deleted). The whole card opens `/projects/:slug`.
+- New project detail page: overview, key features, role/duration/platform, tech stack, live site and source code links, previous/next project. Unknown or unpublished projects show "Project not found".
+- Security: the public `GET /api/projects/:id` no longer returns unpublished drafts (by id or slug).
+- Resume page removed; About now holds the resume PDF (download / view), education, achievements and certifications. `/resume` redirects to `/about`; "Resume" left the navbar.
+- Page changes scroll to the top (needed for opening a project from the list).
+- Main bundle 583 KB → 571 KB.
 
 ### 2026-12-25: Lighter and cleaner
 - Removed libraries: `@tsparticles/*` (hero particles), `locomotive-scroll` (CSS smooth scroll is enough), `react-type-animation` (subtitle now static and never cut off). Main bundle 730 KB → 583 KB (gzip 233 → 189 KB).
@@ -147,7 +155,7 @@ Bugs:
 ### Verification (latest: 2026-12-25)
 - End-to-end test against a real PostgreSQL (local, Cloudinary and Vercel modes): migrate twice, every admin action, cascades, uploads, each security fix.
 - Headless browser test: all public pages, contact form, admin login and the 11 admin pages.
-- Full-page screenshots of Home, About, Projects, Resume and Contact reviewed after each design change.
+- Full-page screenshots of Home, About, Projects, a project detail page and Contact reviewed after each design change; cards checked to move 0 px on hover.
 - `npm audit`: 0 vulnerabilities (root, backend, frontend).
 - Secret scan before every commit: no credentials in the repository.
 
@@ -157,12 +165,12 @@ Bugs:
 
 | Limitation | Impact |
 |---|---|
-| Projects have no images yet | Project cards show a placeholder icon (content task, see Next steps). |
-| No resume PDF uploaded yet | Resume page shows "available soon" (content task, see Next steps). |
+| No resume PDF uploaded yet | About shows no Download / View buttons until one is uploaded (see Next steps). |
+| Project images not shown publicly | Admin can still upload them; they're stored but the public site is text-only by design. |
 | Rate limits are per serverless instance | Login and form limits are weaker in production than locally. |
 | JWT stored in `localStorage` | An XSS bug would expose the admin token; mitigated by sanitization and validation. |
 | Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
-| Main JS bundle 583 KB | React, router, the animation library and icon sets load together; public pages could be split further. |
+| Main JS bundle 571 KB | React, router, the animation library and icon sets load together; public pages could be split further. |
 | Overlapping columns | `blogs.status` vs `is_published`, `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
 | Snapshot can go stale | First-time visitors see the content from the last `npm run snapshot` for a moment, until the API answers. |
 | Blog routes disabled in the frontend | Blog admin exists but public blog pages are not routed. |

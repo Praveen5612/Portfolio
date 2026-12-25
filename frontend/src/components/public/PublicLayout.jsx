@@ -9,7 +9,6 @@ const navLinks = [
   { path: '/about', label: 'About' },
   { path: '/projects', label: 'Projects' },
   // { path: '/blog', label: 'Blog' },
-  { path: '/resume', label: 'Resume' },
   { path: '/contact', label: 'Contact' },
 ]
 
@@ -25,6 +24,7 @@ export default function PublicLayout() {
   }, [])
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' }) // each page (e.g. a project opened from the list) starts at the top
     trackPage(location.pathname, document.title)
   }, [location.pathname])
 

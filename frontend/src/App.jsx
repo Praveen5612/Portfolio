@@ -9,7 +9,7 @@ import HomePage from './pages/public/HomePage.jsx'
 import AboutPage from './pages/public/AboutPage.jsx'
 import ProjectsPage from './pages/public/ProjectsPage.jsx'
 import ContactPage from './pages/public/ContactPage.jsx'
-import ResumePage from './pages/public/ResumePage.jsx'
+import ProjectDetailPage from './pages/public/ProjectDetailPage.jsx'
 import BlogPage from './pages/public/BlogPage.jsx'
 import BlogPostPage from './pages/public/BlogPostPage.jsx'
 
@@ -53,7 +53,9 @@ function AppContent() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/resume" element={<ResumePage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          {/* The resume (education, certifications, PDF) now lives on About; keep old links working. */}
+          <Route path="/resume" element={<Navigate to="/about" replace />} />
           {/* <Route path="/blog" element={<BlogPage />} /> */}
           {/* <Route path="/blog/:slug" element={<BlogPostPage />} /> */}
         </Route>

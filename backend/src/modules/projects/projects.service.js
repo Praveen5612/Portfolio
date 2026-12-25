@@ -27,6 +27,13 @@ class ProjectsService {
     return { data: projects, meta: buildPaginationMeta(total, page, limit) };
   }
 
+  /** Public lookup by id or slug: drafts (is_published = 0) are reported as not found. */
+  async getPublicProject(idOrSlug) {
+    const project = await projectsModel.getProjectByIdOrSlug(idOrSlug);
+    if (!project || !project.is_published) throw ApiError.notFound('Project not found');
+    return project;
+  }
+
   async getProject(idOrSlug) {
     const project = await projectsModel.getProjectByIdOrSlug(idOrSlug);
     if (!project) throw ApiError.notFound('Project not found');
