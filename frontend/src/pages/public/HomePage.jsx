@@ -50,20 +50,20 @@ export default function HomePage() {
       <meta name="description" content={settings.meta_description || ''} />
 
       {/* Hero */}
-      <section className="min-h-screen flex items-center relative overflow-hidden bg-slate-950">
+      <section className="min-h-screen flex items-center relative overflow-hidden bg-ink-950">
 
         {/* 3D and Particle Backgrounds injected into Hero */}
         <Hero3D />
         <AnimatedBackground />
 
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl animate-float" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
         </div>
 
         <div className="container-custom relative z-10 py-20">
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-            <span className="badge-green text-sm mb-6 inline-block shadow-[0_0_15px_rgba(16,185,129,0.3)]">✓ Available for opportunities</span>
+            <span className="badge-green text-sm mb-6 inline-block shadow-[0_0_15px_rgba(198,244,50,0.3)]">✓ Available for opportunities</span>
           </motion.div>
 
           <motion.h1
@@ -74,7 +74,7 @@ export default function HomePage() {
 
           <motion.div
             variants={fadeUp} initial="hidden" animate="show" custom={2}
-            className="text-xl md:text-3xl text-emerald-400 mb-8 mt-2 max-w-2xl font-light min-h-12"
+            className="text-xl md:text-3xl text-brand-400 mb-8 mt-2 max-w-2xl font-light min-h-12"
           >
             <TypeAnimation
               sequence={[
@@ -93,14 +93,14 @@ export default function HomePage() {
 
           <motion.p
             variants={fadeUp} initial="hidden" animate="show" custom={3}
-            className="text-slate-400 mb-10 max-w-xl leading-relaxed whitespace-pre-wrap"
+            className="text-ink-400 mb-10 max-w-xl leading-relaxed whitespace-pre-wrap"
           >
             {settings.hero_description}
           </motion.p>
 
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4} className="flex flex-wrap gap-5 mb-12">
             <Link to="/projects">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-primary flex items-center shadow-[0_4px_20px_rgba(59,130,246,0.3)]">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-primary flex items-center shadow-[0_4px_20px_rgba(198,244,50,0.3)]">
                 View My Work <ArrowRightIcon className="w-4 h-4 ml-2" />
               </motion.div>
             </Link>
@@ -121,8 +121,8 @@ export default function HomePage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, translateY: -5, boxShadow: '0 10px 25px -5px rgba(59, 130, 246, 0.5)' }}
-                  className="w-12 h-12 rounded-xl bg-slate-800/80 backdrop-blur-xs border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/50 transition-colors"
+                  whileHover={{ scale: 1.1, translateY: -5, boxShadow: '0 10px 25px -5px rgba(198, 244, 50, 0.5)' }}
+                  className="w-12 h-12 rounded-xl bg-ink-800/80 backdrop-blur-xs border border-ink-700 flex items-center justify-center text-ink-400 hover:text-white hover:border-brand-500/50 transition-colors"
                 >
                   <Icon className="w-5 h-5" />
                 </motion.a>
@@ -136,16 +136,16 @@ export default function HomePage() {
             transition={{ delay: 1.5, duration: 1 }}
             className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
           >
-            <ArrowDownIcon className="w-6 h-6 text-slate-500" />
+            <ArrowDownIcon className="w-6 h-6 text-ink-500" />
           </motion.div>
         </div>
       </section>
 
       {/* Marquee Section */}
-      <section className="py-10 bg-slate-950 border-b border-slate-900 overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,0.5)] relative z-20">
-        <Marquee fadeColor="#0f172a" fadeWidth={150} speed={40} className="w-full">
+      <section className="py-10 bg-ink-950 border-b border-ink-900 overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,0.5)] relative z-20">
+        <Marquee fadeColor="#0B0B0C" fadeWidth={150} speed={40} className="w-full">
           {["REACT", "NODE.JS", "TAILWIND", "THREE.JS", "GSAP", "FRAMER MOTION", "TYPESCRIPT", "MONGODB", "POSTGRESQL", "AWS", "DOCKER", "NEXT.JS"].map((tech, i) => (
-            <div key={i} className="mx-8 md:mx-16 text-3xl font-extrabold text-slate-800/80 font-display tracking-widest hover:text-slate-600 transition-colors cursor-default">
+            <div key={i} className="mx-8 md:mx-16 text-3xl font-extrabold text-ink-800/80 font-display tracking-widest hover:text-ink-600 transition-colors cursor-default">
               {tech}
             </div>
           ))}
@@ -154,21 +154,21 @@ export default function HomePage() {
 
       {/* Stats */}
       {settings.stats && (
-        <section className="py-16 border-y border-slate-800/50 bg-slate-900/30 backdrop-blur-xs relative z-10 shadow-xl overflow-hidden">
+        <section className="py-16 border-y border-ink-800/50 bg-ink-900/30 backdrop-blur-xs relative z-10 shadow-xl overflow-hidden">
           <div className="container-custom">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
               {JSON.parse(settings.stats).map((stat, i) => (
                 <ScrollReveal key={stat.label} delay={i * 0.1}>
                   <div className="text-center group overflow-hidden">
                     <motion.div
-                      whileHover={{ scale: 1.1, color: '#60a5fa' }}
+                      whileHover={{ scale: 1.1, color: '#C6F432' }}
                       transition={{ type: "spring", stiffness: 300 }}
                       className="text-4xl font-bold text-white mb-2 font-display tracking-tight flex items-center justify-center gap-1"
                     >
                       <CountUp end={parseInt(stat.value) || 0} duration={2.5} />
-                      <span className="text-emerald-400">{isNaN(parseInt(stat.value)) ? stat.value.replace(/[0-9]/g, '') : '+'}</span>
+                      <span className="text-brand-400">{isNaN(parseInt(stat.value)) ? stat.value.replace(/[0-9]/g, '') : '+'}</span>
                     </motion.div>
-                    <div className="text-xs text-slate-500 group-hover:text-slate-400 transition-colors font-medium uppercase tracking-widest">{stat.label}</div>
+                    <div className="text-xs text-ink-500 group-hover:text-ink-400 transition-colors font-medium uppercase tracking-widest">{stat.label}</div>
                   </div>
                 </ScrollReveal>
               ))}
@@ -179,18 +179,18 @@ export default function HomePage() {
 
       {/* Featured Projects */}
       {projects.length > 0 && (
-        <section className="py-32 bg-slate-900/30 border-y border-slate-800/50">
+        <section className="py-32 bg-ink-900/30 border-y border-ink-800/50">
           <div className="container-custom">
             <ScrollReveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                 <div>
                   <h2 className="section-title">Featured Projects</h2>
-                  <div className="h-1 w-20 bg-emerald-500 rounded-full mb-4"></div>
+                  <div className="h-1 w-20 bg-brand-500 rounded-full mb-4"></div>
                   <p className="section-subtitle mb-0">A selection of my recent work</p>
                 </div>
                 <Link to="/projects">
-                  <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors font-medium">
-                    View full portoflio <ArrowRightIcon className="w-5 h-5" />
+                  <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2 text-ink-300 hover:text-brand-400 transition-colors font-medium">
+                    View full portfolio <ArrowRightIcon className="w-5 h-5" />
                   </motion.div>
                 </Link>
               </div>
@@ -205,10 +205,10 @@ export default function HomePage() {
                     <ScrollReveal key={project.id} delay={i * 0.15}>
                       <Link to="/projects">
                         <TiltCard onClick={() => trackProjectClick(project.id, 'view')}>
-                          <div className="card h-full border-white/5 bg-slate-900/80 hover:bg-slate-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all border hover:border-blue-500/40 rounded-2xl">
+                          <div className="card h-full border-white/5 bg-ink-900/80 hover:bg-ink-800/90 overflow-hidden shadow-2xl group flex flex-col backdrop-blur-md cursor-pointer transition-all border hover:border-brand-500/40 rounded-2xl">
                             {imgUrl && (
-                              <div className="w-full relative h-[220px] overflow-hidden bg-slate-800">
-                                <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/20 to-transparent z-10" />
+                              <div className="w-full relative h-[220px] overflow-hidden bg-ink-800">
+                                <div className="absolute inset-0 bg-linear-to-t from-ink-950/90 via-ink-950/20 to-transparent z-10" />
                                 <motion.img
                                   whileHover={{ scale: 1.08 }}
                                   transition={{ duration: 0.5 }}
@@ -218,7 +218,7 @@ export default function HomePage() {
                                 />
                                 {project.role && (
                                   <div className="absolute top-4 left-4 z-20">
-                                    <span className="bg-slate-900/80 backdrop-blur-md text-blue-400 border border-blue-500/30 text-xs px-3 py-1.5 rounded-full font-semibold shadow-lg">
+                                    <span className="bg-ink-900/80 backdrop-blur-md text-brand-400 border border-brand-500/30 text-xs px-3 py-1.5 rounded-full font-semibold shadow-lg">
                                       {project.role}
                                     </span>
                                   </div>
@@ -226,9 +226,9 @@ export default function HomePage() {
                               </div>
                             )}
                             <div className="p-6 flex-1 flex flex-col">
-                              <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-blue-400 transition-colors font-display">{project.title}</h3>
-                              <p className="text-slate-300 text-sm mb-6 line-clamp-3 leading-relaxed flex-1 font-normal">{project.description || project.brief}</p>
-                              <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-800/80 text-xs font-semibold text-blue-400">
+                              <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-brand-400 transition-colors font-display">{project.title}</h3>
+                              <p className="text-ink-300 text-sm mb-6 line-clamp-3 leading-relaxed flex-1 font-normal">{project.description || project.brief}</p>
+                              <div className="flex items-center justify-between mt-auto pt-4 border-t border-ink-800/80 text-xs font-semibold text-brand-400">
                                 <span>Explore Project Details →</span>
                               </div>
                             </div>

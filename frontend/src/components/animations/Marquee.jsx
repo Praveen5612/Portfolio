@@ -3,7 +3,7 @@
  * The children are rendered twice and the track slides by exactly one copy, so the loop is seamless.
  * `speed` is in pixels per second; the animation pauses for users who prefer reduced motion.
  */
-export default function Marquee({ children, speed = 40, fadeColor = '#0f172a', fadeWidth = 150, className = '' }) {
+export default function Marquee({ children, speed = 40, fadeColor = '#0B0B0C', fadeWidth = 150, className = '' }) {
   return (
     <div className={`relative flex overflow-hidden ${className}`}>
       <div

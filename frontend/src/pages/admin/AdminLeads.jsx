@@ -46,12 +46,12 @@ export default function AdminLeads() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Leads</h2>
-          <p className="text-slate-500 text-sm">{total} leads total</p>
+          <p className="text-ink-500 text-sm">{total} leads total</p>
         </div>
         <div className="flex gap-2">
           {['', 'new', 'contacted', 'replied', 'closed'].map(s => (
             <button key={s} onClick={() => { setFilter(s); setPage(1) }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filter === s ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filter === s ? 'bg-brand-600 text-ink-950' : 'bg-ink-800 text-ink-400 hover:text-ink-950 border border-ink-700'}`}>
               {s === '' ? 'All' : s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
@@ -77,10 +77,10 @@ export default function AdminLeads() {
                   <tr key={lead.id} className="cursor-pointer" onClick={() => loadDetail(lead.id)}>
                     <td>
                       <p className="text-white font-medium text-sm">{lead.name}</p>
-                      <p className="text-slate-500 text-xs">{lead.email}</p>
-                      {lead.company && <p className="text-slate-600 text-xs">{lead.company}</p>}
+                      <p className="text-ink-500 text-xs">{lead.email}</p>
+                      {lead.company && <p className="text-ink-600 text-xs">{lead.company}</p>}
                     </td>
-                    <td><span className="text-slate-400 text-xs">{REASON_LABELS[lead.reason] || lead.reason}</span></td>
+                    <td><span className="text-ink-400 text-xs">{REASON_LABELS[lead.reason] || lead.reason}</span></td>
                     <td>
                       <select
                         value={lead.status}
@@ -88,19 +88,19 @@ export default function AdminLeads() {
                         onChange={e => updateStatus(lead.id, e.target.value)}
                         className={`${STATUS_COLORS[lead.status]} text-xs rounded-lg px-2 py-1 bg-transparent border-0 cursor-pointer`}
                       >
-                        {['new', 'contacted', 'replied', 'closed'].map(s => <option key={s} value={s} className="bg-slate-800 text-white">{s}</option>)}
+                        {['new', 'contacted', 'replied', 'closed'].map(s => <option key={s} value={s} className="bg-ink-800 text-white">{s}</option>)}
                       </select>
                     </td>
-                    <td><span className="text-slate-500 text-xs">{new Date(lead.created_at).toLocaleDateString()}</span></td>
+                    <td><span className="text-ink-500 text-xs">{new Date(lead.created_at).toLocaleDateString()}</span></td>
                     <td>
-                      <button onClick={e => { e.stopPropagation(); handleDelete(lead.id) }} className="p-1 text-slate-500 hover:text-red-400">
+                      <button onClick={e => { e.stopPropagation(); handleDelete(lead.id) }} className="p-1 text-ink-500 hover:text-red-400">
                         <TrashIcon className="w-4 h-4" />
                       </button>
                     </td>
                   </tr>
                 ))}
                 {leads.length === 0 && (
-                  <tr><td colSpan={5} className="text-center py-8 text-slate-500">No leads found</td></tr>
+                  <tr><td colSpan={5} className="text-center py-8 text-ink-500">No leads found</td></tr>
                 )}
               </tbody>
             </table>
@@ -114,32 +114,32 @@ export default function AdminLeads() {
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-white font-semibold">{selected.name}</h3>
-                  <p className="text-slate-400 text-sm">{selected.email}</p>
-                  {selected.phone && <p className="text-slate-500 text-xs">{selected.phone}</p>}
-                  {selected.company && <p className="text-slate-500 text-xs">{selected.company}</p>}
+                  <p className="text-ink-400 text-sm">{selected.email}</p>
+                  {selected.phone && <p className="text-ink-500 text-xs">{selected.phone}</p>}
+                  {selected.company && <p className="text-ink-500 text-xs">{selected.company}</p>}
                 </div>
                 <span className={`${STATUS_COLORS[selected.status]} text-xs`}>{selected.status}</span>
               </div>
 
-              <div className="pt-3 border-t border-slate-700">
-                <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Reason</p>
-                <p className="text-slate-300 text-sm">{REASON_LABELS[selected.reason]}</p>
+              <div className="pt-3 border-t border-ink-700">
+                <p className="text-ink-500 text-xs uppercase tracking-wider mb-1">Reason</p>
+                <p className="text-ink-300 text-sm">{REASON_LABELS[selected.reason]}</p>
               </div>
 
               {selected.message && (
-                <div className="pt-3 border-t border-slate-700">
-                  <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Message</p>
-                  <p className="text-slate-300 text-sm">{selected.message}</p>
+                <div className="pt-3 border-t border-ink-700">
+                  <p className="text-ink-500 text-xs uppercase tracking-wider mb-1">Message</p>
+                  <p className="text-ink-300 text-sm">{selected.message}</p>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-700">
-                <p className="text-slate-500 text-xs uppercase tracking-wider mb-2">Notes ({selected.notes?.length || 0})</p>
+              <div className="pt-3 border-t border-ink-700">
+                <p className="text-ink-500 text-xs uppercase tracking-wider mb-2">Notes ({selected.notes?.length || 0})</p>
                 <div className="space-y-2 mb-3 max-h-32 overflow-y-auto">
                   {(selected.notes || []).map(n => (
-                    <div key={n.id} className="bg-slate-800 rounded-lg p-2.5">
-                      <p className="text-slate-300 text-xs">{n.note}</p>
-                      <p className="text-slate-600 text-xs mt-1">{new Date(n.created_at).toLocaleString()}</p>
+                    <div key={n.id} className="bg-ink-800 rounded-lg p-2.5">
+                      <p className="text-ink-300 text-xs">{n.note}</p>
+                      <p className="text-ink-600 text-xs mt-1">{new Date(n.created_at).toLocaleString()}</p>
                     </div>
                   ))}
                 </div>
@@ -149,12 +149,12 @@ export default function AdminLeads() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-700">
-                <p className="text-slate-500 text-xs uppercase tracking-wider mb-2">Update Status</p>
+              <div className="pt-3 border-t border-ink-700">
+                <p className="text-ink-500 text-xs uppercase tracking-wider mb-2">Update Status</p>
                 <div className="flex flex-wrap gap-2">
                   {['new', 'contacted', 'replied', 'closed'].map(s => (
                     <button key={s} onClick={() => { updateStatus(selected.id, s); setSelected(prev => ({ ...prev, status: s })) }}
-                      className={`px-3 py-1 rounded-lg text-xs font-medium transition-all border ${selected.status === s ? 'bg-blue-600 border-blue-500 text-white' : 'border-slate-600 text-slate-400 hover:text-white'}`}>
+                      className={`px-3 py-1 rounded-lg text-xs font-medium transition-all border ${selected.status === s ? 'bg-brand-600 border-brand-500 text-ink-950' : 'border-ink-600 text-ink-400 hover:text-ink-950'}`}>
                       {s}
                     </button>
                   ))}
@@ -162,7 +162,7 @@ export default function AdminLeads() {
               </div>
             </div>
           ) : (
-            <div className="card p-8 text-center text-slate-500">
+            <div className="card p-8 text-center text-ink-500">
               <p>Click a lead to view details</p>
             </div>
           )}

@@ -12,7 +12,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API = (process.argv[2] || 'https://portfolio-seven-rouge-vu8wm48kad.vercel.app/api').replace(/\/$/, '');
+// Public address of the site (canonical link and og:url). Override with SITE_URL=https://... .
+const SITE_URL = (process.env.SITE_URL || 'https://portfolio-seven-rouge-vu8wm48kad.vercel.app').replace(/\/$/, '');
+const API = (process.argv[2] || `${SITE_URL}/api`).replace(/\/$/, '');
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 const get = async (route, fallback) => {
@@ -56,7 +58,9 @@ const head = [
   `<title>${escape(title)}</title>`,
   `<meta name="description" content="${escape(description)}" />`,
   `<meta name="author" content="${escape(name)}" />`,
+  `<link rel="canonical" href="${SITE_URL}/" />`,
   `<meta property="og:type" content="website" />`,
+  `<meta property="og:url" content="${SITE_URL}/" />`,
   `<meta property="og:title" content="${escape(title)}" />`,
   `<meta property="og:description" content="${escape(description)}" />`,
   `<meta name="twitter:card" content="summary" />`,

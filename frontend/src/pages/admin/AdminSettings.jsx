@@ -63,7 +63,7 @@ export default function AdminSettings() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Settings</h2>
-          <p className="text-slate-500 text-sm">Configure your portfolio</p>
+          <p className="text-ink-500 text-sm">Configure your portfolio</p>
         </div>
         <button onClick={handleSave} disabled={saving} className="btn-primary">
           {saving ? 'Saving...' : 'Save Settings'}
@@ -71,15 +71,15 @@ export default function AdminSettings() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 flex-wrap border-b border-slate-700 pb-0">
+      <div className="flex gap-1 flex-wrap border-b border-ink-700 pb-0">
         {TAB_GROUPS.map(t => (
           <button
             key={t}
             onClick={() => setActiveTab(t)}
             className={`px-4 py-2 text-sm font-medium capitalize rounded-t-lg transition-all ${
               activeTab === t
-                ? 'bg-slate-800 text-white border-b-2 border-blue-500'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-ink-800 text-white border-b-2 border-brand-500'
+                : 'text-ink-400 hover:text-white'
             }`}
           >
             {t}
@@ -87,7 +87,7 @@ export default function AdminSettings() {
         ))}
         <button
           onClick={() => setActiveTab('social')}
-          className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-all ${activeTab === 'social' ? 'bg-slate-800 text-white border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'}`}
+          className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-all ${activeTab === 'social' ? 'bg-ink-800 text-white border-b-2 border-brand-500' : 'text-ink-400 hover:text-white'}`}
         >
           Social Links
         </button>
@@ -163,7 +163,7 @@ export default function AdminSettings() {
             <div>
               <label className="label">Lead Popup Delay (ms)</label>
               <input className="input" type="number" value={settings.lead_popup_delay || '25000'} onChange={setVal('lead_popup_delay')} />
-              <p className="text-slate-500 text-xs mt-1">Default: 25000 (25 seconds). Set to 0 to disable.</p>
+              <p className="text-ink-500 text-xs mt-1">Default: 25000 (25 seconds). Set to 0 to disable.</p>
             </div>
           </div>
         )}
@@ -198,14 +198,14 @@ export default function AdminSettings() {
                   <input className="input text-sm py-2" placeholder="Icon (github, linkedin...)" value={link.icon} onChange={setSocial(i, 'icon')} />
                 </div>
                 <div className="col-span-2 flex items-center justify-end gap-2">
-                  <input type="checkbox" checked={link.is_active !== false} onChange={e => setSocialLinks(l => l.map((item, idx) => idx === i ? { ...item, is_active: e.target.checked } : item))} className="w-4 h-4 accent-blue-500" title="Active" />
+                  <input type="checkbox" checked={link.is_active !== false} onChange={e => setSocialLinks(l => l.map((item, idx) => idx === i ? { ...item, is_active: e.target.checked } : item))} className="w-4 h-4 accent-brand-500" title="Active" />
                   <button onClick={() => removeSocialLink(i)} className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg">×</button>
                 </div>
               </div>
             ))}
 
             {socialLinks.length === 0 && (
-              <p className="text-slate-500 text-sm text-center py-4">No social links. Click "Add Link" to add one.</p>
+              <p className="text-ink-500 text-sm text-center py-4">No social links. Click "Add Link" to add one.</p>
             )}
           </div>
         )}

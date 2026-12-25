@@ -47,12 +47,12 @@ export default function ContactPage() {
 
               {settings.contact_email && (
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center shrink-0">
-                    <EnvelopeIcon className="w-5 h-5 text-blue-400" />
+                  <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center shrink-0">
+                    <EnvelopeIcon className="w-5 h-5 text-brand-400" />
                   </div>
                   <div>
-                    <p className="text-slate-500 text-sm mb-1">Email</p>
-                    <a href={`mailto:${settings.contact_email}`} className="text-white hover:text-blue-400 transition-colors">
+                    <p className="text-ink-500 text-sm mb-1">Email</p>
+                    <a href={`mailto:${settings.contact_email}`} className="text-white hover:text-brand-400 transition-colors">
                       {settings.contact_email}
                     </a>
                   </div>
@@ -61,12 +61,12 @@ export default function ContactPage() {
 
               {settings.contact_phone && (
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                    <PhoneIcon className="w-5 h-5 text-emerald-400" />
+                  <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center shrink-0">
+                    <PhoneIcon className="w-5 h-5 text-brand-400" />
                   </div>
                   <div>
-                    <p className="text-slate-500 text-sm mb-1">Phone</p>
-                    <a href={`tel:${settings.contact_phone}`} className="text-white hover:text-emerald-400 transition-colors">
+                    <p className="text-ink-500 text-sm mb-1">Phone</p>
+                    <a href={`tel:${settings.contact_phone}`} className="text-white hover:text-brand-400 transition-colors">
                       {settings.contact_phone}
                     </a>
                   </div>
@@ -75,19 +75,19 @@ export default function ContactPage() {
 
               {settings.contact_location && (
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center shrink-0">
-                    <MapPinIcon className="w-5 h-5 text-purple-400" />
+                  <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center shrink-0">
+                    <MapPinIcon className="w-5 h-5 text-brand-400" />
                   </div>
                   <div>
-                    <p className="text-slate-500 text-sm mb-1">Location</p>
+                    <p className="text-ink-500 text-sm mb-1">Location</p>
                     <p className="text-white">{settings.contact_location}</p>
                   </div>
                 </div>
               )}
 
               <div className="card p-5 mt-8">
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  I typically respond within <span className="text-emerald-400 font-semibold">24 hours</span>. 
+                <p className="text-ink-400 text-sm leading-relaxed">
+                  I typically respond within <span className="text-brand-400 font-semibold">24 hours</span>. 
                   For urgent matters, please reach out via phone or LinkedIn.
                 </p>
               </div>
@@ -99,7 +99,7 @@ export default function ContactPage() {
                 <div className="card p-12 text-center">
                   <div className="text-6xl mb-4">🎉</div>
                   <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-slate-400 mb-6">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                  <p className="text-ink-400 mb-6">Thanks for reaching out. I'll get back to you within 24 hours.</p>
                   <button onClick={() => setSent(false)} className="btn-secondary">Send Another Message</button>
                 </div>
               ) : (

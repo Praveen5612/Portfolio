@@ -11,7 +11,7 @@ export default function AwardsSection() {
   if (!achievements.length) return null
 
   return (
-    <section className="py-20 bg-slate-950 relative overflow-hidden">
+    <section className="py-20 bg-ink-950 relative overflow-hidden">
       <div className="container-custom relative z-10">
         <ScrollReveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -27,7 +27,7 @@ export default function AwardsSection() {
         <div className="max-w-4xl mx-auto space-y-6">
           {achievements.map((item, i) => (
             <ScrollReveal key={item.id || i} delay={i * 0.1}>
-              <div className="relative p-8 rounded-3xl bg-linear-to-r from-amber-500/10 via-slate-900/90 to-slate-950 border border-amber-500/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl group hover:border-amber-400/60 transition-all">
+              <div className="relative p-8 rounded-3xl bg-linear-to-r from-amber-500/10 via-ink-900/90 to-ink-950 border border-amber-500/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl group hover:border-amber-400/60 transition-all">
                 <div className="flex items-center gap-5">
                   <div className="w-16 h-16 bg-linear-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform">
                     <TrophyIcon className="w-9 h-9" />
@@ -41,9 +41,9 @@ export default function AwardsSection() {
                         </span>
                       )}
                     </div>
-                    <p className="text-blue-400 font-semibold text-sm mb-2">{item.organization}</p>
+                    <p className="text-brand-400 font-semibold text-sm mb-2">{item.organization}</p>
                     {item.description && (
-                      <p className="text-slate-300 text-sm leading-relaxed max-w-2xl">
+                      <p className="text-ink-300 text-sm leading-relaxed max-w-2xl">
                         {item.description}
                       </p>
                     )}

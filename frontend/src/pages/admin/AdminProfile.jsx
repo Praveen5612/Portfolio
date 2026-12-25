@@ -14,18 +14,18 @@ function LoginLogsInner() {
   return (
     <div className="space-y-2">
       {logs.slice(0, 10).map(log => (
-        <div key={log.id} className="flex items-center justify-between text-sm py-2 border-b border-slate-800">
+        <div key={log.id} className="flex items-center justify-between text-sm py-2 border-b border-ink-800">
           <div className="flex items-center gap-3">
-            <span className={`w-2 h-2 rounded-full ${log.status === 'success' ? 'bg-emerald-400' : 'bg-red-400'}`} />
-            <span className="text-slate-300">{log.ip_address}</span>
+            <span className={`w-2 h-2 rounded-full ${log.status === 'success' ? 'bg-brand-400' : 'bg-red-400'}`} />
+            <span className="text-ink-300">{log.ip_address}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className={`text-xs ${log.status === 'success' ? 'text-emerald-400' : 'text-red-400'}`}>{log.status}</span>
-            <span className="text-slate-600 text-xs">{new Date(log.created_at).toLocaleString()}</span>
+            <span className={`text-xs ${log.status === 'success' ? 'text-brand-400' : 'text-red-400'}`}>{log.status}</span>
+            <span className="text-ink-600 text-xs">{new Date(log.created_at).toLocaleString()}</span>
           </div>
         </div>
       ))}
-      {logs.length === 0 && <p className="text-slate-500 text-sm">No login history</p>}
+      {logs.length === 0 && <p className="text-ink-500 text-sm">No login history</p>}
     </div>
   )
 }
@@ -84,27 +84,27 @@ export default function AdminProfile() {
     <div className="space-y-6 max-w-2xl">
       <div>
         <h2 className="text-xl font-bold text-white">Profile</h2>
-        <p className="text-slate-500 text-sm">Manage your admin account</p>
+        <p className="text-ink-500 text-sm">Manage your admin account</p>
       </div>
       <div className="card p-6">
         <h3 className="text-white font-semibold mb-4">Profile Photo</h3>
         <div className="flex items-center gap-6">
           <div className="relative">
-            <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl font-bold overflow-hidden">
+            <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-brand-500 to-brand-700 flex items-center justify-center text-ink-950 text-2xl font-bold overflow-hidden">
               {admin?.avatar ? (
                 <img src={fileUrl(admin.avatar)} alt="" className="w-full h-full object-cover" />
               ) : admin?.name?.[0]?.toUpperCase()}
             </div>
-            <label className="absolute -bottom-1 -right-1 w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-700 transition-colors shadow-lg">
-              <CameraIcon className="w-3.5 h-3.5 text-white" />
+            <label className="absolute -bottom-1 -right-1 w-7 h-7 bg-brand-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-brand-700 transition-colors shadow-lg">
+              <CameraIcon className="w-3.5 h-3.5 text-ink-950" />
               <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploadingAvatar} />
             </label>
           </div>
           <div>
             <p className="text-white font-medium">{admin?.name}</p>
-            <p className="text-slate-500 text-sm">{admin?.email}</p>
-            <p className="text-slate-600 text-xs capitalize mt-0.5">{admin?.role?.replace('_', ' ')}</p>
-            {uploadingAvatar && <p className="text-blue-400 text-xs mt-1">Uploading...</p>}
+            <p className="text-ink-500 text-sm">{admin?.email}</p>
+            <p className="text-ink-600 text-xs capitalize mt-0.5">{admin?.role?.replace('_', ' ')}</p>
+            {uploadingAvatar && <p className="text-brand-400 text-xs mt-1">Uploading...</p>}
           </div>
         </div>
       </div>

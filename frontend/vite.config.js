@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const backend = 'http://localhost:5000';
+// Express backend for the dev/preview proxy; override with BACKEND_URL=http://localhost:5055 .
+const backend = process.env.BACKEND_URL || 'http://localhost:5000';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

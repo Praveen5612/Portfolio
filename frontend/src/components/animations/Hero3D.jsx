@@ -14,9 +14,9 @@ export default function Hero3D() {
           ease: "linear",
           repeat: Infinity,
         }}
-        className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-linear-to-tr from-blue-500/20 to-emerald-500/20 blur-3xl mix-blend-screen"
+        className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-linear-to-tr from-brand-500/10 to-white/5 blur-3xl mix-blend-screen"
         style={{
-          boxShadow: "inset 0 0 100px rgba(59, 130, 246, 0.5), 0 0 100px rgba(16, 185, 129, 0.5)"
+          boxShadow: "inset 0 0 100px rgba(198, 244, 50, 0.15), 0 0 100px rgba(198, 244, 50, 0.12)"
         }}
       />
       
@@ -31,7 +31,7 @@ export default function Hero3D() {
           ease: "linear",
           repeat: Infinity,
         }}
-        className="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-linear-to-br from-purple-500/10 to-blue-500/20 blur-2xl mix-blend-screen"
+        className="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-linear-to-br from-brand-500/10 to-brand-500/20 blur-2xl mix-blend-screen"
       />
     </div>
   );

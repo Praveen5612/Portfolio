@@ -87,7 +87,7 @@ export default function AdminProjects() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Projects</h2>
-          <p className="text-slate-500 text-sm">{projects.length} projects total</p>
+          <p className="text-ink-500 text-sm">{projects.length} projects total</p>
         </div>
         <button onClick={openAdd} className="btn-primary">
           <PlusIcon className="w-4 h-4" /> Add Project
@@ -111,18 +111,18 @@ export default function AdminProjects() {
                 <td>
                   <div className="flex items-center gap-3">
                     {p.thumbnail && (
-                      <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-10 rounded-lg object-cover bg-slate-700" />
+                      <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-10 rounded-lg object-cover bg-ink-700" />
                     )}
                     <div>
                       <p className="text-white font-medium">{p.title}</p>
                       <div className="flex items-center gap-3 mt-1">
-                        <p className="text-slate-500 text-xs line-clamp-1 max-w-[200px]">{p.description}</p>
-                        <div className="flex items-center gap-2 border-l border-slate-700 pl-2">
+                        <p className="text-ink-500 text-xs line-clamp-1 max-w-[200px]">{p.description}</p>
+                        <div className="flex items-center gap-2 border-l border-ink-700 pl-2">
                           {p.url && (
-                            <a href={p.url} target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 text-[10px] font-mono uppercase">Live</a>
+                            <a href={p.url} target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-300 text-[10px] font-mono uppercase">Live</a>
                           )}
                           {p.github_url && (
-                            <a href={p.github_url} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 text-[10px] font-mono uppercase">GitHub</a>
+                            <a href={p.github_url} target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-300 text-[10px] font-mono uppercase">GitHub</a>
                           )}
                         </div>
                       </div>
@@ -132,7 +132,7 @@ export default function AdminProjects() {
                 <td>
                   <div className="flex flex-wrap gap-1">
                     {(p.tech_stack || []).slice(0, 3).map(t => <span key={t} className="tech-tag text-xs py-0.5">{t}</span>)}
-                    {(p.tech_stack || []).length > 3 && <span className="text-slate-500 text-xs">+{p.tech_stack.length - 3}</span>}
+                    {(p.tech_stack || []).length > 3 && <span className="text-ink-500 text-xs">+{p.tech_stack.length - 3}</span>}
                   </div>
                 </td>
                 <td>
@@ -143,13 +143,13 @@ export default function AdminProjects() {
                 </td>
                 <td>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => togglePublish(p)} className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-700" title={p.is_published ? 'Unpublish' : 'Publish'}>
+                    <button onClick={() => togglePublish(p)} className="p-1.5 text-ink-400 hover:text-white rounded-lg hover:bg-ink-700" title={p.is_published ? 'Unpublish' : 'Publish'}>
                       {p.is_published ? <EyeIcon className="w-4 h-4" /> : <EyeSlashIcon className="w-4 h-4" />}
                     </button>
-                    <button onClick={() => openEdit(p)} className="p-1.5 text-slate-400 hover:text-blue-400 rounded-lg hover:bg-slate-700">
+                    <button onClick={() => openEdit(p)} className="p-1.5 text-ink-400 hover:text-brand-400 rounded-lg hover:bg-ink-700">
                       <PencilIcon className="w-4 h-4" />
                     </button>
-                    <button onClick={() => handleDelete(p.id)} className="p-1.5 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-700">
+                    <button onClick={() => handleDelete(p.id)} className="p-1.5 text-ink-400 hover:text-red-400 rounded-lg hover:bg-ink-700">
                       <TrashIcon className="w-4 h-4" />
                     </button>
                   </div>
@@ -157,7 +157,7 @@ export default function AdminProjects() {
               </tr>
             ))}
             {projects.length === 0 && (
-              <tr><td colSpan={5} className="text-center py-8 text-slate-500">No projects yet. Add your first project!</td></tr>
+              <tr><td colSpan={5} className="text-center py-8 text-ink-500">No projects yet. Add your first project!</td></tr>
             )}
           </tbody>
         </table>
@@ -166,10 +166,10 @@ export default function AdminProjects() {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="p-6 border-b border-slate-700 flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="p-6 border-b border-ink-700 flex items-center justify-between">
               <h3 className="text-white font-semibold text-lg">{editing ? 'Edit Project' : 'Add Project'}</h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white text-2xl leading-none">×</button>
+              <button onClick={() => setShowModal(false)} className="text-ink-400 hover:text-white text-2xl leading-none">×</button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
@@ -202,24 +202,24 @@ export default function AdminProjects() {
                   <input className="input" type="number" value={form.sort_order} onChange={set('sort_order')} />
                 </div>
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" id="featured" checked={form.is_featured} onChange={set('is_featured')} className="w-4 h-4 accent-blue-500" />
-                  <label htmlFor="featured" className="text-slate-300 text-sm">Featured project</label>
+                  <input type="checkbox" id="featured" checked={form.is_featured} onChange={set('is_featured')} className="w-4 h-4 accent-brand-500" />
+                  <label htmlFor="featured" className="text-ink-300 text-sm">Featured project</label>
                 </div>
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" id="published" checked={form.is_published} onChange={set('is_published')} className="w-4 h-4 accent-blue-500" />
-                  <label htmlFor="published" className="text-slate-300 text-sm">Published (visible)</label>
+                  <input type="checkbox" id="published" checked={form.is_published} onChange={set('is_published')} className="w-4 h-4 accent-brand-500" />
+                  <label htmlFor="published" className="text-ink-300 text-sm">Published (visible)</label>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="label">Images</label>
                   {form.images && form.images.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-3">
                       {form.images.map((img, i) => (
-                        <img key={i} src={fileUrl(img)} alt={`Project image ${i + 1}`} className="w-16 h-16 object-cover rounded-md border border-slate-700" />
+                        <img key={i} src={fileUrl(img)} alt={`Project image ${i + 1}`} className="w-16 h-16 object-cover rounded-md border border-ink-700" />
                       ))}
                     </div>
                   )}
                   <input type="file" multiple accept="image/*" onChange={e => setImages(Array.from(e.target.files))} className="input py-2" />
-                  {images.length > 0 && <p className="text-slate-500 text-xs mt-1">{images.length} new file(s) selected (will replace existing)</p>}
+                  {images.length > 0 && <p className="text-ink-500 text-xs mt-1">{images.length} new file(s) selected (will replace existing)</p>}
                 </div>
                 <div>
                   <label className="label">Meta Title</label>

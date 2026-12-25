@@ -40,7 +40,7 @@ export default function AdminLayout() {
           Portfolio
         </Link>
         {mobile && (
-          <button onClick={() => setSidebarOpen(false)} className="text-slate-400 hover:text-white">
+          <button onClick={() => setSidebarOpen(false)} className="text-ink-400 hover:text-white">
             <XMarkIcon className="w-5 h-5" />
           </button>
         )}
@@ -48,12 +48,12 @@ export default function AdminLayout() {
 
       {/* Admin Info */}
       <div className="card p-3 mb-6 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0 overflow-hidden">
+        <div className="w-9 h-9 rounded-xl bg-linear-to-br from-brand-500 to-brand-600 flex items-center justify-center text-ink-950 font-bold text-sm shrink-0 overflow-hidden">
           {admin?.avatar ? <img src={fileUrl(admin.avatar)} alt="" className="w-full h-full object-cover" /> : admin?.name?.[0]?.toUpperCase()}
         </div>
         <div className="min-w-0">
           <p className="text-white text-sm font-medium truncate">{admin?.name}</p>
-          <p className="text-slate-500 text-xs truncate">{admin?.role?.replace('_', ' ')}</p>
+          <p className="text-ink-500 text-xs truncate">{admin?.role?.replace('_', ' ')}</p>
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export default function AdminLayout() {
       </nav>
 
       {/* Footer */}
-      <div className="mt-4 pt-4 border-t border-slate-800">
+      <div className="mt-4 pt-4 border-t border-ink-800">
         <Link to="/" target="_blank" className="sidebar-link text-sm mb-1">
           <DocumentTextIcon className="w-4 h-4" /> View Portfolio
         </Link>
@@ -88,9 +88,9 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="flex h-screen bg-slate-950 overflow-hidden">
+    <div className="flex h-screen bg-ink-950 overflow-hidden">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-60 xl:w-64 shrink-0 flex-col bg-slate-900/80 border-r border-slate-800">
+      <aside className="hidden lg:flex lg:w-60 xl:w-64 shrink-0 flex-col bg-ink-900/80 border-r border-ink-800">
         <Sidebar />
       </aside>
 
@@ -104,7 +104,7 @@ export default function AdminLayout() {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: 'spring', damping: 25 }}
-              className="lg:hidden fixed left-0 top-0 bottom-0 z-50 w-64 bg-slate-900 border-r border-slate-800"
+              className="lg:hidden fixed left-0 top-0 bottom-0 z-50 w-64 bg-ink-900 border-r border-ink-800"
             >
               <Sidebar mobile />
             </motion.aside>
@@ -115,10 +115,10 @@ export default function AdminLayout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Top Bar */}
-        <header className="flex items-center justify-between px-4 lg:px-6 h-14 bg-slate-900/50 border-b border-slate-800 shrink-0">
+        <header className="flex items-center justify-between px-4 lg:px-6 h-14 bg-ink-900/50 border-b border-ink-800 shrink-0">
           <div className="flex items-center gap-3">
             <button
-              className="lg:hidden p-2 text-slate-400 hover:text-white"
+              className="lg:hidden p-2 text-ink-400 hover:text-white"
               onClick={() => setSidebarOpen(true)}
             >
               <Bars3Icon className="w-5 h-5" />
@@ -131,7 +131,7 @@ export default function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link to="/" target="_blank" className="text-xs text-slate-500 hover:text-white px-3 py-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+            <Link to="/" target="_blank" className="text-xs text-ink-500 hover:text-white px-3 py-1.5 rounded-lg hover:bg-ink-800 transition-colors">
               View Site ↗
             </Link>
           </div>

@@ -58,16 +58,16 @@ export default function LeadPopup({ delay = 25000 }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 60, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-md bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="relative bg-linear-to-r from-blue-600 to-blue-700 px-6 py-5">
-              <button onClick={dismiss} className="absolute top-4 right-4 text-white/70 hover:text-white">
+            <div className="relative bg-linear-to-r from-brand-600 to-brand-700 px-6 py-5">
+              <button onClick={dismiss} className="absolute top-4 right-4 text-ink-950/60 hover:text-ink-950">
                 <XMarkIcon className="w-5 h-5" />
               </button>
               <div className="text-2xl mb-1">👋</div>
-              <h3 className="text-white font-bold text-lg">Let's Work Together</h3>
-              <p className="text-blue-100 text-sm mt-1">Looking to hire or collaborate? Drop your details!</p>
+              <h3 className="text-ink-950 font-bold text-lg">Let's Work Together</h3>
+              <p className="text-ink-800 text-sm mt-1">Looking to hire or collaborate? Drop your details!</p>
             </div>
 
             <div className="p-6">
@@ -75,7 +75,7 @@ export default function LeadPopup({ delay = 25000 }) {
                 <div className="text-center py-4">
                   <div className="text-4xl mb-3">🎉</div>
                   <h4 className="text-white font-semibold text-lg">Message Received!</h4>
-                  <p className="text-slate-400 mt-1 text-sm">I'll reach out to you very soon.</p>
+                  <p className="text-ink-400 mt-1 text-sm">I'll reach out to you very soon.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
@@ -111,7 +111,7 @@ export default function LeadPopup({ delay = 25000 }) {
                   >
                     {loading ? 'Sending...' : 'Send Message 🚀'}
                   </button>
-                  <p className="text-center text-xs text-slate-500">
+                  <p className="text-center text-xs text-ink-500">
                     No spam, ever. I'll only reach out regarding your inquiry.
                   </p>
                 </form>

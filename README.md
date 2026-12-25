@@ -13,6 +13,7 @@ A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Em
 | Database | PostgreSQL (Aiven cloud or self-hosted) |
 | Email | Nodemailer + Gmail SMTP |
 | Auth | JWT (jsonwebtoken) |
+| Theme | ink `#0B0B0C` · white `#FFFFFF` · lime `#C6F432`, as `ink-*` / `brand-*` in `frontend/src/styles/index.css` |
 | File Upload | Multer → Cloudinary (local `uploads/` folder when Cloudinary isn't configured) |
 | Analytics | Custom + geoip-lite |
 | Animations | Motion, tsParticles, Locomotive Scroll |

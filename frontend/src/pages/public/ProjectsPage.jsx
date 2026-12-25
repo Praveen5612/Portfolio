@@ -33,22 +33,22 @@ export default function ProjectsPage() {
     <>
       <title>{`Featured Projects | ${settings.site_name}`}</title>
 
-      <section className="py-24 bg-slate-950 min-h-screen relative overflow-hidden">
+      <section className="py-24 bg-ink-950 min-h-screen relative overflow-hidden">
         {/* Abstract background gradient lights */}
-        <div className="absolute top-10 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-10 right-10 w-96 h-96 bg-brand-600/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-brand-600/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <ScrollReveal>
             <div className="mb-16 text-center max-w-3xl mx-auto">
-              <span className="text-blue-400 font-semibold text-sm tracking-widest uppercase mb-3 block">
+              <span className="text-brand-400 font-semibold text-sm tracking-widest uppercase mb-3 block">
                 Portfolio Showcase
               </span>
               <h1 className="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-6">
                 Featured <span className="gradient-text">Projects</span>
               </h1>
-              <div className="h-1.5 w-24 bg-linear-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full mx-auto mb-6 shadow-lg shadow-blue-500/20" />
-              <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
+              <div className="h-1.5 w-24 bg-linear-to-r from-brand-500 via-brand-500 to-brand-500 rounded-full mx-auto mb-6 shadow-lg shadow-brand-500/20" />
+              <p className="text-lg md:text-xl text-ink-300 font-light leading-relaxed">
                 Explore real-world production platforms, enterprise management systems, and web applications I've architected and built.
               </p>
             </div>
@@ -57,11 +57,11 @@ export default function ProjectsPage() {
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="card p-6 border-slate-800 bg-slate-900/50 animate-pulse border rounded-2xl">
-                  <div className="w-full h-56 bg-slate-800/70 rounded-xl mb-6" />
-                  <div className="h-7 bg-slate-800 rounded-sm mb-3 w-3/4" />
-                  <div className="h-4 bg-slate-800 rounded-sm mb-2 w-full" />
-                  <div className="h-4 bg-slate-800 rounded-sm w-2/3" />
+                <div key={i} className="card p-6 border-ink-800 bg-ink-900/50 animate-pulse border rounded-2xl">
+                  <div className="w-full h-56 bg-ink-800/70 rounded-xl mb-6" />
+                  <div className="h-7 bg-ink-800 rounded-sm mb-3 w-3/4" />
+                  <div className="h-4 bg-ink-800 rounded-sm mb-2 w-full" />
+                  <div className="h-4 bg-ink-800 rounded-sm w-2/3" />
                 </div>
               ))}
             </div>
@@ -92,11 +92,11 @@ export default function ProjectsPage() {
                             trackProjectClick(project.id, 'view')
                             setSelectedProject(project)
                           }}
-                          className="group relative h-full rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950/95 border border-white/10 hover:border-blue-500/50 shadow-2xl hover:shadow-blue-500/10 overflow-hidden flex flex-col transition-all duration-300 cursor-pointer backdrop-blur-xl"
+                          className="group relative h-full rounded-2xl bg-linear-to-b from-ink-900/90 to-ink-950/95 border border-white/10 hover:border-brand-500/50 shadow-2xl hover:shadow-brand-500/10 overflow-hidden flex flex-col transition-all duration-300 cursor-pointer backdrop-blur-xl"
                         >
                           {/* Image Container */}
-                          <div className="w-full relative h-[230px] overflow-hidden bg-slate-900 flex items-center justify-center p-2">
-                            <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/20 to-transparent z-10 pointer-events-none" />
+                          <div className="w-full relative h-[230px] overflow-hidden bg-ink-900 flex items-center justify-center p-2">
+                            <div className="absolute inset-0 bg-linear-to-t from-ink-950 via-ink-950/20 to-transparent z-10 pointer-events-none" />
                             
                             {imgUrl ? (
                               <motion.img
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
                                 }}
                               />
                             ) : (
-                              <div className="w-full h-full bg-linear-to-br from-blue-900/30 to-slate-900 flex items-center justify-center">
+                              <div className="w-full h-full bg-linear-to-br from-brand-900/30 to-ink-900 flex items-center justify-center">
                                 <span className="text-6xl opacity-30">⚡</span>
                               </div>
                             )}
@@ -119,7 +119,7 @@ export default function ProjectsPage() {
                             {/* Top Badges */}
                             <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
                               {project.role && (
-                                <span className="bg-slate-900/85 backdrop-blur-md text-blue-400 border border-blue-500/30 text-xs px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5 shadow-lg">
+                                <span className="bg-ink-900/85 backdrop-blur-md text-brand-400 border border-brand-500/30 text-xs px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5 shadow-lg">
                                   <FiUser className="w-3 h-3" /> {project.role}
                                 </span>
                               )}
@@ -128,7 +128,7 @@ export default function ProjectsPage() {
                                   In Development
                                 </span>
                               ) : project.featured === 1 && (
-                                <span className="bg-linear-to-r from-blue-500 to-indigo-600 text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg tracking-wider uppercase">
+                                <span className="bg-linear-to-r from-brand-500 to-brand-600 text-ink-950 text-xs px-3 py-1.5 rounded-full font-bold shadow-lg tracking-wider uppercase">
                                   Featured
                                 </span>
                               )}
@@ -137,11 +137,11 @@ export default function ProjectsPage() {
 
                           {/* Card Content */}
                           <div className="p-6 md:p-7 flex flex-col flex-1">
-                            <h3 className="text-white font-bold text-xl md:text-2xl font-display tracking-tight group-hover:text-blue-400 transition-colors mb-3">
+                            <h3 className="text-white font-bold text-xl md:text-2xl font-display tracking-tight group-hover:text-brand-400 transition-colors mb-3">
                               {project.title}
                             </h3>
 
-                            <p className="text-slate-300 text-sm leading-relaxed mb-5 line-clamp-3 font-normal">
+                            <p className="text-ink-300 text-sm leading-relaxed mb-5 line-clamp-3 font-normal">
                               {project.description || project.brief}
                             </p>
 
@@ -149,8 +149,8 @@ export default function ProjectsPage() {
                             {featuresList.length > 0 && (
                               <div className="mb-6 space-y-2 flex-1">
                                 {featuresList.slice(0, 3).map((feat, idx) => (
-                                  <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-400">
-                                    <FiCheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                                  <div key={idx} className="flex items-start gap-2.5 text-xs text-ink-400">
+                                    <FiCheckCircle className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
                                     <span className="line-clamp-1">{feat}</span>
                                   </div>
                                 ))}
@@ -158,8 +158,8 @@ export default function ProjectsPage() {
                             )}
 
                             {/* Card Footer / Action Button */}
-                            <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between mt-auto">
-                              <span className="text-xs font-semibold text-blue-400 flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <div className="pt-4 border-t border-ink-800/80 flex items-center justify-between mt-auto">
+                              <span className="text-xs font-semibold text-brand-400 flex items-center gap-1 group-hover:gap-2 transition-all">
                                 View Full Details <FiArrowRight className="w-4 h-4" />
                               </span>
 
@@ -170,7 +170,7 @@ export default function ProjectsPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => trackProjectClick(project.id, 'live')}
-                                    className="p-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all border border-blue-500/30"
+                                    className="p-2 rounded-lg bg-brand-600/20 text-brand-400 hover:bg-brand-600 hover:text-ink-950 transition-all border border-brand-500/30"
                                     title="Live Website"
                                   >
                                     <FiExternalLink className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function ProjectsPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => trackProjectClick(project.id, 'github')}
-                                    className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all border border-slate-700"
+                                    className="p-2 rounded-lg bg-ink-800 text-ink-300 hover:bg-ink-700 hover:text-white transition-all border border-ink-700"
                                     title="Source Code"
                                   >
                                     <FiGithub className="w-4 h-4" />
@@ -209,7 +209,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-100 overflow-y-auto p-4 sm:p-6 md:p-8 flex items-center justify-center bg-slate-950/90 backdrop-blur-2xl"
+            className="fixed inset-0 z-100 overflow-y-auto p-4 sm:p-6 md:p-8 flex items-center justify-center bg-ink-950/90 backdrop-blur-2xl"
             onClick={() => setSelectedProject(null)}
             onWheel={(e) => e.stopPropagation()}
           >
@@ -218,20 +218,20 @@ export default function ProjectsPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-              className="relative w-full max-w-4xl bg-slate-900 rounded-3xl shadow-2xl overflow-y-auto max-h-[85vh] border border-white/10 my-auto flex flex-col md:flex-row custom-scrollbar"
+              className="relative w-full max-w-4xl bg-ink-900 rounded-3xl shadow-2xl overflow-y-auto max-h-[85vh] border border-white/10 my-auto flex flex-col md:flex-row custom-scrollbar"
               onClick={e => e.stopPropagation()}
               onWheel={e => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-50 w-10 h-10 bg-slate-950/80 backdrop-blur-md hover:bg-red-500/30 text-slate-300 hover:text-white rounded-full flex items-center justify-center transition-all border border-white/10 shadow-lg"
+                className="absolute top-4 right-4 z-50 w-10 h-10 bg-ink-950/80 backdrop-blur-md hover:bg-red-500/30 text-ink-300 hover:text-white rounded-full flex items-center justify-center transition-all border border-white/10 shadow-lg"
               >
                 ✕
               </button>
 
               {/* Image Section */}
-              <div className="md:w-1/2 relative bg-slate-950 border-b md:border-b-0 md:border-r border-white/10 p-6 md:p-8 flex items-center justify-center min-h-[260px] md:min-h-full shrink-0">
+              <div className="md:w-1/2 relative bg-ink-950 border-b md:border-b-0 md:border-r border-white/10 p-6 md:p-8 flex items-center justify-center min-h-[260px] md:min-h-full shrink-0">
                 {fileUrl(selectedProject.cover_image || selectedProject.thumbnail) ? (
                   <img
                     src={fileUrl(selectedProject.cover_image || selectedProject.thumbnail)}
@@ -248,17 +248,17 @@ export default function ProjectsPage() {
               </div>
 
               {/* Content Section */}
-              <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-between bg-slate-900/90 flex-1">
+              <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-between bg-ink-900/90 flex-1">
                 <div>
                   {/* Meta Badges */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {selectedProject.role && (
-                      <span className="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                      <span className="px-3 py-1 bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-full text-xs font-semibold flex items-center gap-1.5">
                         <FiUser className="w-3.5 h-3.5" /> {selectedProject.role}
                       </span>
                     )}
                     {selectedProject.duration && (
-                      <span className="px-3 py-1 bg-slate-800 text-slate-300 border border-slate-700 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                      <span className="px-3 py-1 bg-ink-800 text-ink-300 border border-ink-700 rounded-full text-xs font-semibold flex items-center gap-1.5">
                         <FiClock className="w-3.5 h-3.5" /> {selectedProject.duration}
                       </span>
                     )}
@@ -273,21 +273,21 @@ export default function ProjectsPage() {
                     {selectedProject.title}
                   </h2>
 
-                  <p className="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+                  <p className="text-ink-300 text-sm leading-relaxed mb-6 font-normal">
                     {selectedProject.description}
                   </p>
 
                   {/* Key Features List */}
                   {selectedProject.features && (
                     <div className="mb-8">
-                      <h4 className="text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">Key Features & Architecture</h4>
+                      <h4 className="text-xs uppercase tracking-wider text-ink-400 font-bold mb-3">Key Features & Architecture</h4>
                       <div className="space-y-2.5">
                         {(Array.isArray(selectedProject.features)
                           ? selectedProject.features
                           : JSON.parse(selectedProject.features || '[]')
                         ).map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-3 text-xs text-slate-300">
-                            <FiCheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <div key={idx} className="flex items-start gap-3 text-xs text-ink-300">
+                            <FiCheckCircle className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
                             <span className="leading-normal">{feat}</span>
                           </div>
                         ))}
@@ -297,18 +297,18 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Actions Footer */}
-                <div className="flex flex-wrap gap-3 pt-6 border-t border-slate-800 mt-auto">
+                <div className="flex flex-wrap gap-3 pt-6 border-t border-ink-800 mt-auto">
                   {selectedProject.url ? (
                     <a
                       href={selectedProject.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 min-w-[140px] px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] text-sm"
+                      className="flex-1 min-w-[140px] px-6 py-3 bg-brand-600 hover:bg-brand-500 text-ink-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(198,244,50,0.4)] text-sm"
                     >
                       <FiExternalLink className="w-4 h-4" /> Open Project Live
                     </a>
                   ) : (
-                    <div className="flex-1 px-4 py-3 bg-slate-800/80 text-amber-300 text-xs font-medium rounded-xl flex items-center justify-center gap-2 border border-amber-500/20">
+                    <div className="flex-1 px-4 py-3 bg-ink-800/80 text-amber-300 text-xs font-medium rounded-xl flex items-center justify-center gap-2 border border-amber-500/20">
                       <FiInfo className="w-4 h-4 shrink-0" /> Live Domain Under Active Setup
                     </div>
                   )}
@@ -317,7 +317,7 @@ export default function ProjectsPage() {
                       href={selectedProject.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all border border-slate-600 text-sm"
+                      className="px-5 py-3 bg-ink-800 hover:bg-ink-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all border border-ink-600 text-sm"
                     >
                       <FiGithub className="w-4 h-4" /> Source Code
                     </a>

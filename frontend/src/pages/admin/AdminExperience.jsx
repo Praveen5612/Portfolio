@@ -76,7 +76,7 @@ export default function AdminExperience() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Experience</h2>
-          <p className="text-slate-500 text-sm">{items.length} entries</p>
+          <p className="text-ink-500 text-sm">{items.length} entries</p>
         </div>
         <button onClick={openAdd} className="btn-primary"><PlusIcon className="w-4 h-4" /> Add Experience</button>
       </div>
@@ -87,9 +87,9 @@ export default function AdminExperience() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1 min-w-0">
                 <h3 className="text-white font-semibold">{item.position}</h3>
-                <p className="text-blue-400 text-sm">{item.company} {item.location && <span className="text-slate-500">· {item.location}</span>}</p>
-                <p className="text-slate-500 text-xs font-mono mt-0.5">{fmtDate(item.start_date)} – {item.is_current ? 'Present' : fmtDate(item.end_date)}</p>
-                {item.description && <p className="text-slate-400 text-sm mt-2 line-clamp-2">{item.description}</p>}
+                <p className="text-brand-400 text-sm">{item.company} {item.location && <span className="text-ink-500">· {item.location}</span>}</p>
+                <p className="text-ink-500 text-xs font-mono mt-0.5">{fmtDate(item.start_date)} – {item.is_current ? 'Present' : fmtDate(item.end_date)}</p>
+                {item.description && <p className="text-ink-400 text-sm mt-2 line-clamp-2">{item.description}</p>}
                 {item.tech_stack?.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-2">
                     {item.tech_stack.slice(0, 5).map(t => <span key={t} className="tech-tag text-xs">{t}</span>)}
@@ -97,21 +97,21 @@ export default function AdminExperience() {
                 )}
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => openEdit(item)} className="p-2 text-slate-400 hover:text-blue-400 hover:bg-slate-700 rounded-lg"><PencilIcon className="w-4 h-4" /></button>
-                <button onClick={() => handleDelete(item.id)} className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700 rounded-lg"><TrashIcon className="w-4 h-4" /></button>
+                <button onClick={() => openEdit(item)} className="p-2 text-ink-400 hover:text-brand-400 hover:bg-ink-700 rounded-lg"><PencilIcon className="w-4 h-4" /></button>
+                <button onClick={() => handleDelete(item.id)} className="p-2 text-ink-400 hover:text-red-400 hover:bg-ink-700 rounded-lg"><TrashIcon className="w-4 h-4" /></button>
               </div>
             </div>
           </div>
         ))}
-        {items.length === 0 && <div className="card p-12 text-center text-slate-500">No experience yet.</div>}
+        {items.length === 0 && <div className="card p-12 text-center text-ink-500">No experience yet.</div>}
       </div>
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
-            <div className="p-5 border-b border-slate-700 flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
+            <div className="p-5 border-b border-ink-700 flex items-center justify-between">
               <h3 className="text-white font-semibold">{editing ? 'Edit Experience' : 'Add Experience'}</h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white text-2xl">×</button>
+              <button onClick={() => setShowModal(false)} className="text-ink-400 hover:text-white text-2xl">×</button>
             </div>
             <form onSubmit={handleSubmit} className="p-5 overflow-y-auto flex-1 min-h-0 space-y-4 overscroll-contain">
               <div className="grid sm:grid-cols-2 gap-4">
@@ -136,8 +136,8 @@ export default function AdminExperience() {
                   <input className="input" type="date" value={form.end_date} onChange={set('end_date')} disabled={form.is_current} />
                 </div>
                 <div className="flex items-center gap-2 pt-6">
-                  <input type="checkbox" id="current" checked={form.is_current} onChange={set('is_current')} className="w-4 h-4 accent-blue-500" />
-                  <label htmlFor="current" className="text-slate-300 text-sm">Currently working here</label>
+                  <input type="checkbox" id="current" checked={form.is_current} onChange={set('is_current')} className="w-4 h-4 accent-brand-500" />
+                  <label htmlFor="current" className="text-ink-300 text-sm">Currently working here</label>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="label">Description</label>

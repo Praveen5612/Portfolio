@@ -42,7 +42,7 @@ export default function AdminResume() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-white">Resume Management</h2>
-        <p className="text-slate-500 text-sm">Upload and manage resume files</p>
+        <p className="text-ink-500 text-sm">Upload and manage resume files</p>
       </div>
 
       {/* Upload Form */}
@@ -59,7 +59,7 @@ export default function AdminResume() {
                 onChange={e => setFile(e.target.files[0])}
                 className="input py-2 text-sm"
               />
-              {file && <p className="text-slate-500 text-xs mt-1">{file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
+              {file && <p className="text-ink-500 text-xs mt-1">{file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</p>}
             </div>
             <div>
               <label className="label">Version</label>
@@ -75,7 +75,7 @@ export default function AdminResume() {
 
       {/* Resume List */}
       <div className="card overflow-hidden">
-        <div className="p-4 border-b border-slate-700">
+        <div className="p-4 border-b border-ink-700">
           <h3 className="text-white font-semibold">All Resumes</h3>
         </div>
         <table className="admin-table">
@@ -93,30 +93,30 @@ export default function AdminResume() {
             {resumes.map(r => (
               <tr key={r.id}>
                 <td>
-                  <a href={fileUrl(r.file_path)} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 text-sm">
+                  <a href={fileUrl(r.file_path)} target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-300 text-sm">
                     {r.file_name}
                   </a>
-                  {r.file_size && <p className="text-slate-600 text-xs">{(r.file_size / 1024).toFixed(0)} KB</p>}
+                  {r.file_size && <p className="text-ink-600 text-xs">{(r.file_size / 1024).toFixed(0)} KB</p>}
                 </td>
                 <td><span className="badge-gray">{r.version}</span></td>
                 <td><span className="badge-blue">{r.download_count}</span></td>
                 <td>
                   {r.is_active ? (
-                    <span className="flex items-center gap-1 text-emerald-400 text-xs"><CheckCircleIcon className="w-4 h-4" /> Active</span>
+                    <span className="flex items-center gap-1 text-brand-400 text-xs"><CheckCircleIcon className="w-4 h-4" /> Active</span>
                   ) : (
-                    <span className="text-slate-600 text-xs">Inactive</span>
+                    <span className="text-ink-600 text-xs">Inactive</span>
                   )}
                 </td>
-                <td><span className="text-slate-500 text-xs">{new Date(r.created_at).toLocaleDateString()}</span></td>
+                <td><span className="text-ink-500 text-xs">{new Date(r.created_at).toLocaleDateString()}</span></td>
                 <td>
-                  <button onClick={() => handleDelete(r.id)} className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-700 rounded-lg">
+                  <button onClick={() => handleDelete(r.id)} className="p-1.5 text-ink-400 hover:text-red-400 hover:bg-ink-700 rounded-lg">
                     <TrashIcon className="w-4 h-4" />
                   </button>
                 </td>
               </tr>
             ))}
             {resumes.length === 0 && (
-              <tr><td colSpan={6} className="text-center py-8 text-slate-500">No resumes uploaded yet</td></tr>
+              <tr><td colSpan={6} className="text-center py-8 text-ink-500">No resumes uploaded yet</td></tr>
             )}
           </tbody>
         </table>

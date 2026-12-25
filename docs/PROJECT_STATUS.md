@@ -70,6 +70,13 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 - Failed background reads on public pages no longer show "Network Error" toasts to visitors.
 - Added a favicon.
 
+### 2026-12-25: Brand colors
+- Whole frontend uses three colors: ink `#0B0B0C`, white `#FFFFFF`, lime `#C6F432` (red/amber kept only for errors and warnings).
+- Defined once in `frontend/src/styles/index.css` (`@theme`): `ink-50…950` for surfaces and text, `brand-50…950` for accents. All slate/blue/emerald/purple/... classes and hard-coded colors (charts, toasts, particles, favicon, theme-color) moved to them.
+- Solid lime backgrounds use dark `ink-950` text for contrast.
+- `index.html` gets the canonical link and `og:url` of the live site (`npm run snapshot`, `SITE_URL` to override).
+- `vite.config.js`: proxy target can be overridden with `BACKEND_URL`.
+
 ### 2026-12-25: Cloudinary uploads
 - Uploads stream straight to Cloudinary (`backend/src/config/cloudinary.js`) when `CLOUDINARY_URL` or `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` are set; otherwise they're saved to the local folder as before.
 - Files go to `<CLOUDINARY_FOLDER>/<projects|blogs|resumes|profile|misc>/<random id>`; images as image assets, PDFs as raw files (free accounts block PDF delivery from image assets).

@@ -56,12 +56,12 @@ export default function AdminMessages() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Messages</h2>
-          <p className="text-slate-500 text-sm">{total} total</p>
+          <p className="text-ink-500 text-sm">{total} total</p>
         </div>
         <div className="flex gap-2">
           {['', 'new', 'read', 'replied', 'archived'].map(s => (
             <button key={s} onClick={() => setFilter(s)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filter === s ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filter === s ? 'bg-brand-600 text-ink-950' : 'bg-ink-800 text-ink-400 hover:text-ink-950 border border-ink-700'}`}>
               {s === '' ? 'All' : s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
@@ -72,22 +72,22 @@ export default function AdminMessages() {
         {/* Message List */}
         <div className="lg:col-span-2">
           <div className="card overflow-hidden">
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-ink-800">
               {messages.map(msg => (
                 <div
                   key={msg.id}
                   onClick={() => loadDetail(msg)}
-                  className={`p-4 cursor-pointer hover:bg-slate-800/50 transition-colors ${selected?.id === msg.id ? 'bg-slate-800' : ''}`}
+                  className={`p-4 cursor-pointer hover:bg-ink-800/50 transition-colors ${selected?.id === msg.id ? 'bg-ink-800' : ''}`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <p className={`text-sm font-medium truncate ${msg.is_read ? 'text-slate-300' : 'text-white'}`}>{msg.name}</p>
+                    <p className={`text-sm font-medium truncate ${msg.is_read ? 'text-ink-300' : 'text-white'}`}>{msg.name}</p>
                     <span className={`${STATUS_COLORS[msg.status]} text-xs shrink-0`}>{msg.status}</span>
                   </div>
-                  <p className="text-slate-500 text-xs truncate">{msg.subject || msg.message?.substring(0, 50)}</p>
-                  <p className="text-slate-600 text-xs mt-1">{new Date(msg.created_at).toLocaleDateString()}</p>
+                  <p className="text-ink-500 text-xs truncate">{msg.subject || msg.message?.substring(0, 50)}</p>
+                  <p className="text-ink-600 text-xs mt-1">{new Date(msg.created_at).toLocaleDateString()}</p>
                 </div>
               ))}
-              {messages.length === 0 && <div className="p-8 text-center text-slate-500 text-sm">No messages</div>}
+              {messages.length === 0 && <div className="p-8 text-center text-ink-500 text-sm">No messages</div>}
             </div>
           </div>
         </div>
@@ -97,23 +97,23 @@ export default function AdminMessages() {
           {selected ? (
             <div className="card flex flex-col" style={{ maxHeight: '70vh' }}>
               {/* Header */}
-              <div className="p-5 border-b border-slate-700 flex items-start justify-between gap-4">
+              <div className="p-5 border-b border-ink-700 flex items-start justify-between gap-4">
                 <div>
                   <h3 className="text-white font-semibold">{selected.name}</h3>
-                  <p className="text-slate-400 text-sm">{selected.email}</p>
-                  {selected.phone && <p className="text-slate-500 text-xs">{selected.phone}</p>}
-                  {selected.subject && <p className="text-blue-400 text-sm mt-1">{selected.subject}</p>}
-                  <p className="text-slate-600 text-xs mt-1">{new Date(selected.created_at).toLocaleString()}</p>
+                  <p className="text-ink-400 text-sm">{selected.email}</p>
+                  {selected.phone && <p className="text-ink-500 text-xs">{selected.phone}</p>}
+                  {selected.subject && <p className="text-brand-400 text-sm mt-1">{selected.subject}</p>}
+                  <p className="text-ink-600 text-xs mt-1">{new Date(selected.created_at).toLocaleString()}</p>
                 </div>
                 <div className="flex gap-2">
                   <select
                     value={selected.status}
                     onChange={e => { updateStatus(selected.id, e.target.value); setSelected(p => ({ ...p, status: e.target.value })) }}
-                    className="text-xs bg-slate-700 border border-slate-600 text-slate-300 rounded-lg px-2 py-1"
+                    className="text-xs bg-ink-700 border border-ink-600 text-ink-300 rounded-lg px-2 py-1"
                   >
                     {['new', 'read', 'replied', 'archived'].map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  <button onClick={() => handleDelete(selected.id)} className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-700 rounded-lg">
+                  <button onClick={() => handleDelete(selected.id)} className="p-1.5 text-ink-400 hover:text-red-400 hover:bg-ink-700 rounded-lg">
                     <TrashIcon className="w-4 h-4" />
                   </button>
                 </div>
@@ -122,22 +122,22 @@ export default function AdminMessages() {
               {/* Message Thread */}
               <div className="flex-1 overflow-y-auto p-5 space-y-4">
                 {/* Original message */}
-                <div className="bg-slate-800/50 rounded-xl p-4">
-                  <p className="text-xs text-slate-500 mb-2">Original message</p>
-                  <p className="text-slate-300 text-sm whitespace-pre-wrap">{selected.message}</p>
+                <div className="bg-ink-800/50 rounded-xl p-4">
+                  <p className="text-xs text-ink-500 mb-2">Original message</p>
+                  <p className="text-ink-300 text-sm whitespace-pre-wrap">{selected.message}</p>
                 </div>
 
                 {/* Replies */}
                 {(selected.replies || []).map(reply => (
-                  <div key={reply.id} className="bg-blue-600/10 border border-blue-500/20 rounded-xl p-4 ml-4">
-                    <p className="text-xs text-blue-400 mb-2">Your reply · {new Date(reply.sent_at).toLocaleString()}</p>
-                    <p className="text-slate-300 text-sm whitespace-pre-wrap">{reply.reply_text}</p>
+                  <div key={reply.id} className="bg-brand-600/10 border border-brand-500/20 rounded-xl p-4 ml-4">
+                    <p className="text-xs text-brand-400 mb-2">Your reply · {new Date(reply.sent_at).toLocaleString()}</p>
+                    <p className="text-ink-300 text-sm whitespace-pre-wrap">{reply.reply_text}</p>
                   </div>
                 ))}
               </div>
 
               {/* Reply Box */}
-              <div className="p-5 border-t border-slate-700">
+              <div className="p-5 border-t border-ink-700">
                 <textarea
                   className="input resize-none text-sm mb-3"
                   rows={3}
@@ -156,7 +156,7 @@ export default function AdminMessages() {
               </div>
             </div>
           ) : (
-            <div className="card p-8 text-center text-slate-500">
+            <div className="card p-8 text-center text-ink-500">
               <p>Select a message to view and reply</p>
             </div>
           )}

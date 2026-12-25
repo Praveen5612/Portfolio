@@ -19,17 +19,17 @@ export default function ServicesSection() {
   if (!services.length) return null
 
   return (
-    <section className="py-24 bg-slate-950/80 relative overflow-hidden">
+    <section className="py-24 bg-ink-950/80 relative overflow-hidden">
       <div className="container-custom relative z-10">
         <ScrollReveal>
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-blue-400 font-semibold text-xs tracking-widest uppercase mb-3 block">
+            <span className="text-brand-400 font-semibold text-xs tracking-widest uppercase mb-3 block">
               Core Capabilities & Expertise
             </span>
             <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">
               What I <span className="gradient-text">Do & Build</span>
             </h2>
-            <div className="h-1.5 w-20 bg-linear-to-r from-blue-500 to-emerald-500 rounded-full mx-auto shadow-lg shadow-blue-500/20" />
+            <div className="h-1.5 w-20 bg-linear-to-r from-brand-500 to-brand-500 rounded-full mx-auto shadow-lg shadow-brand-500/20" />
           </div>
         </ScrollReveal>
 
@@ -45,26 +45,26 @@ export default function ServicesSection() {
             return (
               <ScrollReveal key={service.id} delay={i * 0.1}>
                 <TiltCard>
-                  <div className="h-full card p-8 bg-linear-to-b from-slate-900/90 to-slate-950/95 border-white/10 hover:border-blue-500/40 transition-all rounded-3xl shadow-2xl flex flex-col justify-between group backdrop-blur-xl">
+                  <div className="h-full card p-8 bg-linear-to-b from-ink-900/90 to-ink-950/95 border-white/10 hover:border-brand-500/40 transition-all rounded-3xl shadow-2xl flex flex-col justify-between group backdrop-blur-xl">
                     <div>
-                      <div className="w-14 h-14 bg-linear-to-br from-blue-600/20 to-indigo-600/30 border border-blue-500/30 rounded-2xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-lg">
+                      <div className="w-14 h-14 bg-linear-to-br from-brand-600/20 to-brand-600/30 border border-brand-500/30 rounded-2xl flex items-center justify-center mb-6 text-brand-400 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-ink-950 transition-all shadow-lg">
                         <Icon className="w-7 h-7" />
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-4 font-display group-hover:text-blue-400 transition-colors">
+                      <h3 className="text-2xl font-bold text-white mb-4 font-display group-hover:text-brand-400 transition-colors">
                         {service.title}
                       </h3>
 
-                      <p className="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+                      <p className="text-ink-300 text-sm leading-relaxed mb-6 font-normal">
                         {service.description}
                       </p>
                     </div>
 
                     {tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-6 border-t border-slate-800/80 mt-auto">
+                      <div className="flex flex-wrap gap-2 pt-6 border-t border-ink-800/80 mt-auto">
                         {tags.map((tag, tidx) => (
-                          <span key={tidx} className="px-3 py-1 bg-slate-800/80 text-blue-300 text-xs font-semibold rounded-lg border border-slate-700/60 flex items-center gap-1.5">
-                            <FiCheckCircle className="w-3 h-3 text-emerald-400" />
+                          <span key={tidx} className="px-3 py-1 bg-ink-800/80 text-brand-300 text-xs font-semibold rounded-lg border border-ink-700/60 flex items-center gap-1.5">
+                            <FiCheckCircle className="w-3 h-3 text-brand-400" />
                             {tag}
                           </span>
                         ))}

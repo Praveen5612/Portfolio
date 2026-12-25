@@ -19,15 +19,15 @@ export default function AdminVisitors() {
   const loadDetail = (v) => visitorsApi.getById(v.visitor_id).then(r => setSelected(r.data)).catch(() => {})
 
   const DeviceIcon = ({ type }) => {
-    if (type === 'mobile') return <DevicePhoneMobileIcon className="w-4 h-4 text-blue-400" />
-    return <ComputerDesktopIcon className="w-4 h-4 text-emerald-400" />
+    if (type === 'mobile') return <DevicePhoneMobileIcon className="w-4 h-4 text-brand-400" />
+    return <ComputerDesktopIcon className="w-4 h-4 text-brand-400" />
   }
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-white">Visitors</h2>
-        <p className="text-slate-500 text-sm">{total} total visitors tracked</p>
+        <p className="text-ink-500 text-sm">{total} total visitors tracked</p>
       </div>
 
       <div className="grid lg:grid-cols-5 gap-6">
@@ -48,28 +48,28 @@ export default function AdminVisitors() {
                   <tr key={v.id} className="cursor-pointer" onClick={() => loadDetail(v)}>
                     <td>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-500/20 to-purple-500/20 border border-slate-600 flex items-center justify-center text-xs text-slate-400 font-mono">
+                        <div className="w-8 h-8 rounded-full bg-linear-to-br from-brand-500/20 to-brand-500/20 border border-ink-600 flex items-center justify-center text-xs text-ink-400 font-mono">
                           {v.visitor_id?.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
                           <p className="text-white text-xs font-mono">{v.ip_address}</p>
-                          <p className="text-slate-500 text-xs">{v.browser} / {v.os}</p>
+                          <p className="text-ink-500 text-xs">{v.browser} / {v.os}</p>
                         </div>
                       </div>
                     </td>
                     <td>
                       <div className="flex items-center gap-1">
-                        <GlobeAltIcon className="w-3.5 h-3.5 text-slate-500" />
-                        <span className="text-slate-300 text-xs">{v.city || v.country || 'Unknown'}</span>
+                        <GlobeAltIcon className="w-3.5 h-3.5 text-ink-500" />
+                        <span className="text-ink-300 text-xs">{v.city || v.country || 'Unknown'}</span>
                       </div>
                     </td>
                     <td><DeviceIcon type={v.device_type} /></td>
                     <td><span className="badge-blue text-xs">{v.visit_count}</span></td>
-                    <td><span className="text-slate-500 text-xs">{new Date(v.last_visit).toLocaleDateString()}</span></td>
+                    <td><span className="text-ink-500 text-xs">{new Date(v.last_visit).toLocaleDateString()}</span></td>
                   </tr>
                 ))}
                 {visitors.length === 0 && (
-                  <tr><td colSpan={5} className="text-center py-8 text-slate-500">No visitors tracked yet</td></tr>
+                  <tr><td colSpan={5} className="text-center py-8 text-ink-500">No visitors tracked yet</td></tr>
                 )}
               </tbody>
             </table>
@@ -77,7 +77,7 @@ export default function AdminVisitors() {
 
           {/* Pagination */}
           {total > 20 && (
-            <div className="flex items-center justify-between mt-4 text-sm text-slate-400">
+            <div className="flex items-center justify-between mt-4 text-sm text-ink-400">
               <span>Page {page} · {total} total</span>
               <div className="flex gap-2">
                 <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="btn-secondary py-1.5 px-3 text-xs">Prev</button>
@@ -105,21 +105,21 @@ export default function AdminVisitors() {
                   ['Last Visit', new Date(selected.last_visit).toLocaleString()],
                   ['Returning', selected.is_returning ? 'Yes' : 'No'],
                 ].map(([label, val]) => (
-                  <div key={label} className="flex justify-between gap-4 py-1.5 border-b border-slate-800">
-                    <span className="text-slate-500">{label}</span>
-                    <span className="text-slate-300 text-right">{val || '—'}</span>
+                  <div key={label} className="flex justify-between gap-4 py-1.5 border-b border-ink-800">
+                    <span className="text-ink-500">{label}</span>
+                    <span className="text-ink-300 text-right">{val || '—'}</span>
                   </div>
                 ))}
               </div>
 
               {selected.pageViews?.length > 0 && (
                 <div>
-                  <p className="text-slate-500 text-xs uppercase tracking-wider mb-2">Pages Viewed ({selected.pageViews.length})</p>
+                  <p className="text-ink-500 text-xs uppercase tracking-wider mb-2">Pages Viewed ({selected.pageViews.length})</p>
                   <div className="space-y-1 max-h-40 overflow-y-auto">
                     {selected.pageViews.map(pv => (
-                      <div key={pv.id} className="flex justify-between text-xs text-slate-400 py-1">
+                      <div key={pv.id} className="flex justify-between text-xs text-ink-400 py-1">
                         <span className="truncate">{pv.page_path}</span>
-                        <span className="text-slate-600 shrink-0 ml-2">{new Date(pv.created_at).toLocaleTimeString()}</span>
+                        <span className="text-ink-600 shrink-0 ml-2">{new Date(pv.created_at).toLocaleTimeString()}</span>
                       </div>
                     ))}
                   </div>
@@ -127,7 +127,7 @@ export default function AdminVisitors() {
               )}
             </div>
           ) : (
-            <div className="card p-8 text-center text-slate-500">
+            <div className="card p-8 text-center text-ink-500">
               <p className="text-sm">Click a visitor to see details</p>
             </div>
           )}

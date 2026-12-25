@@ -75,7 +75,7 @@ export default function AdminBlog() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-white">Blog</h2>
-          <p className="text-slate-500 text-sm">{posts.length} posts</p>
+          <p className="text-ink-500 text-sm">{posts.length} posts</p>
         </div>
         <button onClick={openAdd} className="btn-primary"><PlusIcon className="w-4 h-4" /> New Post</button>
       </div>
@@ -96,7 +96,7 @@ export default function AdminBlog() {
               <tr key={p.id}>
                 <td>
                   <div className="flex items-center gap-3">
-                    {p.thumbnail && <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-8 rounded-sm object-cover bg-slate-700" />}
+                    {p.thumbnail && <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-8 rounded-sm object-cover bg-ink-700" />}
                     <div>
                       <p className="text-white text-sm font-medium line-clamp-1">{p.title}</p>
                       <div className="flex gap-1 mt-0.5">
@@ -106,36 +106,36 @@ export default function AdminBlog() {
                   </div>
                 </td>
                 <td><span className={p.status === 'published' ? 'badge-green' : 'badge-gray'}>{p.status}</span></td>
-                <td><span className="text-slate-400 text-sm">{p.views}</span></td>
-                <td><span className="text-slate-500 text-xs">{new Date(p.created_at).toLocaleDateString()}</span></td>
+                <td><span className="text-ink-400 text-sm">{p.views}</span></td>
+                <td><span className="text-ink-500 text-xs">{new Date(p.created_at).toLocaleDateString()}</span></td>
                 <td>
                   <div className="flex gap-2">
                     {p.is_published && (
-                      <a href={`/blog/${p.slug}`} target="_blank" rel="noreferrer" className="p-1.5 text-slate-400 hover:text-emerald-400 hover:bg-slate-700 rounded-lg">
+                      <a href={`/blog/${p.slug}`} target="_blank" rel="noreferrer" className="p-1.5 text-ink-400 hover:text-brand-400 hover:bg-ink-700 rounded-lg">
                         <EyeIcon className="w-4 h-4" />
                       </a>
                     )}
-                    <button onClick={() => openEdit(p)} className="p-1.5 text-slate-400 hover:text-blue-400 hover:bg-slate-700 rounded-lg">
+                    <button onClick={() => openEdit(p)} className="p-1.5 text-ink-400 hover:text-brand-400 hover:bg-ink-700 rounded-lg">
                       <PencilIcon className="w-4 h-4" />
                     </button>
-                    <button onClick={() => handleDelete(p.id)} className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-700 rounded-lg">
+                    <button onClick={() => handleDelete(p.id)} className="p-1.5 text-ink-400 hover:text-red-400 hover:bg-ink-700 rounded-lg">
                       <TrashIcon className="w-4 h-4" />
                     </button>
                   </div>
                 </td>
               </tr>
             ))}
-            {posts.length === 0 && <tr><td colSpan={5} className="text-center py-8 text-slate-500">No posts yet</td></tr>}
+            {posts.length === 0 && <tr><td colSpan={5} className="text-center py-8 text-ink-500">No posts yet</td></tr>}
           </tbody>
         </table>
       </div>
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto overscroll-contain" onClick={e => e.target === e.currentTarget && setShowModal(false)}>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
-            <div className="p-5 border-b border-slate-700 flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-2xl bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] flex flex-col my-auto">
+            <div className="p-5 border-b border-ink-700 flex items-center justify-between">
               <h3 className="text-white font-semibold">{editing ? 'Edit Post' : 'New Post'}</h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white text-2xl">×</button>
+              <button onClick={() => setShowModal(false)} className="text-ink-400 hover:text-white text-2xl">×</button>
             </div>
             <form onSubmit={handleSubmit} className="p-5 overflow-y-auto flex-1 min-h-0 space-y-4 overscroll-contain">
               <div>
@@ -158,15 +158,15 @@ export default function AdminBlog() {
                 <div>
                   <label className="label">Thumbnail</label>
                   {editing && form.thumbnail && !thumbnail && (
-                    <img src={fileUrl(form.thumbnail)} alt="Current thumbnail" className="w-24 h-16 object-cover rounded-md border border-slate-700 mb-2" />
+                    <img src={fileUrl(form.thumbnail)} alt="Current thumbnail" className="w-24 h-16 object-cover rounded-md border border-ink-700 mb-2" />
                   )}
                   <input type="file" accept="image/*" onChange={e => setThumbnail(e.target.files[0])} className="input py-2 text-sm" />
-                  {thumbnail && <p className="text-slate-500 text-xs mt-1">New image selected (will replace existing)</p>}
+                  {thumbnail && <p className="text-ink-500 text-xs mt-1">New image selected (will replace existing)</p>}
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <input type="checkbox" id="bpub" checked={form.is_published} onChange={set('is_published')} className="w-4 h-4 accent-blue-500" />
-                <label htmlFor="bpub" className="text-slate-300 text-sm">Publish immediately</label>
+                <input type="checkbox" id="bpub" checked={form.is_published} onChange={set('is_published')} className="w-4 h-4 accent-brand-500" />
+                <label htmlFor="bpub" className="text-ink-300 text-sm">Publish immediately</label>
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-secondary flex-1 justify-center">Cancel</button>

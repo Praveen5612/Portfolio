@@ -24,8 +24,8 @@ const OPTIONS = {
     },
   },
   particles: {
-    color: { value: '#3b82f6' },
-    links: { color: '#60a5fa', distance: 150, enable: true, opacity: 0.2, width: 1 },
+    color: { value: '#C6F432' },
+    links: { color: '#C6F432', distance: 150, enable: true, opacity: 0.2, width: 1 },
     collisions: { enable: true },
     move: {
       direction: 'none',

@@ -20,9 +20,9 @@ const StatCard = ({ label, value, icon: Icon, color, sub }) => (
       <Icon className="w-5 h-5" />
     </div>
     <div>
-      <p className="text-slate-400 text-xs mb-1">{label}</p>
+      <p className="text-ink-400 text-xs mb-1">{label}</p>
       <p className="text-white text-2xl font-bold">{value?.toLocaleString() ?? '—'}</p>
-      {sub && <p className="text-slate-500 text-xs mt-0.5">{sub}</p>}
+      {sub && <p className="text-ink-500 text-xs mt-0.5">{sub}</p>}
     </div>
   </motion.div>
 )
@@ -69,11 +69,11 @@ export default function Dashboard() {
       label: 'Visitors',
       data: chartData.map(d => d.count),
       fill: true,
-      borderColor: '#3b82f6',
-      backgroundColor: 'rgba(59,130,246,0.08)',
+      borderColor: '#C6F432',
+      backgroundColor: 'rgba(198,244,50,0.08)',
       tension: 0.4,
       pointRadius: 3,
-      pointBackgroundColor: '#3b82f6',
+      pointBackgroundColor: '#C6F432',
     }]
   }
 
@@ -81,17 +81,17 @@ export default function Dashboard() {
     labels: devices.map(d => d.device_type),
     datasets: [{
       data: devices.map(d => d.count),
-      backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
+      backgroundColor: ['#C6F432', '#FFFFFF', '#6B6B73'],
       borderWidth: 0,
     }]
   }
 
   const chartOpts = {
     responsive: true,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1e293b', titleColor: '#f1f5f9', bodyColor: '#94a3b8', borderColor: '#334155', borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1A1A1D', titleColor: '#F2F2F4', bodyColor: '#9A9AA3', borderColor: '#26262A', borderWidth: 1 } },
     scales: {
-      x: { grid: { color: 'rgba(51,65,85,0.3)' }, ticks: { color: '#64748b', maxTicksLimit: 7 } },
-      y: { grid: { color: 'rgba(51,65,85,0.3)' }, ticks: { color: '#64748b' } }
+      x: { grid: { color: 'rgba(38,38,42,0.3)' }, ticks: { color: '#5E5E66', maxTicksLimit: 7 } },
+      y: { grid: { color: 'rgba(38,38,42,0.3)' }, ticks: { color: '#5E5E66' } }
     }
   }
 
@@ -101,19 +101,19 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-white mb-1">Dashboard</h2>
-        <p className="text-slate-500 text-sm">Your portfolio analytics at a glance</p>
+        <p className="text-ink-500 text-sm">Your portfolio analytics at a glance</p>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Visitors" value={stats?.visitors} icon={UsersIcon} color="bg-blue-500/20 text-blue-400 border border-blue-500/20" />
-        <StatCard label="Unique Visitors" value={stats?.uniqueVisitors} icon={UserGroupIcon} color="bg-emerald-500/20 text-emerald-400 border border-emerald-500/20" />
-        <StatCard label="Total Leads" value={stats?.totalLeads} icon={CursorArrowRaysIcon} color="bg-purple-500/20 text-purple-400 border border-purple-500/20" sub={`${stats?.newLeads || 0} new`} />
+        <StatCard label="Total Visitors" value={stats?.visitors} icon={UsersIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
+        <StatCard label="Unique Visitors" value={stats?.uniqueVisitors} icon={UserGroupIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
+        <StatCard label="Total Leads" value={stats?.totalLeads} icon={CursorArrowRaysIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" sub={`${stats?.newLeads || 0} new`} />
         <StatCard label="Messages" value={stats?.totalMessages} icon={EnvelopeIcon} color="bg-orange-500/20 text-orange-400 border border-orange-500/20" sub={`${stats?.unreadMessages || 0} unread`} />
-        <StatCard label="Resume Downloads" value={stats?.resumeDownloads} icon={ArrowDownTrayIcon} color="bg-cyan-500/20 text-cyan-400 border border-cyan-500/20" />
-        <StatCard label="Project Clicks" value={stats?.projectClicks} icon={CursorArrowRaysIcon} color="bg-pink-500/20 text-pink-400 border border-pink-500/20" />
-        <StatCard label="Returning Visitors" value={stats?.returningVisitors} icon={UsersIcon} color="bg-indigo-500/20 text-indigo-400 border border-indigo-500/20" />
-        <StatCard label="Avg Time Spent" value={stats?.avgTimeSpent ? `${Math.floor(stats.avgTimeSpent / 60)}m ${stats.avgTimeSpent % 60}s` : '—'} icon={ClockIcon} color="bg-teal-500/20 text-teal-400 border border-teal-500/20" />
+        <StatCard label="Resume Downloads" value={stats?.resumeDownloads} icon={ArrowDownTrayIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
+        <StatCard label="Project Clicks" value={stats?.projectClicks} icon={CursorArrowRaysIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
+        <StatCard label="Returning Visitors" value={stats?.returningVisitors} icon={UsersIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
+        <StatCard label="Avg Time Spent" value={stats?.avgTimeSpent ? `${Math.floor(stats.avgTimeSpent / 60)}m ${stats.avgTimeSpent % 60}s` : '—'} icon={ClockIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
       </div>
 
       {/* Charts Row */}
@@ -124,7 +124,7 @@ export default function Dashboard() {
           {chartData.length > 0 ? (
             <Line data={visitorsChart} options={{ ...chartOpts, maintainAspectRatio: true }} height={80} />
           ) : (
-            <div className="h-32 flex items-center justify-center text-slate-600 text-sm">No data yet</div>
+            <div className="h-32 flex items-center justify-center text-ink-600 text-sm">No data yet</div>
           )}
         </div>
 
@@ -133,10 +133,10 @@ export default function Dashboard() {
           <h3 className="text-white font-semibold mb-4 text-sm">Devices</h3>
           {devices.length > 0 ? (
             <>
-              <Doughnut data={deviceChart} options={{ responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', boxWidth: 10, padding: 12 } }, tooltip: { backgroundColor: '#1e293b', titleColor: '#f1f5f9', bodyColor: '#94a3b8' } }, cutout: '65%' }} />
+              <Doughnut data={deviceChart} options={{ responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#9A9AA3', boxWidth: 10, padding: 12 } }, tooltip: { backgroundColor: '#1A1A1D', titleColor: '#F2F2F4', bodyColor: '#9A9AA3' } }, cutout: '65%' }} />
             </>
           ) : (
-            <div className="h-32 flex items-center justify-center text-slate-600 text-sm">No data yet</div>
+            <div className="h-32 flex items-center justify-center text-ink-600 text-sm">No data yet</div>
           )}
         </div>
       </div>
@@ -146,16 +146,16 @@ export default function Dashboard() {
         {/* Countries */}
         <div className="card p-5">
           <div className="flex items-center gap-2 mb-4">
-            <GlobeAltIcon className="w-4 h-4 text-slate-400" />
+            <GlobeAltIcon className="w-4 h-4 text-ink-400" />
             <h3 className="text-white font-semibold text-sm">Top Countries</h3>
           </div>
           {countries.length === 0 ? (
-            <p className="text-slate-600 text-sm">No data yet</p>
+            <p className="text-ink-600 text-sm">No data yet</p>
           ) : (
             <div className="space-y-2">
               {countries.slice(0, 6).map(c => (
                 <div key={c.country} className="flex items-center justify-between text-sm">
-                  <span className="text-slate-300">{c.country}</span>
+                  <span className="text-ink-300">{c.country}</span>
                   <span className="badge-gray">{c.count}</span>
                 </div>
               ))}
@@ -167,12 +167,12 @@ export default function Dashboard() {
         <div className="card p-5">
           <h3 className="text-white font-semibold text-sm mb-4">Top Pages</h3>
           {topPages.length === 0 ? (
-            <p className="text-slate-600 text-sm">No data yet</p>
+            <p className="text-ink-600 text-sm">No data yet</p>
           ) : (
             <div className="space-y-2">
               {topPages.slice(0, 6).map(p => (
                 <div key={p.page_path} className="flex items-center justify-between text-sm">
-                  <span className="text-slate-300 truncate max-w-[120px]">{p.page_path}</span>
+                  <span className="text-ink-300 truncate max-w-[120px]">{p.page_path}</span>
                   <span className="badge-blue">{p.views}</span>
                 </div>
               ))}
@@ -184,12 +184,12 @@ export default function Dashboard() {
         <div className="card p-5">
           <h3 className="text-white font-semibold text-sm mb-4">Traffic Sources</h3>
           {sources.length === 0 ? (
-            <p className="text-slate-600 text-sm">No data yet</p>
+            <p className="text-ink-600 text-sm">No data yet</p>
           ) : (
             <div className="space-y-2">
               {sources.slice(0, 6).map(s => (
                 <div key={s.traffic_source} className="flex items-center justify-between text-sm">
-                  <span className="text-slate-300 capitalize">{s.traffic_source}</span>
+                  <span className="text-ink-300 capitalize">{s.traffic_source}</span>
                   <span className="badge-green">{s.count}</span>
                 </div>
               ))}
@@ -204,17 +204,17 @@ export default function Dashboard() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-white font-semibold text-sm">Recent Leads</h3>
-            <Link to="/admin/leads" className="text-blue-400 text-xs hover:text-blue-300">View all →</Link>
+            <Link to="/admin/leads" className="text-brand-400 text-xs hover:text-brand-300">View all →</Link>
           </div>
           {recentLeads.length === 0 ? (
-            <p className="text-slate-600 text-sm">No leads yet</p>
+            <p className="text-ink-600 text-sm">No leads yet</p>
           ) : (
             <div className="space-y-3">
               {recentLeads.map(lead => (
                 <div key={lead.id} className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-white text-sm font-medium truncate">{lead.name}</p>
-                    <p className="text-slate-500 text-xs truncate">{lead.email} · {lead.reason}</p>
+                    <p className="text-ink-500 text-xs truncate">{lead.email} · {lead.reason}</p>
                   </div>
                   <span className={`${statusColors[lead.status]} text-xs shrink-0`}>{lead.status}</span>
                 </div>
@@ -227,17 +227,17 @@ export default function Dashboard() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-white font-semibold text-sm">Recent Messages</h3>
-            <Link to="/admin/messages" className="text-blue-400 text-xs hover:text-blue-300">View all →</Link>
+            <Link to="/admin/messages" className="text-brand-400 text-xs hover:text-brand-300">View all →</Link>
           </div>
           {recentMsgs.length === 0 ? (
-            <p className="text-slate-600 text-sm">No messages yet</p>
+            <p className="text-ink-600 text-sm">No messages yet</p>
           ) : (
             <div className="space-y-3">
               {recentMsgs.map(msg => (
                 <div key={msg.id} className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-white text-sm font-medium truncate">{msg.name}</p>
-                    <p className="text-slate-500 text-xs truncate">{msg.subject || msg.message?.substring(0, 40)}</p>
+                    <p className="text-ink-500 text-xs truncate">{msg.subject || msg.message?.substring(0, 40)}</p>
                   </div>
                   <span className={`${msg.is_read ? 'badge-gray' : 'badge-blue'} text-xs shrink-0`}>
                     {msg.is_read ? 'read' : 'new'}

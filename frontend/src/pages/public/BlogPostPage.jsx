@@ -17,8 +17,8 @@ export default function BlogPostPage() {
     blogsApi.getBySlug(slug).then(r => setPost(r.data)).catch(() => {}).finally(() => setLoading(false))
   }, [slug])
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>
-  if (!post) return <div className="min-h-screen flex items-center justify-center text-slate-400">Post not found. <Link to="/blog" className="text-blue-400 ml-2">Back to Blog</Link></div>
+  if (loading) return <div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>
+  if (!post) return <div className="min-h-screen flex items-center justify-center text-ink-400">Post not found. <Link to="/blog" className="text-brand-400 ml-2">Back to Blog</Link></div>
 
   return (
     <>
@@ -35,20 +35,20 @@ export default function BlogPostPage() {
               {(post.tags || []).map(t => <span key={t} className="badge-blue">{t}</span>)}
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">{post.title}</h1>
-            <div className="flex items-center gap-4 text-slate-500 text-sm mb-8 pb-8 border-b border-slate-700">
+            <div className="flex items-center gap-4 text-ink-500 text-sm mb-8 pb-8 border-b border-ink-700">
               <span>{new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
               <span>·</span>
               <span>{post.views} views</span>
             </div>
 
             {post.thumbnail && (
-              <div className="w-full h-64 md:h-96 rounded-2xl overflow-hidden mb-8 bg-slate-800">
+              <div className="w-full h-64 md:h-96 rounded-2xl overflow-hidden mb-8 bg-ink-800">
                 <img src={fileUrl(post.thumbnail)} alt={post.title} className="w-full h-full object-cover" />
               </div>
             )}
 
             <div
-              className="prose prose-invert prose-slate max-w-none text-slate-300 leading-relaxed"
+              className="prose prose-invert prose-slate max-w-none text-ink-300 leading-relaxed"
               dangerouslySetInnerHTML={safeHtml(post.content)}
             />
           </motion.article>
