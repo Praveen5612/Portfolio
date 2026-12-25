@@ -70,6 +70,17 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 - Failed background reads on public pages no longer show "Network Error" toasts to visitors.
 - Added a favicon.
 
+### 2026-12-25: Lighter and cleaner
+- Removed libraries: `@tsparticles/*` (hero particles), `locomotive-scroll` (CSS smooth scroll is enough), `react-type-animation` (subtitle now static and never cut off). Main bundle 730 KB → 583 KB (gzip 233 → 189 KB).
+- Hero background: soft glow + faint CSS grid, no animation libraries.
+- Lead popup removed (it was a third contact form); Admin → Settings "Leads" tab removed with it. Leads already collected stay in Admin → Leads.
+- CTA banner: dark card, copy matching the profile, LinkedIn taken from social links (no hard-coded URL).
+- Resume header and footer tagline come from settings (were hard-coded / generic).
+- Contact page: LinkedIn and GitHub buttons.
+- Services: every icon name in the data now has an icon (4 of 6 showed the same fallback).
+- Home sections spaced tighter: page height 3,650 px → 3,500 px.
+- Deleted unused `LeadPopup`, `AnimatedBackground`, `AnimatedButton`.
+
 ### 2026-12-25: Slimmer pages, no duplicate sections
 - Home: Hero (with hackathon badge) → Experience (short) → Featured Projects → Skills → CTA. Page height 5,300 px → 3,650 px.
 - About: intro → stats → full experience timeline → What I Do (services).
@@ -127,7 +138,7 @@ Verified (2026-12-23):
 | Rate limits are per serverless instance | Login and form limits are weaker in production than locally. |
 | JWT stored in `localStorage` | An XSS bug would expose the admin token; mitigated by sanitization and validation. |
 | Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
-| Main JS bundle ~680 KB | Slower first load on mobile. |
+| Main JS bundle ~583 KB | React, router, the animation library and icon sets load together; public pages could be split further. |
 | Overlapping columns | `blogs.status` vs `is_published`, `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
 | Snapshot can go stale | First-time visitors see the content from the last `npm run snapshot` for a moment, until the API answers. Re-run it after big content changes. |
 | Blog routes disabled in the frontend | Blog admin exists but public blog pages are not routed. |

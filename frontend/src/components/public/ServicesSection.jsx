@@ -1,7 +1,7 @@
 import { usePublicData } from '../../hooks/usePublicData.js'
 import snapshot from '../../data/snapshot.json'
 import { motion } from 'motion/react'
-import { FiCode, FiServer, FiCloud, FiCpu, FiCheckCircle } from 'react-icons/fi'
+import { FiCode, FiServer, FiCloud, FiCpu, FiCheckCircle, FiLayout, FiBarChart2, FiLock, FiDatabase } from 'react-icons/fi'
 import { servicesApi } from '../../services/services.api.js'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
 import TiltCard from '../animations/TiltCard.jsx'
@@ -10,7 +10,11 @@ const iconMap = {
   code: FiCode,
   server: FiServer,
   cloud: FiCloud,
-  cpu: FiCpu
+  cpu: FiCpu,
+  layout: FiLayout,
+  chart: FiBarChart2,
+  lock: FiLock,
+  database: FiDatabase,
 }
 
 export default function ServicesSection() {

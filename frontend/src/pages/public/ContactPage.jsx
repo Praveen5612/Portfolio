@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
+import { FiLinkedin, FiGithub, FiExternalLink } from 'react-icons/fi'
 import toast from 'react-hot-toast'
 import { contactApi } from '../../services/contact.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
 import { getVisitorId } from '../../utils/analytics.js'
 
 export default function ContactPage() {
-  const { settings } = useSettings()
+  const { settings, socialLinks } = useSettings()
+  const profiles = socialLinks.filter((l) => /^https?:/.test(l.url))
+  const profileIcons = { linkedin: FiLinkedin, github: FiGithub }
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
@@ -85,12 +88,22 @@ export default function ContactPage() {
                 </div>
               )}
 
-              <div className="card p-5 mt-8">
-                <p className="text-ink-400 text-sm leading-relaxed">
-                  I typically respond within <span className="text-brand-400 font-semibold">24 hours</span>. 
-                  For urgent matters, please reach out via phone or LinkedIn.
-                </p>
-              </div>
+              {profiles.length > 0 && (
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {profiles.map((link) => {
+                    const Icon = profileIcons[link.icon?.toLowerCase()] || FiExternalLink
+                    return (
+                      <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="btn-secondary px-4 py-2 text-sm">
+                        <Icon className="w-4 h-4 text-brand-400" /> {link.platform}
+                      </a>
+                    )
+                  })}
+                </div>
+              )}
+
+              <p className="text-ink-500 text-sm">
+                I usually reply within <span className="text-brand-400 font-semibold">24 hours</span>.
+              </p>
             </motion.div>
 
             {/* Contact Form */}

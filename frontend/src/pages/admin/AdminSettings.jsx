@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { settingsApi } from '../../services/settings.api.js'
 
-const TAB_GROUPS = ['general', 'home', 'about', 'contact', 'seo', 'email', 'leads', 'analytics']
+const TAB_GROUPS = ['general', 'home', 'about', 'contact', 'seo', 'email', 'analytics']
 
 // Defined OUTSIDE the parent component so React doesn't treat it as a new
 // component type on every render (which would cause inputs to lose focus)
@@ -158,15 +158,6 @@ export default function AdminSettings() {
           </div>
         )}
 
-        {activeTab === 'leads' && (
-          <div className="space-y-5">
-            <div>
-              <label className="label">Lead Popup Delay (ms)</label>
-              <input className="input" type="number" value={settings.lead_popup_delay || '25000'} onChange={setVal('lead_popup_delay')} />
-              <p className="text-ink-500 text-xs mt-1">Default: 25000 (25 seconds). Set to 0 to disable.</p>
-            </div>
-          </div>
-        )}
 
         {activeTab === 'analytics' && (
           <div className="space-y-5">

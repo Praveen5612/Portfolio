@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react'
 import { Outlet, Link, useLocation } from 'react-router'
 import { motion, AnimatePresence } from 'motion/react'
 import { useSettings } from '../../context/SettingsContext.jsx'
-import LeadPopup from './LeadPopup.jsx'
-import LocomotiveScroll from 'locomotive-scroll'
 import { startTracking, trackPage } from '../../utils/analytics.js'
 
 const navLinks = [
@@ -21,11 +19,9 @@ export default function PublicLayout() {
   const { settings, socialLinks } = useSettings()
   const location = useLocation()
 
-  // Public site only: visitor analytics and smooth scrolling (never on admin pages).
+  // Public site only: visitor analytics (never on admin pages). Smooth scrolling is CSS (index.css).
   useEffect(() => {
     startTracking()
-    const scroll = new LocomotiveScroll()
-    return () => scroll.destroy()
   }, [])
 
   useEffect(() => {
@@ -140,7 +136,7 @@ export default function PublicLayout() {
                 {settings.site_name}
               </Link>
               <p className="text-ink-500 text-sm max-w-sm">
-                Crafting exceptional digital experiences with modern web technologies.
+                {settings.hero_subtitle}
               </p>
             </div>
             
@@ -166,8 +162,6 @@ export default function PublicLayout() {
         </div>
       </footer>
 
-      {/* Lead Popup */}
-      <LeadPopup delay={parseInt(settings.lead_popup_delay) || 25000} />
     </div>
   )
 }

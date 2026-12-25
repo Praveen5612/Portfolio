@@ -51,8 +51,8 @@ export default function ResumePage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12 border-b border-ink-800 pb-8">
             <div>
               <span className="text-brand-400 font-semibold text-xs tracking-widest uppercase mb-1 block">Curriculum Vitae</span>
-              <h1 className="section-title text-4xl font-display font-extrabold mb-2 text-white">G Praveen Kumar Reddy</h1>
-              <p className="text-ink-400 text-sm">Software Developer | Python, AI/ML, Generative AI & Full-Stack Backend</p>
+              <h1 className="section-title text-4xl font-display font-extrabold mb-2 text-white">{settings.site_name}</h1>
+              <p className="text-ink-400 text-sm">{settings.hero_subtitle}</p>
             </div>
             {resume && (
               <div className="flex gap-3 shrink-0">

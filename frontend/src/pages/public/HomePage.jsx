@@ -16,8 +16,6 @@ import { trackProjectClick } from '../../utils/analytics.js'
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
 import TiltCard from '../../components/animations/TiltCard.jsx'
 import Hero3D from '../../components/animations/Hero3D.jsx'
-import AnimatedBackground from '../../components/animations/AnimatedBackground.jsx'
-import { TypeAnimation } from 'react-type-animation'
 
 import CtaBanner from '../../components/public/CtaBanner.jsx'
 import { fileUrl } from '../../utils/fileUrl.js'
@@ -52,14 +50,9 @@ export default function HomePage() {
       {/* Hero */}
       <section className="min-h-screen flex items-center relative overflow-hidden bg-ink-950">
 
-        {/* 3D and Particle Backgrounds injected into Hero */}
+        {/* Soft glow + faint grid (pure CSS, no animation libraries) */}
         <Hero3D />
-        <AnimatedBackground />
-
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl animate-float" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
-        </div>
+        <div className="absolute inset-0 pointer-events-none opacity-[0.07] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
         <div className="container-custom relative z-10 py-20">
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0} className="flex flex-wrap gap-3 mb-6">
@@ -75,21 +68,9 @@ export default function HomePage() {
 
           <motion.div
             variants={fadeUp} initial="hidden" animate="show" custom={2}
-            className="text-xl md:text-3xl text-brand-400 mb-8 mt-2 max-w-2xl font-light min-h-12"
+            className="text-xl md:text-2xl text-brand-400 mb-8 mt-2 max-w-3xl font-light"
           >
-            <TypeAnimation
-              sequence={[
-                settings.hero_subtitle,
-                2000,
-                'UI/UX Enthusiast',
-                2000,
-                'Creative Problem Solver',
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-            />
+            {settings.hero_subtitle}
           </motion.div>
 
           <motion.p
@@ -144,7 +125,7 @@ export default function HomePage() {
 
       {/* Experience (short; the full timeline is on About) */}
       {experience.length > 0 && (
-        <section className="py-24">
+        <section className="py-16 md:py-20">
           <div className="container-custom">
             <ScrollReveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -186,7 +167,7 @@ export default function HomePage() {
 
       {/* Featured Projects */}
       {projects.length > 0 && (
-        <section className="py-24 bg-ink-900/30 border-y border-ink-800/50">
+        <section className="py-16 md:py-20 bg-ink-900/30 border-y border-ink-800/50">
           <div className="container-custom">
             <ScrollReveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -253,7 +234,7 @@ export default function HomePage() {
 
       {/* Skills */}
       {Object.keys(grouped).length > 0 && (
-        <section className="py-24">
+        <section className="py-16 md:py-20">
           <div className="container-custom">
             <ScrollReveal>
               <h2 className="section-title">Skills</h2>

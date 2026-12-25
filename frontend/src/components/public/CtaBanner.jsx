@@ -1,45 +1,39 @@
 import { Link } from 'react-router'
-import { motion } from 'motion/react'
 import { ArrowRightIcon, EnvelopeIcon } from '@heroicons/react/24/outline'
-import { FiLinkedin, FiGithub } from 'react-icons/fi'
+import { FiLinkedin } from 'react-icons/fi'
 import ScrollReveal from '../animations/ScrollReveal.jsx'
+import { useSettings } from '../../context/SettingsContext.jsx'
 
 export default function CtaBanner() {
+  const { socialLinks } = useSettings()
+  const linkedin = socialLinks.find((l) => l.icon?.toLowerCase() === 'linkedin')
+
   return (
-    <section className="py-20 bg-ink-950 relative overflow-hidden">
-      <div className="container-custom relative z-10">
+    <section className="py-20">
+      <div className="container-custom">
         <ScrollReveal>
-          <div className="relative rounded-3xl bg-linear-to-r from-brand-900/60 via-brand-900/60 to-brand-900/60 border border-brand-500/30 p-10 md:p-16 text-center shadow-2xl overflow-hidden backdrop-blur-2xl">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/20 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-500/20 rounded-full blur-[100px] pointer-events-none" />
+          <div className="relative rounded-3xl bg-ink-900 border border-brand-500/30 p-10 md:p-14 text-center overflow-hidden">
+            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[480px] h-48 bg-brand-500/15 rounded-full blur-[90px] pointer-events-none" />
 
-            <span className="text-brand-400 font-bold text-xs tracking-widest uppercase mb-4 block">
-              Let's Collaborate
+            <span className="relative text-brand-400 font-bold text-xs tracking-widest uppercase mb-4 block">
+              Open to work
             </span>
-
-            <h2 className="text-3xl md:text-5xl font-display font-extrabold text-white mb-6 leading-tight max-w-3xl mx-auto">
-              Ready to build something <span className="gradient-text">extraordinary together?</span>
+            <h2 className="relative text-3xl md:text-5xl font-display font-extrabold text-white mb-5 leading-tight max-w-3xl mx-auto">
+              Let's build your next <span className="gradient-text">product</span>
             </h2>
-
-            <p className="text-ink-300 text-base md:text-lg max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-              Whether you are looking to hire a full-time software developer, architect custom web systems, or build AI-driven applications — let's connect!
+            <p className="relative text-ink-400 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+              Hiring a full-stack or backend developer, or need APIs, dashboards and deployments done right? Let's talk.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-brand-600 hover:bg-brand-500 text-ink-950 font-bold rounded-2xl flex items-center gap-2 transition-all shadow-[0_0_25px_rgba(198,244,50,0.5)] text-base"
-              >
-                <EnvelopeIcon className="w-5 h-5" /> Start Conversation <ArrowRightIcon className="w-5 h-5" />
+            <div className="relative flex flex-wrap items-center justify-center gap-4">
+              <Link to="/contact" className="btn-primary px-8 py-4">
+                <EnvelopeIcon className="w-5 h-5" /> Start a conversation <ArrowRightIcon className="w-5 h-5" />
               </Link>
-              <a
-                href="https://www.linkedin.com/in/praveen-reddy-gollapalli-6372a8299/"
-                target="_blank"
-                rel="noreferrer"
-                className="px-7 py-4 bg-ink-900/90 hover:bg-ink-800 text-white font-bold rounded-2xl flex items-center gap-2 transition-all border border-ink-700 text-base"
-              >
-                <FiLinkedin className="w-5 h-5 text-brand-400" /> LinkedIn Profile
-              </a>
+              {linkedin && (
+                <a href={linkedin.url} target="_blank" rel="noreferrer" className="btn-secondary px-7 py-4">
+                  <FiLinkedin className="w-5 h-5 text-brand-400" /> LinkedIn
+                </a>
+              )}
             </div>
           </div>
         </ScrollReveal>
