@@ -21,10 +21,6 @@ class DashboardService {
     return await dashboardModel.getTopPages();
   }
 
-  async getRecentLeads() {
-    return await dashboardModel.getRecentLeads();
-  }
-
   async getRecentMessages() {
     return await dashboardModel.getRecentMessages();
   }

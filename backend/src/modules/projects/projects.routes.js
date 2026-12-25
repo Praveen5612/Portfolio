@@ -27,7 +27,6 @@ router.get('/:id', getProject);
 // Admin writes
 router.post('/', authenticate, uploadImages, validateRequest(projectSchema), createProject);
 router.put('/:id', authenticate, uploadImages, validateRequest(projectSchema), updateProject);
-router.put('/:id/publish', authenticate, validateRequest(publishSchema), publishProject);
 router.patch('/:id/status', authenticate, validateRequest(publishSchema), publishProject);
 router.delete('/:id', authenticate, deleteProject);
 

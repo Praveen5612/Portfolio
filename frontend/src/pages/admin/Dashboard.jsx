@@ -8,7 +8,7 @@ import {
 } from 'chart.js'
 import {
   UsersIcon, EnvelopeIcon, ArrowDownTrayIcon, CursorArrowRaysIcon,
-  UserGroupIcon, ClockIcon, GlobeAltIcon, DevicePhoneMobileIcon
+  UserGroupIcon, ClockIcon, GlobeAltIcon
 } from '@heroicons/react/24/outline'
 import { dashboardApi } from '../../services/dashboard.api.js'
 
@@ -33,20 +33,18 @@ export default function Dashboard() {
   const [countries, setCountries] = useState([])
   const [devices, setDevices] = useState([])
   const [topPages, setTopPages] = useState([])
-  const [recentLeads, setRecentLeads] = useState([])
   const [recentMsgs, setRecentMsgs] = useState([])
   const [sources, setSources] = useState([])
 
   useEffect(() => {
     const load = async () => {
       try {
-        const [s, ch, co, dv, tp, rl, rm, sr] = await Promise.all([
+        const [s, ch, co, dv, tp, rm, sr] = await Promise.all([
           dashboardApi.getStats(),
           dashboardApi.getVisitorsChart(),
           dashboardApi.getCountries(),
           dashboardApi.getDevices(),
           dashboardApi.getTopPages(),
-          dashboardApi.getRecentLeads(),
           dashboardApi.getRecentMessages(),
           dashboardApi.getTrafficSources(),
         ])
@@ -55,7 +53,6 @@ export default function Dashboard() {
         setCountries(co.data)
         setDevices(dv.data)
         setTopPages(tp.data)
-        setRecentLeads(rl.data)
         setRecentMsgs(rm.data)
         setSources(sr.data)
       } catch {}
@@ -95,8 +92,6 @@ export default function Dashboard() {
     }
   }
 
-  const statusColors = { new: 'badge-red', contacted: 'badge-yellow', replied: 'badge-green', closed: 'badge-gray' }
-
   return (
     <div className="space-y-6">
       <div>
@@ -108,7 +103,6 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard label="Total Visitors" value={stats?.visitors} icon={UsersIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
         <StatCard label="Unique Visitors" value={stats?.uniqueVisitors} icon={UserGroupIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
-        <StatCard label="Total Leads" value={stats?.totalLeads} icon={CursorArrowRaysIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" sub={`${stats?.newLeads || 0} new`} />
         <StatCard label="Messages" value={stats?.totalMessages} icon={EnvelopeIcon} color="bg-orange-500/20 text-orange-400 border border-orange-500/20" sub={`${stats?.unreadMessages || 0} unread`} />
         <StatCard label="Resume Downloads" value={stats?.resumeDownloads} icon={ArrowDownTrayIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
         <StatCard label="Project Clicks" value={stats?.projectClicks} icon={CursorArrowRaysIcon} color="bg-brand-500/20 text-brand-400 border border-brand-500/20" />
@@ -199,30 +193,7 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Activity */}
-      <div className="grid lg:grid-cols-2 gap-6">
-        {/* Recent Leads */}
-        <div className="card p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-white font-semibold text-sm">Recent Leads</h3>
-            <Link to="/admin/leads" className="text-brand-400 text-xs hover:text-brand-300">View all →</Link>
-          </div>
-          {recentLeads.length === 0 ? (
-            <p className="text-ink-600 text-sm">No leads yet</p>
-          ) : (
-            <div className="space-y-3">
-              {recentLeads.map(lead => (
-                <div key={lead.id} className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{lead.name}</p>
-                    <p className="text-ink-500 text-xs truncate">{lead.email} · {lead.reason}</p>
-                  </div>
-                  <span className={`${statusColors[lead.status]} text-xs shrink-0`}>{lead.status}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
+      <div className="grid gap-6">
         {/* Recent Messages */}
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">

@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'motion/react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import {
   HomeIcon, FolderIcon, UserIcon, BriefcaseIcon, EnvelopeIcon,
-  UsersIcon, ChartBarIcon, Cog6ToothIcon, DocumentTextIcon,
+  ChartBarIcon, Cog6ToothIcon, DocumentTextIcon,
   ArrowRightOnRectangleIcon, Bars3Icon, XMarkIcon, SparklesIcon,
-  BookOpenIcon, ArrowDownTrayIcon
+  ArrowDownTrayIcon
 } from '@heroicons/react/24/outline'
 import { fileUrl } from '../../utils/fileUrl.js'
 
@@ -15,10 +15,8 @@ const navItems = [
   { path: '/admin/projects', label: 'Projects', icon: FolderIcon },
   { path: '/admin/skills', label: 'Skills', icon: SparklesIcon },
   { path: '/admin/experience', label: 'Experience', icon: BriefcaseIcon },
-  { path: '/admin/leads', label: 'Leads', icon: UsersIcon },
   { path: '/admin/messages', label: 'Messages', icon: EnvelopeIcon },
   { path: '/admin/visitors', label: 'Visitors', icon: ChartBarIcon },
-  // { path: '/admin/blog', label: 'Blog', icon: BookOpenIcon },
   { path: '/admin/resume', label: 'Resume', icon: ArrowDownTrayIcon },
   { path: '/admin/settings', label: 'Settings', icon: Cog6ToothIcon },
   { path: '/admin/profile', label: 'Profile', icon: UserIcon },

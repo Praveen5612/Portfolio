@@ -10,7 +10,7 @@ import { env } from '../config/env.js';
 import logger from '../core/logger.js';
 import { ROLES } from '../core/constants.js';
 import { hashPassword } from '../utils/hash.js';
-import { schemas, COLUMNS, INDEXES, FOREIGN_KEYS } from './schema.js';
+import { schemas, COLUMNS, INDEXES, FOREIGN_KEYS, RETIRED_TABLES } from './schema.js';
 
 const q = (sql, params) => pool.query(sql, params).then(([rows]) => rows);
 
@@ -76,6 +76,20 @@ const createForeignKeys = async () => {
   logger.info(`Foreign keys: ${added} added, ${FOREIGN_KEYS.length - added} already present`);
 };
 
+const dropRetiredTables = async () => {
+  for (const table of RETIRED_TABLES) {
+    const [{ exists }] = await q('SELECT to_regclass(?) IS NOT NULL AS exists', [`public.${table}`]);
+    if (!exists) continue;
+    const [{ total }] = await q(`SELECT COUNT(*) AS total FROM ${table}`);
+    if (total > 0) {
+      logger.warn(`Kept retired table ${table}: it still has ${total} row(s).`);
+      continue;
+    }
+    await q(`DROP TABLE ${table}`);
+    logger.info(`Dropped retired table ${table} (empty)`);
+  }
+};
+
 const ensureAdmin = async () => {
   const [{ total }] = await q('SELECT COUNT(*) AS total FROM admins');
   if (total > 0) return;
@@ -98,6 +112,7 @@ try {
   await updatedAtTriggers();
   await createIndexes();
   await createForeignKeys();
+  await dropRetiredTables();
   await ensureAdmin();
   logger.info('Database is up to date.');
 } catch (err) {

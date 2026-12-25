@@ -62,16 +62,8 @@
   @apply inline-flex items-center gap-2 px-6 py-3 border border-ink-600 hover:border-ink-400 text-ink-300 hover:text-white font-semibold rounded-xl transition-all duration-200 hover:-translate-y-0.5;
 }
 
-@utility btn-ghost {
-  @apply inline-flex items-center gap-2 px-4 py-2 text-ink-400 hover:text-white hover:bg-ink-800 rounded-lg transition-all duration-200;
-}
-
 @utility card {
   @apply bg-ink-800/50 border border-ink-700/50 rounded-2xl backdrop-blur-xs;
-}
-
-@utility card-hover {
-  @apply card hover:border-ink-600 hover:bg-ink-800/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20;
 }
 
 @utility input {
@@ -152,15 +144,6 @@
 @utility tech-tag {
   /* Code / tech tag */
   @apply inline-flex items-center px-3 py-1 rounded-lg bg-ink-700/50 text-ink-300 text-sm font-mono border border-ink-600/50;
-}
-
-@utility no-scrollbar {
-  /* Scrollbar hide */
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 @layer base {

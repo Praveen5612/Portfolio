@@ -5,7 +5,6 @@ import {
   getCountries,
   getDevices,
   getTopPages,
-  getRecentLeads,
   getRecentMessages,
   getTrafficSources
 } from './dashboard.controller.js';
@@ -22,7 +21,6 @@ router.get('/visitors-chart', getVisitorsChart);
 router.get('/countries', getCountries);
 router.get('/devices', getDevices);
 router.get('/top-pages', getTopPages);
-router.get('/recent-leads', getRecentLeads);
 router.get('/recent-messages', getRecentMessages);
 router.get('/traffic-sources', getTrafficSources);
 

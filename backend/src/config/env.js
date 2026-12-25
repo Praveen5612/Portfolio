@@ -3,7 +3,7 @@ import path from 'node:path';
 import joi from 'joi';
 
 // Backend root (…/backend), independent of the process working directory.
-export const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
+const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
 
 // Load backend/.env for local development. On Vercel the variables are injected directly.
 const envFile = path.join(ROOT_DIR, '.env');

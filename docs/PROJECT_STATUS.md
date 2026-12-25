@@ -13,11 +13,11 @@ _Last updated: 2026-12-25_
 | Area | State |
 |---|---|
 | Live site | https://portfolio-seven-rouge-vu8wm48kad.vercel.app (deploys on every push to `main`) |
-| Frontend | React 19, React Router 8, Vite 8, Tailwind CSS 4, Motion. Admin pages lazy-loaded. Main bundle 571 KB (186 KB gzip). |
+| Frontend | React 19, React Router 8, Vite 8, Tailwind CSS 4, Motion. Admin pages lazy-loaded. Main bundle 569 KB (186 KB gzip). |
 | Design | Three colors: ink `#0B0B0C`, white `#FFFFFF`, lime `#C6F432`, defined once as `ink-*` / `brand-*` in `frontend/src/styles/index.css`. |
 | Pages | **Home**: hero → experience (short) → featured projects → skills → CTA. **About**: intro + resume PDF → stats → experience timeline → education, achievements, certifications → services. **Projects**: text-only cards → **project detail page** (`/projects/:slug`) with overview, features, stack and live/GitHub links. **Contact**. `/resume` redirects to About. No section is repeated across pages. |
 | Backend | Node.js 24, Express 5 (ES modules), Joi validation, JWT auth, Winston logging. |
-| Database | PostgreSQL (Aiven), 23 tables, 7 foreign keys, 21 indexes, `updated_at` triggers. TLS with CA verification. |
+| Database | PostgreSQL (Aiven), 20 tables, 5 foreign keys, 17 indexes, `updated_at` triggers. TLS with CA verification. |
 | Uploads | Cloudinary (`portfolio/` folder). Local `backend/uploads/` only when `CLOUDINARY_*` is not set. Resume PDFs served through signed links. |
 | Hosting | One Vercel project: static frontend + Express API as a serverless function (`vercel.json`, `api/index.js`). |
 | Content | Loaded from the 2026 resume with `npm run db:seed`; built-in snapshot (`npm run snapshot`) for instant first paint. |
@@ -47,12 +47,23 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 2. **Resume PDF**: Admin → Resume → Upload. The Download / View PDF buttons on About appear once one is uploaded.
 3. **Cloudinary on Vercel**: make sure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` are set, then check `/api/test-storage`.
 4. **Refresh the snapshot** after content changes: `cd frontend && npm run snapshot`, commit, push.
+5. **Drop the retired tables**: run `cd backend && npm run db:migrate` once against Aiven. It drops `blogs`, `leads` and `lead_notes` (all empty); a table that still holds rows is kept with a warning.
 
 ---
 
 ## Change log
 
 Newest first.
+
+### 2026-12-25: Removed unused features and files
+- **Blog removed** everywhere: admin page, public pages (they were never routed), API module, `blogs` table, `blogs/` upload folder.
+- **Leads removed** everywhere: admin page, nav link, dashboard "Total Leads" card and "Recent Leads" panel, API module, `leads` and `lead_notes` tables. Nothing created leads since the popup was removed; the Contact form → Messages is the one inbox.
+- `db:migrate` drops retired tables only while they are empty (otherwise it warns and keeps them). Schema: 20 tables, 5 foreign keys, 17 indexes.
+- Removed duplicate and dead API routes: `/api/admin/*` (same as `/api/auth/profile|password|login-logs`), `/api/upload/misc`, `PUT /api/projects/:id/publish` (the admin uses `PATCH /:id/status`), `/api/dashboard/recent-leads`; unused role middleware and model/service helpers.
+- Frontend: removed ~25 unused API client functions (some called routes that never existed), an unused axios client copy, unused CSS utilities (`btn-ghost`, `card-hover`, `no-scrollbar`), the old `frontend/vercel.json`, and `.gitkeep` placeholders (upload folders are created on demand).
+- **Fixed**: Admin → Visitors → clicking a visitor now opens its details (it called a function that didn't exist).
+- **Fixed**: Admin → Settings → About now edits the text the About page actually shows (`about_long`).
+- Admin → Settings: removed fields the site never used (Tagline, Resume URL, Meta Keywords, OG Image URL) and the Analytics tab (Google Analytics ID was never loaded).
 
 ### 2026-12-25: Project detail pages, Resume merged into About
 - Projects: cards are text only (role, title, summary, top tech, duration), no images and no external links; hover changes colors only (3D tilt removed everywhere, `TiltCard` deleted). The whole card opens `/projects/:slug`.
@@ -171,10 +182,9 @@ Bugs:
 | JWT stored in `localStorage` | An XSS bug would expose the admin token; mitigated by sanitization and validation. |
 | Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
 | Main JS bundle 571 KB | React, router, the animation library and icon sets load together; public pages could be split further. |
-| Overlapping columns | `blogs.status` vs `is_published`, `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
+| Overlapping columns | `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
 | Snapshot can go stale | First-time visitors see the content from the last `npm run snapshot` for a moment, until the API answers. |
-| Blog routes disabled in the frontend | Blog admin exists but public blog pages are not routed. |
-| Leads and Messages are separate admin pages | No public page creates leads since the popup was removed (only the API can); Messages come from the Contact form. The two inboxes could be merged. |
+| Services have no admin page | The About page's services come from the database (seeded); edit them with `db:seed` or SQL until an admin page exists. |
 
 ---
 
@@ -196,15 +206,14 @@ Ordered by priority. Move items to the change log when done.
 
 ### Priority 3: product and quality
 9. **SEO**: sitemap.xml, robots.txt, an Open Graph share image (site and per project).
-10. **Merge Leads and Messages** into one admin inbox; decide whether to keep the leads API.
-11. **Enable or remove the blog** (public routes, list and post pages, sitemap) — today only the admin side exists.
-12. **Simplify overlapping columns** (single publish/status field per table) with a migration.
-13. **Performance**: split the public bundle further (icons, motion on demand), serve Cloudinary images resized (`f_auto,q_auto,w_…`), regenerate the snapshot at build time.
-14. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
-15. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.
-16. **TypeScript** migration, module by module, starting with the backend.
+10. **Services admin page** (the API already supports create/update/delete).
+11. **Simplify overlapping columns** (single publish/status field per table) with a migration.
+12. **Performance**: split the public bundle further (icons, motion on demand), serve Cloudinary images resized (`f_auto,q_auto,w_…`), regenerate the snapshot at build time.
+13. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
+14. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.
+15. **TypeScript** migration, module by module, starting with the backend.
 
-Done: ~~Cloud storage for uploads~~ (Cloudinary, 2026-12-25) · ~~Remove particles / locomotive-scroll~~ (2026-12-25).
+Done: ~~Cloud storage for uploads~~ (Cloudinary, 2026-12-25) · ~~Remove particles / locomotive-scroll~~ (2026-12-25) · ~~Merge Leads and Messages / enable or remove the blog~~ (both removed, 2026-12-25).
 
 ---
 

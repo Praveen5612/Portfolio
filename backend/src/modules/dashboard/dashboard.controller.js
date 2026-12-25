@@ -26,11 +26,6 @@ export const getTopPages = async (req, res) => {
   return successResponse(res, 200, 'Top pages retrieved', data);
 };
 
-export const getRecentLeads = async (req, res) => {
-  const data = await dashboardService.getRecentLeads();
-  return successResponse(res, 200, 'Recent leads retrieved', data);
-};
-
 export const getRecentMessages = async (req, res) => {
   const data = await dashboardService.getRecentMessages();
   return successResponse(res, 200, 'Recent messages retrieved', data);

@@ -17,7 +17,3 @@ export const uploadProfileAvatar = async (req, res) => {
   return successResponse(res, 200, 'Avatar updated', { path });
 };
 
-export const uploadGenericFile = async (req, res) => {
-  if (!req.file) throw ApiError.badRequest('No file uploaded');
-  return successResponse(res, 201, 'File uploaded', { path: publicUploadPath(UPLOAD_FOLDERS.MISC, req.file) });
-};

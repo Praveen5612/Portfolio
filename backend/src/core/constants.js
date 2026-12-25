@@ -13,8 +13,6 @@ export const PAGINATION = Object.freeze({
 /** Sub-folders of the upload directory, also used in public /uploads/<folder>/ URLs. */
 export const UPLOAD_FOLDERS = Object.freeze({
   PROJECTS: 'projects',
-  BLOGS: 'blogs',
   RESUMES: 'resumes',
   PROFILE: 'profile',
-  MISC: 'misc',
 });

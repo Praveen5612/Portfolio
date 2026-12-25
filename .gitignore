@@ -13,15 +13,8 @@ build/
 logs/
 .DS_Store
 
-# Uploaded files (keep folder placeholders)
-backend/uploads/projects/*
-backend/uploads/resumes/*
-backend/uploads/profile/*
-backend/uploads/blogs/*
-!backend/uploads/projects/.gitkeep
-!backend/uploads/resumes/.gitkeep
-!backend/uploads/profile/.gitkeep
-!backend/uploads/blogs/.gitkeep
+# Uploaded files (local disk storage when Cloudinary is not configured)
+backend/uploads/
 
 # Database CA certificates (kept local; on Vercel paste it into DB_SSL_CA)
 backend/certs/

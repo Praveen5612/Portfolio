@@ -11,11 +11,6 @@ class ServicesModel {
     return rows;
   }
 
-  async getServiceById(id) {
-    const [rows] = await pool.execute('SELECT * FROM services WHERE id = ?', [id]);
-    return rows[0] || null;
-  }
-
   async createService(data) {
     const [res] = await pool.execute(
       'INSERT INTO services (title, description, icon, tags, sort_order, is_active) VALUES (?,?,?,?,?,?)',

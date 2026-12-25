@@ -7,9 +7,7 @@ export const experienceApi = {
     const url = `${baseUrl}${buildPaginationQuery(params)}`;
     return api.get(url);
   },
-  getById: (id) => api.get(`/experience/${id}`),
   create: (data) => api.post(`/experience`, data),
   update: (id, data) => api.put(`/experience/${id}`, data),
-  updateStatus: (id, isPublished) => api.patch(`/experience/${id}/status`, { is_published: isPublished }),
   delete: (id) => api.delete(`/experience/${id}`)
 };

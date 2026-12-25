@@ -4,8 +4,6 @@ class DashboardModel {
   async getShortStats() {
     const [visitors] = await pool.execute('SELECT COUNT(*) as total FROM visitors');
     const [uniqueVisitors] = await pool.execute('SELECT COUNT(DISTINCT visitor_id) as total FROM visitor_sessions');
-    const [totalLeads] = await pool.execute('SELECT COUNT(*) as total FROM leads');
-    const [newLeads] = await pool.execute('SELECT COUNT(*) as total FROM leads WHERE status=\'new\'');
     const [totalMessages] = await pool.execute('SELECT COUNT(*) as total FROM contact_messages');
     const [unreadMessages] = await pool.execute('SELECT COUNT(*) as total FROM contact_messages WHERE is_read=0');
     const [resumeDownloads] = await pool.execute('SELECT COUNT(*) as total FROM resume_downloads');
@@ -17,8 +15,6 @@ class DashboardModel {
       visitors: visitors[0].total,
       uniqueVisitors: uniqueVisitors[0].total,
       returningVisitors: returningVisitors[0].total,
-      totalLeads: totalLeads[0].total,
-      newLeads: newLeads[0].total,
       totalMessages: totalMessages[0].total,
       unreadMessages: unreadMessages[0].total,
       resumeDownloads: resumeDownloads[0].total,
@@ -50,11 +46,6 @@ class DashboardModel {
 
   async getTopPages() {
     const [rows] = await pool.query('SELECT page_path, COUNT(*) as views FROM page_views GROUP BY page_path ORDER BY views DESC LIMIT 10');
-    return rows;
-  }
-
-  async getRecentLeads() {
-    const [rows] = await pool.query('SELECT * FROM leads ORDER BY created_at DESC LIMIT 5');
     return rows;
   }
 

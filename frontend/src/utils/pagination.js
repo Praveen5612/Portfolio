@@ -15,11 +15,3 @@ export const buildPaginationQuery = ({ page = 1, limit = 10, search = '', sort =
   
   return `?${params.toString()}`;
 };
-
-/**
- * Calculates max pages based on meta tracking total responses
- */
-export const calculateTotalPages = (totalItems, limit) => {
-  if (!totalItems || !limit) return 1;
-  return Math.ceil(totalItems / limit);
-};

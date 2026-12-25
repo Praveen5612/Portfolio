@@ -58,7 +58,7 @@ export default function AboutPage() {
             <div className="h-1 w-20 bg-brand-500 rounded-full mb-8" />
             <div
               className="text-ink-300 text-lg leading-relaxed max-w-4xl whitespace-pre-wrap"
-              dangerouslySetInnerHTML={safeHtml(settings.about_long || settings.about_text)}
+              dangerouslySetInnerHTML={safeHtml(settings.about_long)}
             />
             {resume && (
               <div className="flex flex-wrap gap-3 mt-8">

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { settingsApi } from '../../services/settings.api.js'
 
-const TAB_GROUPS = ['general', 'home', 'about', 'contact', 'seo', 'email', 'analytics']
+const TAB_GROUPS = ['general', 'home', 'about', 'contact', 'seo', 'email']
 
 // Defined OUTSIDE the parent component so React doesn't treat it as a new
 // component type on every render (which would cause inputs to lose focus)
@@ -95,12 +95,8 @@ export default function AdminSettings() {
 
       <div className="card p-6">
         {activeTab === 'general' && (
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="space-y-5">
             <F label="Site Name" k="site_name" placeholder="My Portfolio" settings={settings} onChange={setVal} />
-            <F label="Tagline" k="site_tagline" placeholder="Full Stack Developer" settings={settings} onChange={setVal} />
-            <div className="sm:col-span-2">
-              <F label="Resume URL" k="resume_url" placeholder="/about" settings={settings} onChange={setVal} />
-            </div>
           </div>
         )}
 
@@ -115,12 +111,12 @@ export default function AdminSettings() {
         {activeTab === 'about' && (
           <div className="space-y-5">
             <div>
-              <label className="label">About Text (HTML)</label>
+              <label className="label">About Text (shown on the About page; HTML allowed)</label>
               <textarea
                 className="input resize-none font-mono text-sm"
                 rows={10}
-                value={settings.about_text || ''}
-                onChange={setVal('about_text')}
+                value={settings.about_long || ''}
+                onChange={setVal('about_long')}
                 placeholder="<p>Tell your story here...</p>"
               />
             </div>
@@ -141,8 +137,6 @@ export default function AdminSettings() {
           <div className="space-y-5">
             <F label="Meta Title" k="meta_title" settings={settings} onChange={setVal} />
             <F label="Meta Description" k="meta_description" type="textarea" settings={settings} onChange={setVal} />
-            <F label="Meta Keywords" k="meta_keywords" placeholder="developer, portfolio, react, nodejs" settings={settings} onChange={setVal} />
-            <F label="OG Image URL" k="og_image" placeholder="https://yoursite.com/og.jpg" settings={settings} onChange={setVal} />
           </div>
         )}
 
@@ -158,12 +152,6 @@ export default function AdminSettings() {
           </div>
         )}
 
-
-        {activeTab === 'analytics' && (
-          <div className="space-y-5">
-            <F label="Google Analytics ID" k="google_analytics_id" placeholder="G-XXXXXXXXXX" settings={settings} onChange={setVal} />
-          </div>
-        )}
 
         {activeTab === 'social' && (
           <div className="space-y-4">

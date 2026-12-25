@@ -77,7 +77,7 @@ const destroyAsset = async (publicId, resourceType) => {
  * Parses a Cloudinary delivery URL of this account into { publicId, resourceType },
  * or null when the URL isn't one of this site's files (so nothing else can ever be deleted).
  */
-export const parseCloudinaryUrl = (url) => {
+const parseCloudinaryUrl = (url) => {
   if (!cloudinaryEnabled || typeof url !== 'string') return null;
   const match = url.match(/^https:\/\/res\.cloudinary\.com\/([^/]+)\/(image|raw)\/upload\/(?:v\d+\/)?(.+)$/);
   if (!match) return null;

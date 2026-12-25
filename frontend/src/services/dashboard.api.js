@@ -6,7 +6,6 @@ export const dashboardApi = {
   getCountries: () => api.get('/dashboard/countries'),
   getDevices: () => api.get('/dashboard/devices'),
   getTopPages: () => api.get('/dashboard/top-pages'),
-  getRecentLeads: () => api.get('/dashboard/recent-leads'),
   getRecentMessages: () => api.get('/dashboard/recent-messages'),
   getTrafficSources: () => api.get('/dashboard/traffic-sources')
 };

@@ -1,6 +1,6 @@
 # Portfolio CMS + Admin Panel + Analytics System
 
-A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Email System.
+A full-stack portfolio with an admin CMS, visitor analytics, a contact inbox and email replies.
 
 > Project status, change history and roadmap: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
 
@@ -16,7 +16,7 @@ A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Em
 | Theme | ink `#0B0B0C` · white `#FFFFFF` · lime `#C6F432`, as `ink-*` / `brand-*` in `frontend/src/styles/index.css` |
 | File Upload | Multer → Cloudinary (local `uploads/` folder when Cloudinary isn't configured) |
 | Analytics | Custom + geoip-lite |
-| Animations | Motion, tsParticles, Locomotive Scroll |
+| Animations | Motion |
 | Charts | Chart.js + react-chartjs-2 |
 
 ---
@@ -44,14 +44,14 @@ portfolio-system/
 └── frontend/
     ├── src/
     │   ├── components/
-    │   │   ├── animations/  # Motion-based effects (tilt, reveal, count-up, marquee, particles)
-    │   │   ├── public/      # PublicLayout, LeadPopup, sections
+    │   │   ├── animations/  # Motion-based effects (reveal, count-up, hero glow)
+    │   │   ├── public/      # PublicLayout, ProjectCard, sections
     │   │   └── admin/       # AdminLayout
     │   ├── context/         # AuthContext, SettingsContext
     │   ├── pages/
-    │   │   ├── public/      # Home, About, Projects, ProjectDetail, Contact, Blog
+    │   │   ├── public/      # Home, About, Projects, ProjectDetail, Contact
     │   │   └── admin/       # Dashboard, Projects, Skills, Experience,
-    │   │                    # Leads, Messages, Visitors, Blog, Resume,
+    │   │                    # Messages, Visitors, Resume,
     │   │                    # Settings, Profile
     │   ├── services/        # axios client + one API module per backend module
     │   ├── styles/          # Tailwind v4 CSS (theme + component classes)
@@ -134,21 +134,18 @@ See [`frontend/.env.example`](frontend/.env.example).
 ### Public Portfolio
 - **Home**: Hero section, featured projects, skills
 - **About**: Bio, work experience timeline, skills
-- **Projects**: Filterable project grid with tech stack
+- **Projects**: Project cards with tech stack
 - **Contact**: Form with email notification + auto-reply
 - **Project pages**: Each project has its own page (`/projects/:slug`) with features, stack and links
 - **Resume**: Download / view the PDF on the About page (`/resume` redirects there)
-- **Blog**: Posts with tags, search
 
 ### Admin Panel (`/admin`)
 - **Dashboard**: Real-time analytics, charts, recent activity
 - **Projects**: Full CRUD, image upload, publish/draft
 - **Skills**: Manage with proficiency bars
 - **Experience**: Timeline management
-- **Leads**: Lead pipeline (New → Contacted → Replied → Closed)
 - **Messages**: View + reply via Gmail SMTP
 - **Visitors**: IP, location, device, browser tracking
-- **Blog**: Create/edit posts with HTML content
 - **Resume**: Upload + manage PDF versions
 - **Settings**: Site config, SEO, social links
 - **Profile**: Name, email, avatar, password
@@ -161,12 +158,6 @@ See [`frontend/.env.example`](frontend/.env.example).
 - Resume downloads
 - Project clicks (view, live demo, GitHub)
 - UTM parameters
-
-### Lead Capture
-- Popup after configurable delay (default 25s)
-- Fields: Name, Email, Phone, Company, Message, Reason
-- Status pipeline management
-- Admin notes per lead
 
 ### Email System
 - Contact notification to admin
@@ -190,23 +181,23 @@ and `/api/*` runs the Express app through `api/index.js`. Pushing to `main` depl
 3. Check `https://<your-site>/api/test-db`: it reports "Database connected", or an error code with a hint.
 4. Check `https://<your-site>/api/test-storage`: it reports "Cloudinary connected", or a hint about which value is wrong.
 
-Uploaded files (project images, avatar, resume PDF) go to Cloudinary under `portfolio/<projects|blogs|resumes|profile|misc>/`; the database stores the full URL, and replacing or deleting an item removes its old file. Resume PDFs open through `/api/resume/file/:id`, which redirects to a short-lived signed link (new Cloudinary accounts block public PDF links).
+Uploaded files (project images, avatar, resume PDF) go to Cloudinary under `portfolio/<projects|resumes|profile>/`; the database stores the full URL, and replacing or deleting an item removes its old file. Resume PDFs open through `/api/resume/file/:id`, which redirects to a short-lived signed link (new Cloudinary accounts block public PDF links).
 
 ---
 
 ## Database Schema
 
-PostgreSQL, 23 tables (defined in `backend/src/database/schema.js`):
+PostgreSQL, 20 tables (defined in `backend/src/database/schema.js`):
 
 | Area | Tables |
 |---|---|
 | Admin | `admins`, `login_logs` |
-| Content | `projects`, `skills`, `work_experience`, `services`, `blogs`, `education`, `certifications`, `achievements`, `settings`, `social_links` |
+| Content | `projects`, `skills`, `work_experience`, `services`, `education`, `certifications`, `achievements`, `settings`, `social_links` |
 | Resume | `resumes`, `resume_downloads` |
-| Leads & contact | `leads`, `lead_notes`, `contact_messages`, `message_replies` |
+| Contact | `contact_messages`, `message_replies` |
 | Analytics | `visitors`, `visitor_sessions`, `page_views`, `visitor_events`, `project_clicks` |
 
-Foreign keys: notes/replies are deleted with their lead/message; logs, clicks and downloads keep their
+Foreign keys: replies are deleted with their message; logs, clicks and downloads keep their
 history (reference set to NULL) when an admin, project or resume is deleted.
 
 ---
@@ -217,7 +208,7 @@ history (reference set to NULL) when an admin, project or resume is deleted.
 2. Change the temporary admin password after the first login; changing it signs out other sessions
 3. Never commit `.env` or `backend/certs/` (both are git-ignored)
 4. Keep `DB_SSL=true` and set `DB_SSL_CA` so the database certificate is verified
-5. Admin-written HTML (hero title, about text, blog posts) is sanitized before display
+5. Admin-written HTML (hero title, about text) is sanitized before display
 6. Uploads accept JPEG/PNG/GIF/WebP/PDF only; names are random and never come from the client (Cloudinary, or local disk with an extension derived from the checked type)
 
 ---

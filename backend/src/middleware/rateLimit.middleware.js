@@ -14,7 +14,7 @@ const limiter = (windowMs, limit, message, options = {}) =>
 /** Applied to every request. */
 export const globalLimiter = limiter(15 * MINUTE, 500, 'Too many requests overall, please try again.');
 
-/** Public form submissions (contact, leads). */
+/** Public form submissions (contact form). */
 export const apiLimiter = limiter(15 * MINUTE, 100, 'Too many requests, please try again later.');
 
 /** Failed login attempts (successful logins do not count). Per instance: on serverless each copy counts separately. */

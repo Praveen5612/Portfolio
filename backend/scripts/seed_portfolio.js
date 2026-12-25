@@ -15,16 +15,12 @@ const settings = {
   meta_title: 'G Praveen Kumar Reddy | Software Developer | Node.js, React.js, Express.js',
   meta_description:
     'Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, MySQL and PostgreSQL. REST APIs, authentication, database optimization and production deployments.',
-  meta_keywords:
-    'Software Developer, Full Stack Developer, Node.js Developer, React.js Developer, Express.js, REST APIs, MySQL, PostgreSQL, JWT, Docker, Nginx, Bengaluru',
 
   hero_title: 'Software <span class="gradient-text">Developer</span>',
   hero_subtitle: 'Full Stack & Backend Development | Node.js · Express.js · React.js',
   hero_description:
     'I design REST APIs, build React.js dashboards and ship production applications with secure authentication, optimized databases and reliable deployments.',
 
-  about_text:
-    'Software Developer with hands-on experience in full-stack and backend development using JavaScript, Node.js, Express.js, React.js, and MySQL. Experienced in designing REST APIs, implementing authentication and authorization, optimizing database queries, integrating third-party services, and deploying production applications. Strong focus on building maintainable architectures, reusable components, and reliable software solutions.',
   about_long:
     'I am a Software Developer at Blackcube Solutions LLC, where I build and maintain scalable REST APIs with Node.js and Express.js and integrate React.js dashboards for real-time monitoring and analytics.\n' +
     'I design modular backend services using MVC architecture, request validation, JWT authentication and optimized MySQL queries, and I work across application, database and deployment layers to deliver production-ready full-stack applications.\n' +

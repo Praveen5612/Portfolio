@@ -1,6 +1,6 @@
 /** Plain-language fixes for common database connection errors (used by db:check and /api/test-db). */
 // Postgres error codes (SQLSTATE) and Node network/TLS codes → what to change.
-export const HINTS = {
+const HINTS = {
   ENOTFOUND: 'DB_HOST does not resolve. Copy the host exactly from your provider (no "postgres://", no port).',
   EAI_AGAIN: 'DNS lookup failed. Check your internet connection and DB_HOST.',
   ECONNREFUSED: 'Nothing is listening on DB_HOST:DB_PORT. Check DB_PORT (Aiven uses a custom port, not 5432) and that the service is running.',
