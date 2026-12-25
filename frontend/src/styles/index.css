@@ -179,13 +179,3 @@
   ::-webkit-scrollbar-thumb:hover { @apply bg-ink-500; }
 }
 
-/* Marquee (components/animations/Marquee.jsx) */
-@keyframes marquee-scroll {
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}

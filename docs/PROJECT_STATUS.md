@@ -70,6 +70,13 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 - Failed background reads on public pages no longer show "Network Error" toasts to visitors.
 - Added a favicon.
 
+### 2026-12-25: Slimmer pages, no duplicate sections
+- Home: Hero (with hackathon badge) → Experience (short) → Featured Projects → Skills → CTA. Page height 5,300 px → 3,650 px.
+- About: intro → stats → full experience timeline → What I Do (services).
+- Resume: unchanged; the only place for education, certifications and achievements.
+- Removed duplicates: Education & Certifications (was on 3 pages), Hackathon & Awards (2 pages, one card), CTA banner (2 pages), tech marquee (listed tech that isn't in the skills).
+- Deleted unused components: `EducationSection`, `AwardsSection`, `Marquee`.
+
 ### 2026-12-25: Brand colors
 - Whole frontend uses three colors: ink `#0B0B0C`, white `#FFFFFF`, lime `#C6F432` (red/amber kept only for errors and warnings).
 - Defined once in `frontend/src/styles/index.css` (`@theme`): `ink-50…950` for surfaces and text, `brand-50…950` for accents. All slate/blue/emerald/purple/... classes and hard-coded colors (charts, toasts, particles, favicon, theme-color) moved to them.

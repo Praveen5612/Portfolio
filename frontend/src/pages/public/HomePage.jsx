@@ -7,22 +7,18 @@ import { ArrowDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 import { FiGithub, FiLinkedin, FiMail, FiTwitter, FiExternalLink } from 'react-icons/fi'
 import { projectsApi } from '../../services/projects.api.js'
 import { skillsApi } from '../../services/skills.api.js'
+import { experienceApi } from '../../services/experience.api.js'
+import { resumeApi } from '../../services/resume.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
 import { trackProjectClick } from '../../utils/analytics.js'
 
 // Animation Components
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
 import TiltCard from '../../components/animations/TiltCard.jsx'
-import AnimatedButton from '../../components/animations/AnimatedButton.jsx'
 import Hero3D from '../../components/animations/Hero3D.jsx'
 import AnimatedBackground from '../../components/animations/AnimatedBackground.jsx'
 import { TypeAnimation } from 'react-type-animation'
-import CountUp from '../../components/animations/CountUp.jsx'
-import Marquee from '../../components/animations/Marquee.jsx'
 
-import ServicesSection from '../../components/public/ServicesSection.jsx'
-import AwardsSection from '../../components/public/AwardsSection.jsx'
-import EducationSection from '../../components/public/EducationSection.jsx'
 import CtaBanner from '../../components/public/CtaBanner.jsx'
 import { fileUrl } from '../../utils/fileUrl.js'
 
@@ -37,6 +33,10 @@ export default function HomePage() {
   const { settings, socialLinks } = useSettings()
   const [projects] = usePublicData('projects:home', () => projectsApi.getAll({ limit: 3 }), snapshot.projects.slice(0, 3))
   const [skills] = usePublicData('skills', () => skillsApi.getAll(), snapshot.skills)
+  const [experience] = usePublicData('experience', () => experienceApi.getAll(), snapshot.experience)
+  const [achievements] = usePublicData('achievements', () => resumeApi.getAchievements(), snapshot.achievements)
+  const topAchievement = achievements[0]
+  const formatDate = (d) => d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) : 'Present'
 
   const grouped = skills.reduce((acc, s) => {
     if (!acc[s.category]) acc[s.category] = []
@@ -62,8 +62,9 @@ export default function HomePage() {
         </div>
 
         <div className="container-custom relative z-10 py-20">
-          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-            <span className="badge-green text-sm mb-6 inline-block shadow-[0_0_15px_rgba(198,244,50,0.3)]">✓ Available for opportunities</span>
+          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0} className="flex flex-wrap gap-3 mb-6">
+            <span className="badge-green text-sm shadow-[0_0_15px_rgba(198,244,50,0.3)]">✓ Available for opportunities</span>
+            {topAchievement && <span className="badge-blue text-sm">🏆 {topAchievement.title}</span>}
           </motion.div>
 
           <motion.h1
@@ -141,34 +142,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Marquee Section */}
-      <section className="py-10 bg-ink-950 border-b border-ink-900 overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,0.5)] relative z-20">
-        <Marquee fadeColor="#0B0B0C" fadeWidth={150} speed={40} className="w-full">
-          {["REACT", "NODE.JS", "TAILWIND", "THREE.JS", "GSAP", "FRAMER MOTION", "TYPESCRIPT", "MONGODB", "POSTGRESQL", "AWS", "DOCKER", "NEXT.JS"].map((tech, i) => (
-            <div key={i} className="mx-8 md:mx-16 text-3xl font-extrabold text-ink-800/80 font-display tracking-widest hover:text-ink-600 transition-colors cursor-default">
-              {tech}
-            </div>
-          ))}
-        </Marquee>
-      </section>
-
-      {/* Stats */}
-      {settings.stats && (
-        <section className="py-16 border-y border-ink-800/50 bg-ink-900/30 backdrop-blur-xs relative z-10 shadow-xl overflow-hidden">
+      {/* Experience (short; the full timeline is on About) */}
+      {experience.length > 0 && (
+        <section className="py-24">
           <div className="container-custom">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-              {JSON.parse(settings.stats).map((stat, i) => (
-                <ScrollReveal key={stat.label} delay={i * 0.1}>
-                  <div className="text-center group overflow-hidden">
-                    <motion.div
-                      whileHover={{ scale: 1.1, color: '#C6F432' }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                      className="text-4xl font-bold text-white mb-2 font-display tracking-tight flex items-center justify-center gap-1"
-                    >
-                      <CountUp end={parseInt(stat.value) || 0} duration={2.5} />
-                      <span className="text-brand-400">{isNaN(parseInt(stat.value)) ? stat.value.replace(/[0-9]/g, '') : '+'}</span>
-                    </motion.div>
-                    <div className="text-xs text-ink-500 group-hover:text-ink-400 transition-colors font-medium uppercase tracking-widest">{stat.label}</div>
+            <ScrollReveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                  <h2 className="section-title">Experience</h2>
+                  <div className="h-1 w-20 bg-brand-500 rounded-full" />
+                </div>
+                <Link to="/about" className="flex items-center gap-2 text-ink-300 hover:text-brand-400 transition-colors font-medium">
+                  Full experience <ArrowRightIcon className="w-5 h-5" />
+                </Link>
+              </div>
+            </ScrollReveal>
+            <div className="space-y-4">
+              {experience.map((exp, i) => (
+                <ScrollReveal key={exp.id} delay={i * 0.1}>
+                  <div className="card p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8 hover:border-brand-500/40 transition-colors">
+                    <div className="md:w-56 shrink-0">
+                      <p className="text-ink-500 text-sm font-mono">
+                        {formatDate(exp.start_date)} — {exp.is_current ? 'Present' : formatDate(exp.end_date)}
+                      </p>
+                      {exp.is_current ? <span className="badge-green mt-2">Current</span> : null}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-white font-semibold text-lg">{exp.position} <span className="text-brand-400">· {exp.company}</span></h3>
+                      {exp.description && <p className="text-ink-400 text-sm mt-1">{exp.description}</p>}
+                    </div>
+                    {exp.tech_stack?.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 md:w-72 md:justify-end">
+                        {exp.tech_stack.slice(0, 5).map(t => <span key={t} className="tech-tag text-xs">{t}</span>)}
+                      </div>
+                    )}
                   </div>
                 </ScrollReveal>
               ))}
@@ -179,7 +186,7 @@ export default function HomePage() {
 
       {/* Featured Projects */}
       {projects.length > 0 && (
-        <section className="py-32 bg-ink-900/30 border-y border-ink-800/50">
+        <section className="py-24 bg-ink-900/30 border-y border-ink-800/50">
           <div className="container-custom">
             <ScrollReveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -244,14 +251,29 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Services Showcase */}
-      <ServicesSection />
-
-      {/* Hackathon & Awards Spotlight */}
-      <AwardsSection />
-
-      {/* Education & Certifications */}
-      <EducationSection />
+      {/* Skills */}
+      {Object.keys(grouped).length > 0 && (
+        <section className="py-24">
+          <div className="container-custom">
+            <ScrollReveal>
+              <h2 className="section-title">Skills</h2>
+              <div className="h-1 w-20 bg-brand-500 rounded-full mb-12" />
+            </ScrollReveal>
+            <div className="grid md:grid-cols-3 gap-6">
+              {Object.entries(grouped).map(([category, items], i) => (
+                <ScrollReveal key={category} delay={i * 0.1}>
+                  <div className="card p-6 h-full">
+                    <h3 className="text-brand-400 text-xs font-bold uppercase tracking-widest mb-4">{category}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {items.map(skill => <span key={skill.id} className="tech-tag">{skill.name}</span>)}
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Interactive CTA Banner */}
       <CtaBanner />

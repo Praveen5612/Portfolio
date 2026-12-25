@@ -3,25 +3,17 @@ import snapshot from '../../data/snapshot.json'
 import { safeHtml } from '../../utils/sanitize.js'
 import { motion } from 'motion/react'
 import { experienceApi } from '../../services/experience.api.js'
-import { skillsApi } from '../../services/skills.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
 import TiltCard from '../../components/animations/TiltCard.jsx'
 
-import EducationSection from '../../components/public/EducationSection.jsx'
-import AwardsSection from '../../components/public/AwardsSection.jsx'
-import CtaBanner from '../../components/public/CtaBanner.jsx'
+import CountUp from '../../components/animations/CountUp.jsx'
+import ServicesSection from '../../components/public/ServicesSection.jsx'
 
 export default function AboutPage() {
   const { settings } = useSettings()
   const [experience] = usePublicData('experience', () => experienceApi.getAll(), snapshot.experience)
-  const [skills] = usePublicData('skills', () => skillsApi.getAll(), snapshot.skills)
-
-  const grouped = skills.reduce((acc, s) => {
-    if (!acc[s.category]) acc[s.category] = []
-    acc[s.category].push(s)
-    return acc
-  }, {})
+  const stats = (() => { try { return JSON.parse(settings.stats || '[]') } catch { return [] } })()
 
   const formatDate = (d) => d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) : 'Present'
 
@@ -36,7 +28,7 @@ export default function AboutPage() {
         <div className="container-custom relative z-10">
           {/* Header */}
           <ScrollReveal>
-            <div className="mb-24">
+            <div className="mb-16">
               <h1 className="text-5xl md:text-7xl font-bold font-display text-white mb-8">About Me</h1>
               <div className="h-1 w-24 bg-linear-to-r from-brand-500 to-brand-500 rounded-full mb-10"></div>
               <div
@@ -46,9 +38,26 @@ export default function AboutPage() {
             </div>
           </ScrollReveal>
 
+          {/* Stats */}
+          {stats.length > 0 && (
+            <ScrollReveal>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-24 py-8 border-y border-ink-800/60">
+                {stats.map(stat => (
+                  <div key={stat.label} className="text-center">
+                    <div className="text-3xl font-bold text-white font-display flex items-center justify-center gap-0.5">
+                      <CountUp end={parseInt(stat.value) || 0} duration={2} />
+                      <span className="text-brand-400">{String(stat.value).replace(/[0-9]/g, '')}</span>
+                    </div>
+                    <div className="text-xs text-ink-500 uppercase tracking-widest mt-1">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+          )}
+
           {/* Experience Timeline */}
           {experience.length > 0 && (
-            <div className="mb-32">
+            <div>
               <ScrollReveal>
                 <h2 className="text-3xl font-bold font-display text-white mb-12">Work Experience</h2>
               </ScrollReveal>
@@ -99,14 +108,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Education & Certifications */}
-      <EducationSection />
-
-      {/* Awards & Recognition */}
-      <AwardsSection />
-
-      {/* Interactive CTA Banner */}
-      <CtaBanner />
+      {/* What I do (education, certifications and awards live on the Resume page) */}
+      <ServicesSection />
     </>
   )
 }
