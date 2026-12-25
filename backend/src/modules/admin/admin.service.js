@@ -28,9 +28,13 @@ class AdminService {
     const newHash = await hashPassword(newPassword);
     await adminModel.updatePassword(adminId, newHash);
 
-    // Older tokens are now rejected (see auth middleware); hand this session a fresh one.
+    // Older tokens are now rejected (see auth middleware); hand this session a fresh one. Its iat is
+    // never earlier than the database's password_changed_at, so a database clock running slightly
+    // ahead of this server's can't make the brand-new token look older than the change.
     const admin = await adminModel.getAdminById(adminId);
-    return generateToken({ id: admin.id, email: admin.email, role: admin.role });
+    const changedAt = Math.ceil(new Date(admin.password_changed_at).getTime() / 1000);
+    const iat = Math.max(Math.floor(Date.now() / 1000), changedAt);
+    return generateToken({ id: admin.id, email: admin.email, role: admin.role, iat });
   }
 
   async getLoginLogs(page, limit, offset) {

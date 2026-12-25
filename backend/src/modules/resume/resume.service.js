@@ -3,14 +3,26 @@ import { ApiError } from '../../core/ApiError.js';
 import resumeModel from './resume.model.js';
 import analyticsService from '../analytics/analytics.service.js';
 import { deleteUploadedFile } from '../../utils/file.js';
+import { signedDownloadUrl } from '../../config/cloudinary.js';
+
+// Clients always open the resume through /api/resume/file/:id, which redirects to the stored file
+// (a fresh signed link for Cloudinary PDFs, whose public URLs are blocked by default).
+const withFileLink = (resume) => resume && { ...resume, file_path: `/api/resume/file/${resume.id}` };
 
 class ResumeService {
   async getActiveResume() {
-    return await resumeModel.getActiveResume();
+    return withFileLink(await resumeModel.getActiveResume());
   }
 
   async getAllResumes() {
-    return await resumeModel.getAllResumes();
+    return (await resumeModel.getAllResumes()).map(withFileLink);
+  }
+
+  /** Where /api/resume/file/:id should redirect: a signed Cloudinary link or the local /uploads path. */
+  async getFileLocation(id, download) {
+    const resume = await resumeModel.getResumeById(id);
+    if (!resume) throw new ApiError(404, 'Resume not found');
+    return signedDownloadUrl(resume.file_path, { attachment: download }) ?? resume.file_path;
   }
 
   async downloadResume(id, visitorId, sessionId, ipAddress) {
@@ -33,7 +45,7 @@ class ResumeService {
       }
     }
 
-    return resume;
+    return withFileLink(resume);
   }
 
   async uploadResume(file, version) {

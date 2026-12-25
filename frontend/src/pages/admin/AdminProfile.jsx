@@ -4,6 +4,7 @@ import { authApi } from '../../services/auth.api.js'
 import { uploadApi } from '../../services/upload.api.js'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { CameraIcon } from '@heroicons/react/24/outline'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 function LoginLogsInner() {
   const [logs, setLogs] = useState([])
@@ -91,7 +92,7 @@ export default function AdminProfile() {
           <div className="relative">
             <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl font-bold overflow-hidden">
               {admin?.avatar ? (
-                <img src={`${import.meta.env.VITE_API_URL}${admin.avatar}`} alt="" className="w-full h-full object-cover" />
+                <img src={fileUrl(admin.avatar)} alt="" className="w-full h-full object-cover" />
               ) : admin?.name?.[0]?.toUpperCase()}
             </div>
             <label className="absolute -bottom-1 -right-1 w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-700 transition-colors shadow-lg">

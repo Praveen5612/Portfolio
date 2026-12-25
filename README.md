@@ -13,7 +13,7 @@ A full-stack Portfolio with CMS, CRM, Visitor Analytics, Lead Management, and Em
 | Database | PostgreSQL (Aiven cloud or self-hosted) |
 | Email | Nodemailer + Gmail SMTP |
 | Auth | JWT (jsonwebtoken) |
-| File Upload | Multer (local storage) |
+| File Upload | Multer → Cloudinary (local `uploads/` folder when Cloudinary isn't configured) |
 | Analytics | Custom + geoip-lite |
 | Animations | Motion, tsParticles, Locomotive Scroll |
 | Charts | Chart.js + react-chartjs-2 |
@@ -183,10 +183,12 @@ and `/api/*` runs the Express app through `api/index.js`. Pushing to `main` depl
    - `NODE_ENV=production`
    - `FRONTEND_URL`, `PORTFOLIO_URL`, `RESUME_URL` → your live site URL
    - `DB_SSL_CA` → the certificate **text** (from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`), not a file path
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (Cloudinary Console → Settings → API Keys): required for uploads, because Vercel can't store files
 2. Run `npm run db:migrate` locally against the production database before deploying code that needs new columns.
 3. Check `https://<your-site>/api/test-db`: it reports "Database connected", or an error code with a hint.
+4. Check `https://<your-site>/api/test-storage`: it reports "Cloudinary connected", or a hint about which value is wrong.
 
-Uploaded files can't be stored on Vercel (read-only file system); see `docs/PROJECT_STATUS.md`.
+Uploaded files (project images, avatar, resume PDF) go to Cloudinary under `portfolio/<projects|blogs|resumes|profile|misc>/`; the database stores the full URL, and replacing or deleting an item removes its old file. Resume PDFs open through `/api/resume/file/:id`, which redirects to a short-lived signed link (new Cloudinary accounts block public PDF links).
 
 ---
 
@@ -214,7 +216,7 @@ history (reference set to NULL) when an admin, project or resume is deleted.
 3. Never commit `.env` or `backend/certs/` (both are git-ignored)
 4. Keep `DB_SSL=true` and set `DB_SSL_CA` so the database certificate is verified
 5. Admin-written HTML (hero title, about text, blog posts) is sanitized before display
-6. Uploads are stored with an extension derived from the checked file type (JPEG/PNG/GIF/WebP/PDF only)
+6. Uploads accept JPEG/PNG/GIF/WebP/PDF only; names are random and never come from the client (Cloudinary, or local disk with an extension derived from the checked type)
 
 ---
 

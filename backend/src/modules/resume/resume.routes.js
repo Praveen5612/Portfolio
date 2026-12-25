@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   getActiveResume,
   downloadResume,
+  openResumeFile,
   getAllResumes,
   uploadResume,
   deleteResume,
@@ -20,6 +21,7 @@ const router = Router();
 
 // Public endpoints
 router.get('/active', getActiveResume);
+router.get('/file/:id', openResumeFile);
 router.get('/download/:id', validateRequest(resumeDownloadSchema, 'query'), downloadResume);
 router.get('/education', getEducation);
 router.get('/certifications', getCertifications);

@@ -24,6 +24,7 @@ import ServicesSection from '../../components/public/ServicesSection.jsx'
 import AwardsSection from '../../components/public/AwardsSection.jsx'
 import EducationSection from '../../components/public/EducationSection.jsx'
 import CtaBanner from '../../components/public/CtaBanner.jsx'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 const iconMap = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, twitter: FiTwitter }
 
@@ -199,9 +200,7 @@ export default function HomePage() {
               <AnimatePresence>
                 {projects.map((project, i) => {
                   const rawImg = project.thumbnail || project.cover_image
-                  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-                  const cleanBase = apiBase.endsWith('/') ? apiBase.slice(0, -1) : apiBase
-                  const imgUrl = !rawImg ? null : (rawImg.startsWith('http') ? rawImg : `${cleanBase}${rawImg.startsWith('/') ? rawImg : `/${rawImg}`}`)
+                  const imgUrl = fileUrl(rawImg)
                   return (
                     <ScrollReveal key={project.id} delay={i * 0.15}>
                       <Link to="/projects">

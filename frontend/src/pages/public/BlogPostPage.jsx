@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import { blogsApi } from '../../services/blogs.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 export default function BlogPostPage() {
   const { slug } = useParams()
@@ -42,7 +43,7 @@ export default function BlogPostPage() {
 
             {post.thumbnail && (
               <div className="w-full h-64 md:h-96 rounded-2xl overflow-hidden mb-8 bg-slate-800">
-                <img src={`${import.meta.env.VITE_API_URL}${post.thumbnail}`} alt={post.title} className="w-full h-full object-cover" />
+                <img src={fileUrl(post.thumbnail)} alt={post.title} className="w-full h-full object-cover" />
               </div>
             )}
 

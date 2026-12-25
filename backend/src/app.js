@@ -4,6 +4,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 
 import { env } from './config/env.js';
+import { cloudinaryEnabled, pingCloudinary } from './config/cloudinary.js';
 import pool from './config/db.js';
 import { dbHint } from './database/hints.js';
 import routes from './routes/index.js';
@@ -44,6 +45,22 @@ app.get('/api/test-db', async (req, res) => {
   } catch (err) {
     // Error code and a plain hint only: never the raw message, host or credentials.
     return errorResponse(res, 500, 'Database connection failed', { code: err.code ?? null, hint: dbHint(err) ?? null });
+  }
+});
+
+// File storage: whether uploads go to Cloudinary and whether its credentials work.
+app.get('/api/test-storage', async (req, res) => {
+  if (!cloudinaryEnabled) {
+    return successResponse(res, 200, 'Local disk storage (Cloudinary not configured)', { cloudinary: false });
+  }
+  try {
+    await pingCloudinary();
+    return successResponse(res, 200, 'Cloudinary connected', { cloudinary: true });
+  } catch (err) {
+    // Status only: never the raw message, which can echo the API key.
+    const status = err.http_code ?? err.error?.http_code ?? null;
+    const hint = status === 401 ? 'Wrong CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET' : status === 404 ? 'Wrong CLOUDINARY_CLOUD_NAME' : null;
+    return errorResponse(res, 500, 'Cloudinary connection failed', { status, hint });
   }
 });
 

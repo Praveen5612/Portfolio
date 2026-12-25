@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import multer from 'multer';
 import { env } from '../config/env.js';
 import { ApiError } from '../core/ApiError.js';
+import { cloudinaryEnabled, cloudinaryStorage } from '../config/cloudinary.js';
 
 // Allowed MIME type → extension saved on disk. The extension never comes from the client's filename,
 // so a file can't be stored as .html/.svg/.js and served back as a page from this domain.
@@ -26,7 +27,7 @@ const storageFor = (folder) =>
       } catch (err) {
         // Serverless hosts (Vercel) have a read-only file system: files can't be stored there.
         if (['EROFS', 'EACCES', 'EPERM'].includes(err.code)) {
-          return cb(new ApiError(503, 'File uploads are not available on this server (read-only file system). Use cloud storage for uploads.'));
+          return cb(new ApiError(503, 'File uploads are not available on this server (read-only file system). Set the CLOUDINARY_* variables to store uploads in Cloudinary.'));
         }
         return cb(err);
       }
@@ -39,7 +40,8 @@ const storageFor = (folder) =>
 
 const createUploader = (folder, allowedTypes) =>
   multer({
-    storage: storageFor(folder),
+    // Cloudinary when configured (always on Vercel), otherwise the local upload folder.
+    storage: cloudinaryEnabled ? cloudinaryStorage(folder) : storageFor(folder),
     limits: { fileSize: env.upload.maxSize },
     fileFilter: (req, file, cb) => {
       if (allowedTypes.includes(file.mimetype)) return cb(null, true);
@@ -53,5 +55,8 @@ export const imageUpload = (folder) => createUploader(folder, IMAGE_TYPES);
 /** Multer instance that accepts PDFs into uploads/<folder>. */
 export const documentUpload = (folder) => createUploader(folder, DOCUMENT_TYPES);
 
-/** Public URL of an uploaded file, as stored in the database. */
-export const publicUploadPath = (folder, file) => `/uploads/${folder}/${file.filename}`;
+/**
+ * URL of an uploaded file, as stored in the database: the full Cloudinary URL, or
+ * /uploads/<folder>/<name> for a file saved on the local disk.
+ */
+export const publicUploadPath = (folder, file) => file.url ?? `/uploads/${folder}/${file.filename}`;

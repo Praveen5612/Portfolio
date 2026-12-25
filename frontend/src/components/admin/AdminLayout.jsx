@@ -8,6 +8,7 @@ import {
   ArrowRightOnRectangleIcon, Bars3Icon, XMarkIcon, SparklesIcon,
   BookOpenIcon, ArrowDownTrayIcon
 } from '@heroicons/react/24/outline'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 const navItems = [
   { path: '/admin/dashboard', label: 'Dashboard', icon: HomeIcon },
@@ -48,7 +49,7 @@ export default function AdminLayout() {
       {/* Admin Info */}
       <div className="card p-3 mb-6 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0 overflow-hidden">
-          {admin?.avatar ? <img src={`${import.meta.env.VITE_API_URL}${admin.avatar}`} alt="" className="w-full h-full object-cover" /> : admin?.name?.[0]?.toUpperCase()}
+          {admin?.avatar ? <img src={fileUrl(admin.avatar)} alt="" className="w-full h-full object-cover" /> : admin?.name?.[0]?.toUpperCase()}
         </div>
         <div className="min-w-0">
           <p className="text-white text-sm font-medium truncate">{admin?.name}</p>

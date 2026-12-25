@@ -17,7 +17,7 @@ _Last updated: 2026-12-23_
 | Database | PostgreSQL (Aiven), 23 tables, 7 foreign keys, 21 indexes, `updated_at` triggers. TLS with CA verification. |
 | Hosting | One Vercel project: static frontend + Express API as a serverless function (`vercel.json`, `api/index.js`). Deploys on push to `main`. |
 | Content | Loaded from the 2026 resume with `npm run db:seed`. |
-| Uploads | **Not available on Vercel** (read-only file system). Works locally. See roadmap item 1. |
+| Uploads | Cloudinary (`portfolio/` folder) when the `CLOUDINARY_*` variables are set; local `backend/uploads/` otherwise. Check with `/api/test-storage`. |
 
 ### Database commands (run in `backend/`)
 
@@ -70,6 +70,17 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 - Failed background reads on public pages no longer show "Network Error" toasts to visitors.
 - Added a favicon.
 
+### 2026-12-25: Cloudinary uploads
+- Uploads stream straight to Cloudinary (`backend/src/config/cloudinary.js`) when `CLOUDINARY_URL` or `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` are set; otherwise they're saved to the local folder as before.
+- Files go to `<CLOUDINARY_FOLDER>/<projects|blogs|resumes|profile|misc>/<random id>`; images as image assets, PDFs as raw files (free accounts block PDF delivery from image assets).
+- The database stores the full `https://res.cloudinary.com/...` URL. Replacing an avatar/thumbnail/gallery or deleting a project/blog/resume deletes the old file; only this account's files under the site folder can be deleted.
+- Resume PDFs open through `GET /api/resume/file/:id` (add `?download=1` to download), which redirects to a 10-minute signed Cloudinary link: new Cloudinary accounts block public PDF URLs ("deny or ACL failure").
+- Cloudinary rejecting a file (e.g. a fake image) returns 400 to the admin instead of 502.
+- Fix: the fresh token issued after a password change could be rejected when the database clock ran slightly ahead of the server's.
+- `GET /api/test-storage`: reports Cloudinary connected, or which value is wrong, without echoing credentials.
+- Frontend: one `fileUrl()` helper (`frontend/src/utils/fileUrl.js`) for every image and file link. Also fixes admin pages that requested local files at `/api/uploads/...` (404).
+- Verified: end-to-end PostgreSQL test in local, Cloudinary (faked uploader) and Vercel modes; real account round trip (image upload, public URL, delete; PDF upload, signed view and download, delete).
+
 ### 2026-12-23: Security and bug audit
 Security:
 - Uploads saved with an extension derived from the verified MIME type (an `.html` file can no longer be stored and served).
@@ -99,7 +110,6 @@ Verified (2026-12-23):
 
 | Limitation | Impact |
 |---|---|
-| Uploads on Vercel | Project images, avatar and resume PDF uploads return 503 in production. |
 | Rate limits are per serverless instance | Login and form limits are weaker in production than locally. |
 | JWT stored in `localStorage` | An XSS bug would expose the admin token; mitigated by sanitization and validation. |
 | Automated tests live outside the repo | Regressions are only caught by re-running the tests manually. |
@@ -115,7 +125,7 @@ Verified (2026-12-23):
 Ordered by priority. Move items to the change log when done.
 
 ### Priority 1: security and production readiness
-1. **Cloud storage for uploads** (Vercel Blob, Cloudinary or AWS S3): store files there, keep the URL in the database, delete on replace/remove.
+1. ~~Cloud storage for uploads~~: done with Cloudinary (2026-12-25). Set the `CLOUDINARY_*` variables on Vercel.
 2. **Rotate credentials** that were shared during setup: Aiven database password, Gmail app password, admin password; update Vercel and `backend/.env`.
 3. **Tests in the repository + CI**: add the end-to-end PostgreSQL test and API tests under `backend/tests/`, run them with GitHub Actions on every push and pull request.
 4. **Branch protection on `main`** with required CI checks, so broken builds don't deploy.

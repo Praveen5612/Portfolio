@@ -1,3 +1,4 @@
+import { ApiError } from '../../core/ApiError.js';
 import { successResponse } from '../../core/response.js';
 import resumeService from './resume.service.js';
 import { getClientIp } from '../../utils/request.js';
@@ -13,6 +14,14 @@ export const downloadResume = async (req, res) => {
   const { visitor_id, session_id } = req.query;
   const data = await resumeService.downloadResume(req.params.id, visitor_id, session_id, getClientIp(req));
   return successResponse(res, 200, 'Resume downloaded', data);
+};
+
+export const openResumeFile = async (req, res) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (!Number.isInteger(id) || id < 1) throw new ApiError(400, 'Invalid resume id');
+  const location = await resumeService.getFileLocation(id, req.query.download === '1');
+  res.set('Cache-Control', 'no-store');
+  return res.redirect(302, location);
 };
 
 export const getAllResumes = async (req, res) => {

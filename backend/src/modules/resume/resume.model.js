@@ -33,7 +33,7 @@ class ResumeModel {
   async createResume(fileData, version) {
     const [result] = await pool.execute(
       'INSERT INTO resumes (file_name, file_path, file_size, version, is_active) VALUES (?,?,?,?,?)',
-      [fileData.originalname, `/uploads/resumes/${fileData.filename}`, fileData.size, version || '1.0', 1]
+      [fileData.originalname, fileData.url ?? `/uploads/resumes/${fileData.filename}`, fileData.size, version || '1.0', 1]
     );
     return result.insertId;
   }

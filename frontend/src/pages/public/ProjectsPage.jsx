@@ -9,15 +9,8 @@ import { trackProjectClick } from '../../utils/analytics.js'
 
 import ScrollReveal from '../../components/animations/ScrollReveal.jsx'
 import TiltCard from '../../components/animations/TiltCard.jsx'
+import { fileUrl } from '../../utils/fileUrl.js'
 
-export const getImageUrl = (url) => {
-  if (!url) return null
-  if (url.startsWith('http://') || url.startsWith('https://')) return url
-  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-  const cleanBase = apiBase.endsWith('/') ? apiBase.slice(0, -1) : apiBase
-  const cleanPath = url.startsWith('/') ? url : `/${url}`
-  return `${cleanBase}${cleanPath}`
-}
 
 export default function ProjectsPage() {
   const { settings } = useSettings()
@@ -82,7 +75,7 @@ export default function ProjectsPage() {
                     ? JSON.parse(project.features || '[]')
                     : []
 
-                  const imgUrl = getImageUrl(project.thumbnail || project.cover_image)
+                  const imgUrl = fileUrl(project.thumbnail || project.cover_image)
 
                   return (
                     <motion.div
@@ -239,9 +232,9 @@ export default function ProjectsPage() {
 
               {/* Image Section */}
               <div className="md:w-1/2 relative bg-slate-950 border-b md:border-b-0 md:border-r border-white/10 p-6 md:p-8 flex items-center justify-center min-h-[260px] md:min-h-full shrink-0">
-                {getImageUrl(selectedProject.cover_image || selectedProject.thumbnail) ? (
+                {fileUrl(selectedProject.cover_image || selectedProject.thumbnail) ? (
                   <img
-                    src={getImageUrl(selectedProject.cover_image || selectedProject.thumbnail)}
+                    src={fileUrl(selectedProject.cover_image || selectedProject.thumbnail)}
                     alt={selectedProject.title}
                     className="w-full max-h-[45vh] md:max-h-[55vh] object-contain rounded-2xl shadow-2xl border border-white/5"
                     onError={(e) => {

@@ -3,6 +3,7 @@ import { ArrowUpTrayIcon, TrashIcon, CheckCircleIcon } from '@heroicons/react/24
 import toast from 'react-hot-toast'
 import { resumeApi } from '../../services/resume.api.js'
 import { uploadApi } from '../../services/upload.api.js'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 export default function AdminResume() {
   const [resumes, setResumes] = useState([])
@@ -92,7 +93,7 @@ export default function AdminResume() {
             {resumes.map(r => (
               <tr key={r.id}>
                 <td>
-                  <a href={`${import.meta.env.VITE_API_URL}${r.file_path}`} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 text-sm">
+                  <a href={fileUrl(r.file_path)} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 text-sm">
                     {r.file_name}
                   </a>
                   {r.file_size && <p className="text-slate-600 text-xs">{(r.file_size / 1024).toFixed(0)} KB</p>}

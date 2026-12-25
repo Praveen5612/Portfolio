@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import { blogsApi } from '../../services/blogs.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 export default function BlogPage() {
   const { settings } = useSettings()
@@ -38,7 +39,7 @@ export default function BlogPage() {
                   <Link to={`/blog/${post.slug}`} className="card-hover group block h-full p-6">
                     {post.thumbnail && (
                       <div className="w-full h-40 rounded-xl overflow-hidden mb-4 bg-slate-700">
-                        <img src={`${import.meta.env.VITE_API_URL}${post.thumbnail}`} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={fileUrl(post.thumbnail)} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       </div>
                     )}
                     <div className="flex flex-wrap gap-1.5 mb-3">

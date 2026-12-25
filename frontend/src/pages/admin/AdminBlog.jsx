@@ -3,6 +3,7 @@ import { PlusIcon, PencilIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/ou
 import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import { blogsApi } from '../../services/blogs.api.js'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 const EMPTY = { title: '', excerpt: '', content: '', tags: '', is_published: false, meta_title: '', meta_description: '' }
 
@@ -95,7 +96,7 @@ export default function AdminBlog() {
               <tr key={p.id}>
                 <td>
                   <div className="flex items-center gap-3">
-                    {p.thumbnail && <img src={`${import.meta.env.VITE_API_URL}${p.thumbnail}`} alt="" className="w-10 h-8 rounded-sm object-cover bg-slate-700" />}
+                    {p.thumbnail && <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-8 rounded-sm object-cover bg-slate-700" />}
                     <div>
                       <p className="text-white text-sm font-medium line-clamp-1">{p.title}</p>
                       <div className="flex gap-1 mt-0.5">
@@ -157,7 +158,7 @@ export default function AdminBlog() {
                 <div>
                   <label className="label">Thumbnail</label>
                   {editing && form.thumbnail && !thumbnail && (
-                    <img src={`${import.meta.env.VITE_API_URL}${form.thumbnail}`} alt="Current thumbnail" className="w-24 h-16 object-cover rounded-md border border-slate-700 mb-2" />
+                    <img src={fileUrl(form.thumbnail)} alt="Current thumbnail" className="w-24 h-16 object-cover rounded-md border border-slate-700 mb-2" />
                   )}
                   <input type="file" accept="image/*" onChange={e => setThumbnail(e.target.files[0])} className="input py-2 text-sm" />
                   {thumbnail && <p className="text-slate-500 text-xs mt-1">New image selected (will replace existing)</p>}

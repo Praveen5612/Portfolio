@@ -38,6 +38,14 @@ const schema = joi
     MAX_FILE_SIZE: joi.number().integer().positive().default(5 * 1024 * 1024),
     UPLOAD_PATH: joi.string().default('uploads'),
 
+    // Optional Cloudinary storage for uploads (required on Vercel, whose file system is read-only).
+    // Either CLOUDINARY_URL (cloudinary://<key>:<secret>@<cloud>) or the three separate values.
+    CLOUDINARY_URL: joi.string().pattern(/^cloudinary:\/\/[^:]+:[^@]+@.+$/).allow('').optional(),
+    CLOUDINARY_CLOUD_NAME: joi.string().allow('').optional(),
+    CLOUDINARY_API_KEY: joi.string().allow('').optional(),
+    CLOUDINARY_API_SECRET: joi.string().allow('').optional(),
+    CLOUDINARY_FOLDER: joi.string().pattern(/^[\w\-/]+$/).default('portfolio'),
+
     PORTFOLIO_URL: joi.string().uri().required(),
     RESUME_URL: joi.string().uri().required(),
   })
@@ -62,6 +70,20 @@ const normalizePem = (text) => {
       return `-----BEGIN CERTIFICATE-----\n${base64.match(/.{1,64}/g).join('\n')}\n-----END CERTIFICATE-----\n`;
     })
     .join('');
+};
+
+/** Cloudinary credentials from CLOUDINARY_URL or the separate variables; null when not configured. */
+const readCloudinary = (v) => {
+  const fromUrl = v.CLOUDINARY_URL?.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
+  const creds = fromUrl
+    ? { apiKey: fromUrl[1], apiSecret: fromUrl[2], cloudName: fromUrl[3] }
+    : { cloudName: v.CLOUDINARY_CLOUD_NAME, apiKey: v.CLOUDINARY_API_KEY, apiSecret: v.CLOUDINARY_API_SECRET };
+  const set = [creds.cloudName, creds.apiKey, creds.apiSecret].filter(Boolean).length;
+  if (set === 0) return null;
+  if (set < 3) {
+    throw new Error('Cloudinary is partly configured: set all of CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET (or CLOUDINARY_URL).');
+  }
+  return { ...creds, folder: v.CLOUDINARY_FOLDER.replace(/^\/+|\/+$/g, '') };
 };
 
 /** DB_SSL_CA may hold the certificate itself (Vercel) or a path to it (local .env). */
@@ -108,6 +130,7 @@ export const env = {
     // Absolute path so multer (writes) and express.static (reads) always agree.
     dir: path.resolve(ROOT_DIR, vars.UPLOAD_PATH),
   },
+  cloudinary: readCloudinary(vars),
   urls: {
     portfolio: vars.PORTFOLIO_URL,
     resume: vars.RESUME_URL,

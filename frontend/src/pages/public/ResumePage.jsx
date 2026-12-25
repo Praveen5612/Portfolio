@@ -8,7 +8,7 @@ import { experienceApi } from '../../services/experience.api.js'
 import { skillsApi } from '../../services/skills.api.js'
 import { useSettings } from '../../context/SettingsContext.jsx'
 import { getVisitorId, getSessionId, trackEvent } from '../../utils/analytics.js'
-import { getImageUrl } from './ProjectsPage.jsx'
+import { fileUrl } from '../../utils/fileUrl.js'
 import toast from 'react-hot-toast'
 
 export default function ResumePage() {
@@ -29,7 +29,7 @@ export default function ResumePage() {
     try {
       await resumeApi.download(resume.id, { visitor_id: getVisitorId(), session_id: getSessionId() })
       const link = document.createElement('a')
-      link.href = getImageUrl(resume.file_path)
+      link.href = `${fileUrl(resume.file_path)}?download=1`
       link.download = resume.file_name || 'G_Praveen_Kumar_Reddy_Resume.pdf'
       link.target = '_blank'
       document.body.appendChild(link)
@@ -57,7 +57,7 @@ export default function ResumePage() {
             {resume && (
               <div className="flex gap-3 shrink-0">
                 <a 
-                  href={getImageUrl(resume.file_path)} 
+                  href={fileUrl(resume.file_path)} 
                   target="_blank" 
                   rel="noreferrer"
                   className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold border border-slate-700 flex items-center gap-2 text-sm transition-all shadow-lg"

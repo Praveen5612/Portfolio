@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { PlusIcon, PencilIcon, TrashIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline'
 import toast from 'react-hot-toast'
 import { projectsApi } from '../../services/projects.api.js'
+import { fileUrl } from '../../utils/fileUrl.js'
 
 const EMPTY = { title: '', description: '', long_description: '', tech_stack: '', live_url: '', github_url: '', is_featured: false, sort_order: 0, meta_title: '', meta_description: '', is_published: true }
 
@@ -110,7 +111,7 @@ export default function AdminProjects() {
                 <td>
                   <div className="flex items-center gap-3">
                     {p.thumbnail && (
-                      <img src={`${import.meta.env.VITE_API_URL}${p.thumbnail}`} alt="" className="w-10 h-10 rounded-lg object-cover bg-slate-700" />
+                      <img src={fileUrl(p.thumbnail)} alt="" className="w-10 h-10 rounded-lg object-cover bg-slate-700" />
                     )}
                     <div>
                       <p className="text-white font-medium">{p.title}</p>
@@ -213,7 +214,7 @@ export default function AdminProjects() {
                   {form.images && form.images.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-3">
                       {form.images.map((img, i) => (
-                        <img key={i} src={`${import.meta.env.VITE_API_URL}${img}`} alt={`Project image ${i + 1}`} className="w-16 h-16 object-cover rounded-md border border-slate-700" />
+                        <img key={i} src={fileUrl(img)} alt={`Project image ${i + 1}`} className="w-16 h-16 object-cover rounded-md border border-slate-700" />
                       ))}
                     </div>
                   )}
