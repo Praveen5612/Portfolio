@@ -55,6 +55,11 @@ Run `db:migrate` against production **before** pushing code that depends on new 
 
 Newest first.
 
+### 2026-12-25: Admin → About page
+- New admin screen **About Page** (sidebar, after Experience) with tabs for everything on About that was only editable through the seed script: **Education**, **Certifications**, **Achievements**, **Services** and the **Stats** row.
+- Add / edit / delete in a form for each list, services can be hidden without deleting, stats can be reordered. An empty section stays hidden on the public page.
+- New admin API: `POST /api/resume/{education|certifications|achievements}`, `PUT|DELETE …/:id` (login required, validated; certificate links must be http(s)). Services `PUT/DELETE` now answer 404 for a missing id and 400 for a bad id; service icons are limited to the ones the site can draw.
+
 ### 2026-12-25: Removed unused features and files
 - **Blog removed** everywhere: admin page, public pages (they were never routed), API module, `blogs` table, `blogs/` upload folder.
 - **Leads removed** everywhere: admin page, nav link, dashboard "Total Leads" card and "Recent Leads" panel, API module, `leads` and `lead_notes` tables. Nothing created leads since the popup was removed; the Contact form → Messages is the one inbox.
@@ -184,7 +189,6 @@ Bugs:
 | Main JS bundle 571 KB | React, router, the animation library and icon sets load together; public pages could be split further. |
 | Overlapping columns | `resumes.status` vs `is_active`, `contact_messages.is_read` vs `status`. |
 | Snapshot can go stale | First-time visitors see the content from the last `npm run snapshot` for a moment, until the API answers. |
-| Services have no admin page | The About page's services come from the database (seeded); edit them with `db:seed` or SQL until an admin page exists. |
 
 ---
 
@@ -206,14 +210,13 @@ Ordered by priority. Move items to the change log when done.
 
 ### Priority 3: product and quality
 9. **SEO**: sitemap.xml, robots.txt, an Open Graph share image (site and per project).
-10. **Services admin page** (the API already supports create/update/delete).
-11. **Simplify overlapping columns** (single publish/status field per table) with a migration.
-12. **Performance**: split the public bundle further (icons, motion on demand), serve Cloudinary images resized (`f_auto,q_auto,w_…`), regenerate the snapshot at build time.
-13. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
-14. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.
-15. **TypeScript** migration, module by module, starting with the backend.
+10. **Simplify overlapping columns** (single publish/status field per table) with a migration.
+11. **Performance**: split the public bundle further (icons, motion on demand), serve Cloudinary images resized (`f_auto,q_auto,w_…`), regenerate the snapshot at build time.
+12. **Analytics retention**: delete raw visitor events after N days; cookie/consent notice if required.
+13. **Linting and formatting**: ESLint + Prettier for backend and frontend, enforced in CI.
+14. **TypeScript** migration, module by module, starting with the backend.
 
-Done: ~~Cloud storage for uploads~~ (Cloudinary, 2026-12-25) · ~~Remove particles / locomotive-scroll~~ (2026-12-25) · ~~Merge Leads and Messages / enable or remove the blog~~ (both removed, 2026-12-25).
+Done: ~~Cloud storage for uploads~~ (Cloudinary, 2026-12-25) · ~~Remove particles / locomotive-scroll~~ (2026-12-25) · ~~Merge Leads and Messages / enable or remove the blog~~ (both removed, 2026-12-25) · ~~Admin pages for education, certifications, achievements, services, stats~~ (2026-12-25).
 
 ---
 

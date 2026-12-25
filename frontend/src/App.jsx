@@ -18,6 +18,7 @@ const Dashboard = lazy(() => import('./pages/admin/Dashboard.jsx'))
 const AdminProjects = lazy(() => import('./pages/admin/AdminProjects.jsx'))
 const AdminSkills = lazy(() => import('./pages/admin/AdminSkills.jsx'))
 const AdminExperience = lazy(() => import('./pages/admin/AdminExperience.jsx'))
+const AdminAbout = lazy(() => import('./pages/admin/AdminAbout.jsx'))
 const AdminMessages = lazy(() => import('./pages/admin/AdminMessages.jsx'))
 const AdminVisitors = lazy(() => import('./pages/admin/AdminVisitors.jsx'))
 const AdminResume = lazy(() => import('./pages/admin/AdminResume.jsx'))
@@ -66,6 +67,7 @@ function AppContent() {
             <Route path="projects" element={<AdminProjects />} />
             <Route path="skills" element={<AdminSkills />} />
             <Route path="experience" element={<AdminExperience />} />
+            <Route path="about" element={<AdminAbout />} />
             <Route path="messages" element={<AdminMessages />} />
             <Route path="visitors" element={<AdminVisitors />} />
             <Route path="resume" element={<AdminResume />} />

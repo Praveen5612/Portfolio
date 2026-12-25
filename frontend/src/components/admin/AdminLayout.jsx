@@ -6,7 +6,7 @@ import {
   HomeIcon, FolderIcon, UserIcon, BriefcaseIcon, EnvelopeIcon,
   ChartBarIcon, Cog6ToothIcon, DocumentTextIcon,
   ArrowRightOnRectangleIcon, Bars3Icon, XMarkIcon, SparklesIcon,
-  ArrowDownTrayIcon
+  ArrowDownTrayIcon, AcademicCapIcon
 } from '@heroicons/react/24/outline'
 import { fileUrl } from '../../utils/fileUrl.js'
 
@@ -15,6 +15,7 @@ const navItems = [
   { path: '/admin/projects', label: 'Projects', icon: FolderIcon },
   { path: '/admin/skills', label: 'Skills', icon: SparklesIcon },
   { path: '/admin/experience', label: 'Experience', icon: BriefcaseIcon },
+  { path: '/admin/about', label: 'About Page', icon: AcademicCapIcon },
   { path: '/admin/messages', label: 'Messages', icon: EnvelopeIcon },
   { path: '/admin/visitors', label: 'Visitors', icon: ChartBarIcon },
   { path: '/admin/resume', label: 'Resume', icon: ArrowDownTrayIcon },

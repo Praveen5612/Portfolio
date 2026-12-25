@@ -144,6 +144,7 @@ See [`frontend/.env.example`](frontend/.env.example).
 - **Projects**: Full CRUD, image upload, publish/draft
 - **Skills**: Manage with proficiency bars
 - **Experience**: Timeline management
+- **About Page**: Education, certifications, achievements, services and the stats row
 - **Messages**: View + reply via Gmail SMTP
 - **Visitors**: IP, location, device, browser tracking
 - **Resume**: Upload + manage PDF versions

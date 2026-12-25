@@ -20,14 +20,16 @@ class ServicesModel {
   }
 
   async updateService(id, data) {
-    await pool.execute(
+    const [res] = await pool.execute(
       'UPDATE services SET title=?, description=?, icon=?, tags=?, sort_order=?, is_active=?, updated_at=NOW() WHERE id=?',
       [data.title, data.description, data.icon || 'code', JSON.stringify(data.tags || []), data.sort_order || 0, data.is_active ? 1 : 0, id]
     );
+    return res.affectedRows;
   }
 
   async deleteService(id) {
-    await pool.execute('DELETE FROM services WHERE id=?', [id]);
+    const [res] = await pool.execute('DELETE FROM services WHERE id=?', [id]);
+    return res.affectedRows;
   }
 }
 

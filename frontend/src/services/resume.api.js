@@ -8,5 +8,9 @@ export const resumeApi = {
   getEducation: () => api.get('/resume/education'),
   getCertifications: () => api.get('/resume/certifications'),
   getAchievements: () => api.get('/resume/achievements'),
+  // Admin: section is 'education' | 'certifications' | 'achievements'
+  createItem: (section, data) => api.post(`/resume/${section}`, data),
+  updateItem: (section, id, data) => api.put(`/resume/${section}/${id}`, data),
+  deleteItem: (section, id) => api.delete(`/resume/${section}/${id}`),
   delete: (id) => api.delete(`/resume/${id}`)
 };
